@@ -1,0 +1,11 @@
+enabled: true
+repo_id: Qwen/Qwen2.5-3B-Instruct-GGUF
+filename: qwen2.5-3b-instruct-q4_k_m.gguf
+download_url: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf
+model_dir: models/gguf
+n_ctx: 2048
+n_threads: 4
+max_tokens_summary: 110
+max_tokens_lounge: 90
+temperature_summary: 0.25
+temperature_lounge: 0.80

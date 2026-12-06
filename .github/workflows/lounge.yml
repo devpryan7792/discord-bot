@@ -1,0 +1,113 @@
+name: 2. Ghost Lounge (Persona Time Windows)
+
+on:
+  schedule:
+    # 4 daily time windows where different personas are awake (IST = UTC+05:30):
+    - cron: "59 3 * * *"   # ~09:29 IST (Morning: Nora, Rohan, Sam)
+    - cron: "13 9 * * *"   # ~14:43 IST (Afternoon: Nora, Rohan, Zoe, Sam)
+    - cron: "7 14 * * *"   # ~19:37 IST (Evening: Everyone awake)
+    - cron: "53 17 * * *"  # ~23:23 IST (Late night: Zoe, Devon, Sam - Rohan asleep)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only (do not post to Discord or commit state)"
+        type: boolean
+        required: false
+        default: false
+      speaker:
+        description: "Force a specific persona to open/reply"
+        type: choice
+        required: false
+        default: "auto"
+        options:
+          - auto
+          - nora
+          - rohan
+          - zoe
+          - devon
+          - sam
+      max_messages:
+        description: "Max messages to send in this run (1-5)"
+        type: string
+        required: false
+        default: ""
+      ignore_schedule:
+        description: "Allow sleeping personas to speak during this manual run"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lounge-job
+  cancel-in-progress: false
+
+jobs:
+  lounge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Cache ML models (fastembed + Qwen2.5-3B GGUF)
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: ml-models-${{ hashFiles('config/llm.yaml', 'config/radar.yaml') }}-v1
+          restore-keys: |
+            ml-models-
+
+      - name: Install dependencies and prebuilt CPU llama-cpp-python
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[ml]"
+          pip install --only-binary=llama-cpp-python llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+
+      - name: Run Pac-Man Ghost Lounge
+        env:
+          DISCORD_AI_NEWS_CHANNEL_ID: ${{ secrets.DISCORD_AI_NEWS_CHANNEL_ID }}
+          DISCORD_LOUNGE_CHANNEL_ID: ${{ secrets.DISCORD_LOUNGE_CHANNEL_ID }}
+          NORA_BOT_TOKEN: ${{ secrets.NORA_BOT_TOKEN }}
+          ROHAN_BOT_TOKEN: ${{ secrets.ROHAN_BOT_TOKEN }}
+          ZOE_BOT_TOKEN: ${{ secrets.ZOE_BOT_TOKEN }}
+          DEVON_BOT_TOKEN: ${{ secrets.DEVON_BOT_TOKEN }}
+          SAM_BOT_TOKEN: ${{ secrets.SAM_BOT_TOKEN }}
+        run: |
+          ARGS="--skip-radar"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "${{ inputs.speaker }}" ] && [ "${{ inputs.speaker }}" != "auto" ]; then
+            ARGS="$ARGS --speaker ${{ inputs.speaker }}"
+          fi
+          if [ -n "${{ inputs.max_messages }}" ]; then
+            ARGS="$ARGS --max-messages ${{ inputs.max_messages }}"
+          fi
+          if [ "${{ inputs.ignore_schedule }}" = "true" ]; then
+            ARGS="$ARGS --ignore-schedule"
+          fi
+          PYTHONPATH=src python -m bot.run_all $ARGS
+
+      - name: Commit updated lounge memory & hook state
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+        run: |
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/
+            git commit -m "chore(lounge): update persona chat memory [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+          else
+            echo "No lounge state changes to commit."
+          fi

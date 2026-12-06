@@ -1,0 +1,93 @@
+timezone: Asia/Kolkata
+
+dedup:
+  retention_days: 14
+  semantic_similarity_threshold: 0.78
+  in_run_similarity_threshold: 0.76
+  hash_similarity_threshold: 0.65
+
+board:
+  max_active_slots: 7
+  min_entry_score: 45
+  max_per_source: 2
+  max_item_age_days: 5
+  decay_per_run_unread: 12
+  decay_per_run_read: 20
+  max_age_days: 5
+  replace_margin: 8
+  delete_expired_messages: true
+  read_emoji: "✅"
+
+channels:
+  ai_news:
+    max_posts_per_run: 7
+    daily_post_cap: 14
+    min_relevance_score: 0.12
+    embed_color: 0x7CE89A
+    interests:
+      - "major AI model release, open weights LLM, GPT Claude Gemini Qwen Llama DeepSeek Mistral, reasoning benchmarks"
+      - "AI coding agents, Model Context Protocol MCP, RAG architectures, local inference, GGUF, llama.cpp"
+      - "new programming language, major compiler release, systems runtime, Rust Zig Python TypeScript framework breakthrough"
+      - "viral new open source developer tools, major software engineering launch, AI video or multimodal breakthrough"
+    blocked_keywords:
+      - "crypto airdrop"
+      - "memecoin"
+      - "presale"
+      - "casino"
+      - "sponsored"
+    sources:
+      - kind: rss
+        name: Smol AI News (X & Reddit)
+        url: https://news.smol.ai/rss.xml
+        limit: 10
+      - kind: rss
+        name: TechCrunch AI
+        url: https://techcrunch.com/category/artificial-intelligence/feed/
+        limit: 10
+      - kind: rss
+        name: OpenAI News
+        url: https://openai.com/news/rss.xml
+        limit: 8
+      - kind: rss
+        name: Google DeepMind
+        url: https://deepmind.google/blog/rss.xml
+        limit: 8
+      - kind: rss
+        name: Hugging Face Blog
+        url: https://huggingface.co/blog/feed.xml
+        limit: 8
+      - kind: hf_daily_papers
+        name: Hugging Face Papers
+        limit: 10
+      - kind: rss
+        name: Simon Willison
+        url: https://simonwillison.net/atom/everything/
+        limit: 8
+      - kind: rss
+        name: Lobsters
+        url: https://lobste.rs/rss
+        limit: 12
+      - kind: hn_algolia
+        name: Hacker News (AI & Dev)
+        tags: story
+        query: "LLM OR RAG OR MCP OR agent OR model OR compiler OR language OR release OR framework"
+        min_points: 25
+        limit: 20
+      - kind: hn_algolia
+        name: Hacker News (Front Page)
+        tags: front_page
+        min_points: 60
+        limit: 20
+      - kind: github_search
+        name: GitHub Breakout Repos
+        queries:
+          - "topic:mcp-server stars:>80"
+          - "agent skills OR coding agent stars:>120"
+          - "programming language OR compiler OR runtime stars:>120"
+          - "local llm OR rag sqlite stars:>100"
+        created_within_days: 14
+        limit_per_query: 6
+      - kind: rss
+        name: Ollama Releases
+        url: https://github.com/ollama/ollama/releases.atom
+        limit: 4

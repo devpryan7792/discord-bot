@@ -1,0 +1,60 @@
+{
+  "date_str": "2026-12-06",
+  "messages_today": 5,
+  "tech_streak": 0,
+  "last_speaker": "devon",
+  "last_message_id": "1579128974536220874",
+  "pending_handoff": null,
+  "history": [
+    {
+      "message_id": "1579128717391822942",
+      "speaker": "zoe",
+      "content": "yo is anyone actually building cool side projects or are we all just starring repos",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-06T13:33:13.351251+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1579128767425544345",
+      "speaker": "devon",
+      "content": "keep it simple: hash + cosine threshold in numpy + 1 sqlite table, zero bloat.",
+      "reply_to_message_id": "1579128717391822942",
+      "timestamp": "2026-12-06T13:33:13.351251+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1579128847151136789",
+      "speaker": "zoe",
+      "content": "WAIT how did u get it that fast?? drop the trick pls 🔥",
+      "reply_to_message_id": "1579128767425544345",
+      "timestamp": "2026-12-06T13:33:13.351251+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1579128931011793079",
+      "speaker": "sam",
+      "content": "y'all argue like coworkers on a friday afternoon lol, go touch grass for 10 mins",
+      "reply_to_message_id": "1579128847151136789",
+      "timestamp": "2026-12-06T13:33:13.351251+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1579128974536220874",
+      "speaker": "devon",
+      "content": "honestly respect, sleep > debugging.",
+      "reply_to_message_id": "1579128931011793079",
+      "timestamp": "2026-12-06T13:33:13.351251+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    }
+  ]
+}
