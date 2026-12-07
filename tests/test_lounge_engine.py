@@ -333,3 +333,13 @@ def test_forced_speaker_and_max_messages_override() -> None:
     assert second.reason == "per_run_max_messages_reached"
 
 
+def test_delayed_cron_in_dead_hour_falls_back_instead_of_zero_actions() -> None:
+    engine = _load_engine()
+    dead_hour = datetime(2026, 12, 7, 6, 15, tzinfo=IST)  # All 5 normally asleep at 06:15 IST
+    state = LoungeState()
+    action = engine.plan_next_action(state, RunStats(), ALL_FIVE, dead_hour, rng=random.Random(3))
+    assert action.kind != "stop"
+    assert action.speaker in ALL_FIVE
+
+
+

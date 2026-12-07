@@ -104,13 +104,25 @@ class LoungeEngine:
         """Return bots allowed to speak a text message right now."""
         waiting_locked = state.pending_handoff.waiting_bot if state.pending_handoff else None
         recent_speakers = [m.speaker for m in state.history]
-        eligible: list[str] = []
 
+        # If a delayed cron lands in a dead hour where literally every persona is asleep,
+        # keep night/chill bots available rather than silently executing 0 actions.
+        effective_ignore = ignore_schedule
+        if now is not None and not effective_ignore:
+            any_awake = any(
+                is_persona_active(self.rules.personas[b], now, self.rules.timezone)
+                for b in active_bots
+                if b in self.rules.personas
+            )
+            if not any_awake:
+                effective_ignore = True
+
+        eligible: list[str] = []
         for bot_name in active_bots:
             persona = self.rules.personas.get(bot_name)
             if persona is None:
                 continue
-            if now is not None and not ignore_schedule and not is_persona_active(persona, now, self.rules.timezone):
+            if now is not None and not effective_ignore and not is_persona_active(persona, now, self.rules.timezone):
                 continue
             if waiting_locked == bot_name:
                 continue

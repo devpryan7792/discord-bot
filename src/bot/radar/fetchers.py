@@ -19,6 +19,8 @@ logger = logging.getLogger(__name__)
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _SPACE_RE = re.compile(r"\s+")
+_PRERELEASE_RE = re.compile(r"(?:^|[-._])(rc|alpha|beta|dev|nightly)\d*\b", re.I)
+_VERSION_ONLY_RE = re.compile(r"^v?\d+\.\d+(?:\.\d+)?$", re.I)
 _USER_AGENT = "PersonalRadarBot/1.0 (+https://github.com)"
 
 
@@ -178,7 +180,8 @@ def _fetch_rss(
         return []
     resp = session.get(source.url, headers={"User-Agent": _USER_AGENT}, timeout=timeout)
     resp.raise_for_status()
-    return parse_rss_or_atom(resp.text, source.name, channel, limit=source.limit)
+    is_release = source.url.rstrip("/").endswith("releases.atom")
+    return parse_rss_or_atom(resp.text, source.name, channel, limit=source.limit, is_release_feed=is_release)
 
 
 def parse_rss_or_atom(
@@ -187,6 +190,7 @@ def parse_rss_or_atom(
     channel: str,
     *,
     limit: int = 15,
+    is_release_feed: bool = False,
 ) -> list[RadarItem]:
     """Parse RSS 2.0 or Atom XML cleanly using stdlib ElementTree."""
     root = ET.fromstring(xml_text.lstrip("\ufeff \t\r\n"))
@@ -225,6 +229,13 @@ def parse_rss_or_atom(
         raw_sum = _first_child_local(node, "summary") or _first_child_local(node, "content")
         summary = clean_html_text(raw_sum)
         pub = (_first_child_local(node, "updated") or _first_child_local(node, "published")).strip()
+        if is_release_feed and title:
+            if _PRERELEASE_RE.search(title):
+                continue
+            if _VERSION_ONLY_RE.match(title):
+                project_prefix = re.sub(r"\s+releases$", "", source_name, flags=re.I).strip()
+                if project_prefix and project_prefix.lower() not in title.lower():
+                    title = f"{project_prefix} {title}"
         if title and link:
             items.append(
                 RadarItem(

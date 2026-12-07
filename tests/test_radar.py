@@ -651,4 +651,25 @@ def test_enrich_item_context_handles_github_hn_and_errors() -> None:
     assert enriched_pdf.summary == ""
 
 
+def test_release_atom_feed_skips_rc_prereleases_and_prefixes_bare_versions() -> None:
+    atom = """<?xml version="1.0" encoding="utf-8"?>
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <entry>
+        <id>tag:gh,2026:rc</id>
+        <title>v0.40.21-rc0</title>
+        <link rel="alternate" href="https://github.com/ollama/ollama/releases/tag/v0.40.21-rc0"/>
+        <summary>Pre-release candidate</summary>
+      </entry>
+      <entry>
+        <id>tag:gh,2026:stable</id>
+        <title>v0.40.21</title>
+        <link rel="alternate" href="https://github.com/ollama/ollama/releases/tag/v0.40.21"/>
+        <summary>Adds Qwen4-35B-A3B support</summary>
+      </entry>
+    </feed>"""
+    items = parse_rss_or_atom(atom, "Ollama Releases", "ai_news", is_release_feed=True)
+    assert [i.title for i in items] == ["Ollama v0.40.21"]
+
+
+
 

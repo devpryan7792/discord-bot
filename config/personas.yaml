@@ -12,7 +12,7 @@ personas:
   nora:
     display_name: Nora
     ghost_role: herald
-    active_hours: [8, 21]
+    active_hours: [7, 22]
     max_messages_per_run: 1
     cooldown_turns: 6
     waits_for: rohan
@@ -38,7 +38,7 @@ personas:
   rohan:
     display_name: Rohan
     ghost_role: blinky
-    active_hours: [8, 22]
+    active_hours: [7, 22]
     max_messages_per_run: 2
     cooldown_turns: 1
     always_responds_to:
@@ -118,7 +118,7 @@ personas:
   devon:
     display_name: Devon
     ghost_role: inky
-    active_hours: [15, 4]
+    active_hours: [14, 5]
     max_messages_per_run: 2
     cooldown_turns: 1
     flanks_pair:
