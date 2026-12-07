@@ -252,7 +252,8 @@ def test_openrouter_gemini_groq_backends_and_failover_chain(monkeypatch: Any) ->
         )
         == "Plain Gemini summary."
     )
-    assert captured[1]["params"] == {"key": "gem-secret"}
+    assert captured[1]["headers"]["x-goog-api-key"] == "gem-secret"
+    assert "params" not in captured[1]
     assert "system_instruction" in captured[1]["json"]
 
     groq = GroqChatBackend("groq-secret", session=sess)  # type: ignore[arg-type]
@@ -284,7 +285,8 @@ def test_openrouter_gemini_groq_backends_and_failover_chain(monkeypatch: Any) ->
         )
         == "Plain Gemini summary."
     )
-    assert chain.calls_made == 2
+    assert chain.calls_made == 1
+    assert chain.attempts_made == 2
 
     monkeypatch.setenv("OPENROUTER_API_KEY", "or-1")
     monkeypatch.setenv("GEMINI_API_KEY", "g-1")

@@ -285,8 +285,7 @@ def format_editorial_messages(
         bucket_stories = by_bucket[bucket]
         if not bucket_stories:
             continue
-        blocks.append(BUCKET_HEADERS[bucket])
-        for s in bucket_stories:
+        for idx, s in enumerate(bucket_stories):
             badge = IMPORTANCE_BADGES[s.importance]
             remark = s.remark.strip()
             tag_line = f"{badge} — {remark}" if remark else badge
@@ -298,7 +297,11 @@ def format_editorial_messages(
                 f"{tag_line}\n"
                 f"{s.explanation.strip()}"
             )
-            blocks.append(entry)
+            # Attach the section header directly to its first story so headers are never orphaned across chunks
+            if idx == 0:
+                blocks.append(f"{BUCKET_HEADERS[bucket]}\n\n{entry}")
+            else:
+                blocks.append(entry)
 
     blocks.append(
         "💬 *Busy with exams or want a deeper dive? Use `/major` (`24h` / `1w`), `/more`, or `/ask` anytime.*"

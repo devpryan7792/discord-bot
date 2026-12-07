@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -60,6 +61,10 @@ _VALID_IMPORTANCE: tuple[ImportanceLevel, ...] = (
     "cool_build",
     "nice_to_know",
 )
+_REDUNDANT_REMARK_PREFIX_RE = re.compile(
+    r"^(?:big[ _]news|good[ _]to[ _]know|cool[ _]build|nice[ _]to[ _]know|mid[- ]?tier(?: cool build)?)\s*[-:—·]+\s*",
+    re.IGNORECASE,
+)
 
 
 @dataclass
@@ -77,6 +82,15 @@ class EditorialRunReport:
     dropped_stale: int = 0
     dropped_non_english: int = 0
     top_lounge_topic: str | None = None
+
+
+def _title_overlap(title_a: str, title_b: str) -> float:
+    stop = {"show", "ask", "hn", "the", "for", "and", "with", "new", "from", "that", "this"}
+    wa = {w for w in re.findall(r"[a-z0-9]+", title_a.lower()) if len(w) >= 3 and w not in stop}
+    wb = {w for w in re.findall(r"[a-z0-9]+", title_b.lower()) if len(w) >= 3 and w not in stop}
+    if not wa or not wb:
+        return 0.0
+    return len(wa & wb) / min(len(wa), len(wb))
 
 
 def extract_json_payload(raw_text: str) -> Any:
@@ -204,7 +218,9 @@ def cluster_fresh_candidates(
             sims = np.asarray(cluster_vecs, dtype=np.float32) @ vec
             best_i = int(np.argmax(sims))
             if float(sims[best_i]) >= inrun_thresh:
-                matched_idx = best_i
+                # Hash embedder is noisy on short placeholder summaries; confirm title overlap cleanly.
+                if embedder.backend_name != "hash" or _title_overlap(item.title, clusters[best_i].title) >= 0.35:
+                    matched_idx = best_i
 
         if matched_idx is not None:
             cl = clusters[matched_idx]
@@ -362,10 +378,18 @@ def _triage_clusters_with_llm(
         "You are Nora, a sharp personal AI & Tech Chief of Staff curating ONE comprehensive daily briefing.\n"
         "You receive candidates across AI, coding, GitHub, YouTube, Linux/FOSS, hardware, gaming, and privacy/security.\n"
         f"Pick up to {max_selected} GENUINELY interesting stories (no fluff/minor patch schedules/hardware deal spam; max {max_per_bucket} per bucket).\n"
+        "Strict rule: EVERY story's `bucket` MUST strictly match its real topic — NEVER stuff an AI model into hardware_gaming or privacy_security to squeeze around bucket caps.\n"
         "Include big breakthroughs AND worthwhile smaller discoveries (cool X/Show HN builds, new engineering techniques, privacy blow-ups, tech tea).\n"
         "Return strict JSON ONLY matching:\n"
         '{"picks":[{"id":0,"bucket":"ai_models|coding_tech|crazy_builds|hardware_gaming|privacy_security|tech_tea",'
         '"importance":"big_news|good_to_know|cool_build|nice_to_know","why":"short reason"}]}\n\n'
+        "Bucket guide:\n"
+        "- ai_models: new AI models, open weights, labs, papers, LLM inference.\n"
+        "- coding_tech: dev tools, languages, compilers, frameworks, coding agents, MCP, security fixes for dev stacks.\n"
+        "- crazy_builds: Show HN demos, clever weekend builds, weird technical experiments.\n"
+        "- hardware_gaming: GPUs, CPUs, Linux drivers/distros/It's FOSS, SteamOS/Proton, hardware/gadgets.\n"
+        "- privacy_security: CVEs, active exploits, data breaches, privacy/tracking scandals.\n"
+        "- tech_tea: company policy reversals, layoffs/rehirings, notable industry drama.\n\n"
         "Importance guide:\n"
         "- big_news: major model drop (frontier or top open Chinese lab), serious CVE/security flaw, massive industry/hardware/OS shift.\n"
         "- good_to_know: solid new tool, useful engineering technique, specialized lab paper, relevant gaming/Linux driver update.\n"
@@ -457,7 +481,7 @@ def _synthesize_domain_batch(
         "Write like a smart, honest personal assistant — conversational, fluent, ZERO corporate fluff or cryptic 1-liners.\n"
         "For EACH item:\n"
         "1. Keep the user from needing to click every link: explain WHAT happened or what was built, HOW the technique/fix/tool works in plain English, benchmarks/specs if given, and any honest skepticism from comments/videos.\n"
-        "2. Write a 1-line `remark` matching its importance (`e.g. \"good to know — specialized voice trick, skip unless building audio bots\"` or \"big news — active exploit, patch Linux/OpenSSL\" or \"mid-tier cool build — impressive WebGPU demo, not urgent\").\n"
+        "2. Write a 1-line concise `remark` (under 90 chars) explaining who should care and why — do NOT start `remark` with 'big news', 'good to know', 'cool build', or 'nice to know' (e.g. write \"worth updating Linux servers right away\" or \"clever WebGPU demo, skip unless into graphics\").\n"
         "3. `explanation` should be 2 to 4 crisp, informative plain-English sentences (~220-480 chars). Never invent facts missing from context.\n"
         "Return strict JSON ONLY:\n"
         '{"stories":[{"id":0,"title":"clean clear title","bucket":"ai_models|coding_tech|crazy_builds|hardware_gaming|privacy_security|tech_tea",'
@@ -491,7 +515,7 @@ def _synthesize_domain_batch(
         raw_imp = str(out.get("importance") or "")
         imp: ImportanceLevel = raw_imp if raw_imp in _VALID_IMPORTANCE else default_imp  # type: ignore[assignment]
         title = str(out.get("title") or cl.title).strip() or cl.title
-        remark = str(out.get("remark") or why or "").strip()
+        remark = _REDUNDANT_REMARK_PREFIX_RE.sub("", str(out.get("remark") or why or "")).strip()
         explanation = str(out.get("explanation") or "").strip()
 
         if len(explanation) < 25:

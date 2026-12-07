@@ -176,6 +176,7 @@ def _post_openai_chat(
     temperature: float,
     timeout: float,
     extra_headers: dict[str, str] | None = None,
+    extra_payload: dict[str, Any] | None = None,
 ) -> str:
     """Shared OpenAI-compatible chat completion helper for OpenRouter and Groq."""
     headers = {
@@ -184,20 +185,31 @@ def _post_openai_chat(
     }
     if extra_headers:
         headers.update(extra_headers)
+
+    base_payload: dict[str, Any] = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+    }
+    payload = {**base_payload, **extra_payload} if extra_payload else base_payload
+
     resp = session.post(
         endpoint,
         headers=headers,
-        json={
-            "model": model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "max_tokens": max_tokens,
-            "temperature": temperature,
-        },
+        json=payload,
         timeout=timeout,
     )
+    if extra_payload and getattr(resp, "status_code", 200) == 400:
+        resp = session.post(
+            endpoint,
+            headers=headers,
+            json=base_payload,
+            timeout=timeout,
+        )
     resp.raise_for_status()
     data = resp.json()
     choices = data.get("choices") or []
@@ -207,8 +219,15 @@ def _post_openai_chat(
     return str(msg.get("content") or "").strip()
 
 
+_KEY_QUERY_RE = re.compile(r"([?&]key=)[^&\s]+", re.IGNORECASE)
+
+
+def _redact_secrets(text: str) -> str:
+    return _KEY_QUERY_RE.sub(r"\1***", text)
+
+
 class OpenRouterChatBackend:
-    """Primary free-tier OpenRouter backend (`openrouter/free` or configured model)."""
+    """Primary free-tier OpenRouter backend (`nvidia/nemotron-3.5-lightning:free` or configured model)."""
 
     def __init__(
         self,
@@ -219,7 +238,7 @@ class OpenRouterChatBackend:
         timeout: float = 45.0,
     ) -> None:
         self.api_key = api_key
-        self.model = model or os.getenv("OPENROUTER_MODEL", "openrouter/free")
+        self.model = model or os.getenv("OPENROUTER_MODEL", "nvidia/nemotron-3.5-lightning:free")
         self.backend_name = f"openrouter/{self.model}"
         self._session = session or requests.Session()
         self._timeout = timeout
@@ -246,6 +265,7 @@ class OpenRouterChatBackend:
                 "HTTP-Referer": os.getenv("OPENROUTER_REFERER", "https://github.com/devpryan7792/discord-bot"),
                 "X-Title": "Nora AI & Tech Daily",
             },
+            extra_payload={"reasoning": {"effort": "none"}},
         )
 
 
@@ -261,7 +281,7 @@ class GeminiChatBackend:
         timeout: float = 45.0,
     ) -> None:
         self.api_key = api_key
-        self.model = model or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
         self.backend_name = f"gemini/{self.model}"
         self._session = session or requests.Session()
         self._timeout = timeout
@@ -285,7 +305,10 @@ class GeminiChatBackend:
         }
         resp = self._session.post(
             url,
-            params={"key": self.api_key},
+            headers={
+                "x-goog-api-key": self.api_key,
+                "Content-Type": "application/json",
+            },
             json=payload,
             timeout=self._timeout,
         )
@@ -350,6 +373,7 @@ class FallbackChainChatBackend:
         self._backends = list(backends)
         self.max_calls = max_calls
         self.calls_made = 0
+        self.attempts_made = 0
         self.backend_name = " -> ".join(
             getattr(b, "backend_name", type(b).__name__) for b in self._backends
         )
@@ -369,11 +393,12 @@ class FallbackChainChatBackend:
         if self.calls_made >= self.max_calls:
             raise RuntimeError(f"API call budget reached ({self.calls_made}/{self.max_calls})")
 
+        self.calls_made += 1
         last_exc: Exception | None = None
         for idx, backend in enumerate(self._backends):
             name = getattr(backend, "backend_name", type(backend).__name__)
             try:
-                self.calls_made += 1
+                self.attempts_made += 1
                 out = backend.chat(
                     system_prompt=system_prompt,
                     user_prompt=user_prompt,
@@ -387,9 +412,12 @@ class FallbackChainChatBackend:
                 last_exc = exc
                 if idx + 1 < len(self._backends):
                     next_name = getattr(self._backends[idx + 1], "backend_name", "next")
-                    logger.warning("LLM provider '%s' failed (%s); failing over to '%s'.", name, exc, next_name)
-                    if self.calls_made >= self.max_calls:
-                        break
+                    logger.warning(
+                        "LLM provider '%s' failed (%s); failing over to '%s'.",
+                        name,
+                        _redact_secrets(str(exc)),
+                        next_name,
+                    )
         assert last_exc is not None
         raise last_exc
 
@@ -424,7 +452,12 @@ def try_create_news_backend(
     chain: list[ChatBackend] = []
     openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip()
     if openrouter_key:
-        chain.append(OpenRouterChatBackend(openrouter_key))
+        pinned_model = os.getenv("OPENROUTER_MODEL", "").strip()
+        if pinned_model:
+            chain.append(OpenRouterChatBackend(openrouter_key, model=pinned_model))
+        else:
+            chain.append(OpenRouterChatBackend(openrouter_key, model="nvidia/nemotron-3.5-lightning:free"))
+            chain.append(OpenRouterChatBackend(openrouter_key, model="nvidia/nemotron-3-ultra-550b-a55b:free"))
 
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     if gemini_key:
