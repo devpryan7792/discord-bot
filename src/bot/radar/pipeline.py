@@ -1,4 +1,4 @@
-"""End-to-end radar pipeline orchestrating fetch -> live board sync -> Discord."""
+"""End-to-end radar pipeline orchestrating fetch -> casual digest -> Discord."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from typing import Callable
 import requests
 
 from bot.discord_client import DiscordBotClient
-from bot.radar.board import BoardSyncReport, update_and_reconcile_board
 from bot.radar.config import RadarConfig
+from bot.radar.digest import DigestRunReport, select_and_summarize_digest
 from bot.radar.embeddings import Embedder
 from bot.radar.enricher import enrich_item_context
 from bot.radar.fetchers import fetch_source_items
@@ -21,9 +21,9 @@ from bot.radar.models import RadarItem, RadarState
 
 @dataclass
 class RadarRunResult:
-    """Result summary for the unified #ai-news board."""
+    """Result summary for Nora's #ai-news digest."""
 
-    board_report: BoardSyncReport
+    digest_report: DigestRunReport
     top_lounge_topic: str | None = None
 
 
@@ -38,10 +38,10 @@ def run_radar(
     session: requests.Session | None = None,
     now: datetime | None = None,
     dry_run: bool = False,
-    post_delay_seconds: float = 1.5,
+    post_delay_seconds: float = 1.2,
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> RadarRunResult:
-    """Fetch sources and reconcile the living #ai-news board."""
+    """Fetch sources, select fresh AI/dev drops, and send casual #ai-news digest."""
     now = now or datetime.now(timezone.utc)
     summarizer = summarizer or HeuristicRadarSummarizer()
     sess = session or requests.Session()
@@ -56,17 +56,19 @@ def run_radar(
 
     working_state = state.model_copy(deep=True) if dry_run else state
 
-    board_report = update_and_reconcile_board(
+    digest_report = select_and_summarize_digest(
         candidates=candidates,
         channel_cfg=ch_cfg,
         dedup_cfg=radar_cfg.dedup,
-        board_cfg=radar_cfg.board,
+        digest_cfg=radar_cfg.digest,
         state=working_state,
         embedder=embedder,
         summarizer=summarizer,
         enricher=lambda item: enrich_item_context(item, session=sess),
         nora_client=nora_client,
         channel_id=channel_id_map.get(ch_name, ""),
+        channel_name=ch_name,
+        timezone_name=radar_cfg.timezone,
         now=now,
         dry_run=dry_run,
         post_delay_seconds=post_delay_seconds,
@@ -74,6 +76,6 @@ def run_radar(
     )
 
     return RadarRunResult(
-        board_report=board_report,
-        top_lounge_topic=board_report.top_lounge_topic,
+        digest_report=digest_report,
+        top_lounge_topic=digest_report.top_lounge_topic,
     )

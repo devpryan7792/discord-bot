@@ -7,9 +7,12 @@ from pathlib import Path
 from typing import Any
 
 from bot.llm import (
+    GeminiChatBackend,
+    GroqChatBackend,
     LlmConfig,
     LlmDialogueGenerator,
     LlmRadarSummarizer,
+    try_create_news_backend,
     validate_and_clean_lounge_line,
 )
 from bot.lounge_engine import TurnAction
@@ -173,6 +176,88 @@ def test_run_all_dry_run_skip_radar_does_not_write_state(tmp_path: Path) -> None
     assert exit_code == 0
     assert not radar_state.exists()
     assert not chat_state.exists()
+
+
+def test_llm_radar_summarizer_rejects_slop_and_strips_title_echo() -> None:
+    item = RadarItem(
+        item_id="hn:2",
+        canonical_url="https://example.com/qwen4",
+        url="https://example.com/qwen4",
+        title="Fast Local RAG",
+        summary="Runs local hybrid search in SQLite. Zero cloud dependencies.",
+        source_name="HN",
+        channel="ai_news",
+    )
+
+    slop_backend = StubChatBackend(["Qwen 4 drops. Builders rejoice, apps run faster."])
+    slop_out = LlmRadarSummarizer(slop_backend, LlmConfig()).summarize_item(item)
+    assert "builders rejoice" not in slop_out.lower()
+    assert "Runs local hybrid search in SQLite." in slop_out
+
+    echo_backend = StubChatBackend(["Fast Local RAG — Keeps hybrid vector search inside one local SQLite file."])
+    echo_out = LlmRadarSummarizer(echo_backend, LlmConfig()).summarize_item(item)
+    assert echo_out == "Keeps hybrid vector search inside one local SQLite file."
+
+
+def test_gemini_groq_backends_and_news_selection(monkeypatch: Any) -> None:
+    captured: list[dict[str, Any]] = []
+
+    class FakeResp:
+        def __init__(self, payload: dict[str, Any]) -> None:
+            self._payload = payload
+
+        def raise_for_status(self) -> None:
+            pass
+
+        def json(self) -> dict[str, Any]:
+            return self._payload
+
+    class FakeSession:
+        def post(self, url: str, **kwargs: Any) -> FakeResp:
+            captured.append({"url": url, **kwargs})
+            if "generativelanguage.googleapis.com" in url:
+                return FakeResp(
+                    {"candidates": [{"content": {"parts": [{"text": "Plain Gemini summary."}]}}]}
+                )
+            return FakeResp(
+                {"choices": [{"message": {"content": "Plain Groq summary."}}]}
+            )
+
+    sess = FakeSession()
+    gemini = GeminiChatBackend("gem-secret", session=sess)  # type: ignore[arg-type]
+    assert (
+        gemini.chat(
+            system_prompt="Be clear.",
+            user_prompt="Summarize X.",
+            max_tokens=100,
+            temperature=0.2,
+        )
+        == "Plain Gemini summary."
+    )
+    assert captured[0]["params"] == {"key": "gem-secret"}
+    assert "system_instruction" in captured[0]["json"]
+
+    groq = GroqChatBackend("groq-secret", session=sess)  # type: ignore[arg-type]
+    assert (
+        groq.chat(
+            system_prompt="Be clear.",
+            user_prompt="Summarize X.",
+            max_tokens=100,
+            temperature=0.2,
+        )
+        == "Plain Groq summary."
+    )
+    assert captured[1]["headers"]["Authorization"] == "Bearer groq-secret"
+
+    monkeypatch.setenv("GEMINI_API_KEY", "g-1")
+    monkeypatch.setenv("GROQ_API_KEY", "q-1")
+    assert isinstance(try_create_news_backend(LlmConfig(enabled=False)), GeminiChatBackend)
+
+    monkeypatch.delenv("GEMINI_API_KEY")
+    assert isinstance(try_create_news_backend(LlmConfig(enabled=False)), GroqChatBackend)
+
+    monkeypatch.delenv("GROQ_API_KEY")
+    assert try_create_news_backend(LlmConfig(enabled=False)) is None
 
 
 def test_latest_radar_hook_roundtrip_and_clear(tmp_path: Path) -> None:

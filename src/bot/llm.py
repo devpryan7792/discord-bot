@@ -1,4 +1,4 @@
-"""Tiny local GGUF LLM integration with anti-slop guardrails and graceful fallback."""
+"""LLM backends (free Gemini/Groq API + local GGUF fallback) with anti-slop guardrails."""
 
 from __future__ import annotations
 
@@ -38,6 +38,18 @@ _SLOP_PHRASES = (
     "let me know if",
     "happy to help",
     "feel free to",
+)
+_RADAR_SLOP_PHRASES = _SLOP_PHRASES + (
+    "builders rejoice",
+    "rejoice",
+    "key caveat",
+    "builders get",
+    "builders wary",
+    "dropped to v",
+    "game changer",
+    "revolutionize",
+    "delve into",
+    "in conclusion",
 )
 _BULLET_OR_HEADING_RE = re.compile(r"(^|\n)\s*([-*•]|\d+\.|#)\s+")
 _SPEAKER_PREFIX_RE = re.compile(r"^[a-z0-9_.-]{2,20}:\s+", re.IGNORECASE)
@@ -152,6 +164,105 @@ class LlamaCppBackend:
         return str((choices[0].get("message") or {}).get("content") or "").strip()
 
 
+class GeminiChatBackend:
+    """Optional free-tier Google Gemini REST backend for crisp #ai-news writing."""
+
+    def __init__(
+        self,
+        api_key: str,
+        *,
+        model: str | None = None,
+        session: requests.Session | None = None,
+        timeout: float = 20.0,
+    ) -> None:
+        self.api_key = api_key
+        self.model = model or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.backend_name = f"gemini/{self.model}"
+        self._session = session or requests.Session()
+        self._timeout = timeout
+
+    def chat(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int,
+        temperature: float,
+    ) -> str:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
+        payload = {
+            "system_instruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+            "generationConfig": {
+                "temperature": temperature,
+                "maxOutputTokens": max_tokens,
+            },
+        }
+        resp = self._session.post(
+            url,
+            params={"key": self.api_key},
+            json=payload,
+            timeout=self._timeout,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        candidates = data.get("candidates") or []
+        if not candidates:
+            return ""
+        parts = ((candidates[0].get("content") or {}).get("parts")) or []
+        return " ".join(str(p.get("text") or "").strip() for p in parts if p.get("text")).strip()
+
+
+class GroqChatBackend:
+    """Optional free-tier Groq OpenAI-compatible backend for crisp #ai-news writing."""
+
+    def __init__(
+        self,
+        api_key: str,
+        *,
+        model: str | None = None,
+        session: requests.Session | None = None,
+        timeout: float = 20.0,
+    ) -> None:
+        self.api_key = api_key
+        self.model = model or os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+        self.backend_name = f"groq/{self.model}"
+        self._session = session or requests.Session()
+        self._timeout = timeout
+
+    def chat(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int,
+        temperature: float,
+    ) -> str:
+        resp = self._session.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": self.model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "max_tokens": max_tokens,
+                "temperature": temperature,
+            },
+            timeout=self._timeout,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        choices = data.get("choices") or []
+        if not choices:
+            return ""
+        return str((choices[0].get("message") or {}).get("content") or "").strip()
+
+
 def try_create_llm_backend(cfg: LlmConfig) -> ChatBackend | None:
     """Create LlamaCppBackend if enabled and llama_cpp is installed; else return None."""
     if not cfg.enabled:
@@ -162,6 +273,21 @@ def try_create_llm_backend(cfg: LlmConfig) -> ChatBackend | None:
         logger.info("llama-cpp-python not installed; using deterministic templates/heuristics.")
         return None
     return LlamaCppBackend(cfg)
+
+
+def try_create_news_backend(cfg: LlmConfig) -> ChatBackend | None:
+    """Prefer free-tier Gemini or Groq for #ai-news summaries, falling back to local GGUF."""
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if gemini_key:
+        logger.info("Using Gemini API backend for Nora's #ai-news digest.")
+        return GeminiChatBackend(gemini_key)
+
+    groq_key = os.getenv("GROQ_API_KEY", "").strip()
+    if groq_key:
+        logger.info("Using Groq API backend for Nora's #ai-news digest.")
+        return GroqChatBackend(groq_key)
+
+    return try_create_llm_backend(cfg)
 
 
 def validate_and_clean_lounge_line(
@@ -199,7 +325,7 @@ def validate_and_clean_lounge_line(
 
 
 class LlmRadarSummarizer:
-    """Summarizes radar drops via local GGUF LLM with heuristic fallback."""
+    """Summarizes radar drops in plain casual English with anti-slop & heuristic fallback."""
 
     def __init__(self, backend: ChatBackend, cfg: LlmConfig) -> None:
         self._backend = backend
@@ -208,21 +334,29 @@ class LlmRadarSummarizer:
 
     def summarize_item(self, item: RadarItem) -> str:
         system_prompt = (
-            "You write ultra-concise AI & tech newsletter blurbs for a Discord board. "
-            "Write 2 tight plain sentences grounded strictly in the provided snippet: "
-            "(1) what dropped or changed, (2) why builders care or key caveat/reaction. "
-            "Never invent details missing from the snippet. No bullet points, no markdown headings, max 280 characters."
+            "You are Nora, a friendly, sharp tech friend summarizing one AI or dev story for Discord in plain English "
+            "(casual 13-minute AI news video vibe, zero corporate hype or jargon).\n"
+            "Rules:\n"
+            "- Write 1 or 2 short sentences (max 280 chars total).\n"
+            "- Explain WHAT it actually does or what changed, plus WHY it's cool or useful in simple everyday words.\n"
+            "- Stick strictly to facts in the provided context. Never invent details.\n"
+            "- Never say 'builders rejoice', 'key caveat', 'game changer', 'here is', bullet points, or hashtags.\n\n"
+            "Examples of good tone:\n"
+            "- Someone wired up local Qwen 2.5 to control Blender via MCP, so you can build 3D scenes just by chatting with it.\n"
+            "- Google open-sourced a tiny speech model that runs offline on phones and cuts latency in half compared to last gen.\n"
+            "- A new Rust linter replaces five JS config tools with one binary and checks whole monorepos in under a second."
         )
         user_prompt = (
             f"Title: {item.title}\n"
             f"Source: {item.source_name}\n"
-            f"Snippet: {item.summary[:1200]}"
+            f"Context: {item.summary[:1400]}\n\n"
+            "Write the 1-2 sentence plain-English explanation:"
         )
         try:
             out = self._backend.chat(
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
-                max_tokens=self._cfg.max_tokens_summary,
+                max_tokens=max(self._cfg.max_tokens_summary, 120),
                 temperature=self._cfg.temperature_summary,
             ).strip()
         except Exception as exc:  # noqa: BLE001
@@ -230,11 +364,22 @@ class LlmRadarSummarizer:
             return self._fallback.summarize_item(item)
 
         cleaned = " ".join(out.splitlines()).strip()
+        if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ('"', "'"):
+            cleaned = cleaned[1:-1].strip()
+
+        # Strip accidental echoed title prefix (e.g. "MyRepo - What it does...")
+        title_low = item.title.strip().lower()
+        if title_low and cleaned.lower().startswith(title_low):
+            remainder = cleaned[len(item.title.strip()) :].lstrip(" :-—·")
+            if len(remainder) >= 16:
+                cleaned = remainder
+
         lowered = cleaned.lower()
         if (
-            len(cleaned) < 12
-            or len(cleaned) > 320
-            or any(p in lowered for p in _SLOP_PHRASES)
+            len(cleaned) < 16
+            or len(cleaned) > 340
+            or _BULLET_OR_HEADING_RE.search(out)
+            or any(p in lowered for p in _RADAR_SLOP_PHRASES)
         ):
             return self._fallback.summarize_item(item)
         return cleaned

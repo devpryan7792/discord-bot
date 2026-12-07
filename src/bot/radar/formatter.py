@@ -1,122 +1,175 @@
-"""Summarizer protocol and Discord embed formatting for the live #ai-news board."""
+"""Summarizer protocol, heuristics, and casual digest message formatting for #ai-news."""
 
 from __future__ import annotations
 
 import re
-from typing import Any, Protocol
+from datetime import datetime
+from typing import Protocol
+from zoneinfo import ZoneInfo
 
-from bot.radar.models import ActiveBoardItem, RadarItem, RankedRadarItem
+from bot.radar.models import DigestCategory, RadarItem, RankedRadarItem
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_RAW_URL_RE = re.compile(r"https?://\S+")
+_MARKDOWN_HEADING_RE = re.compile(r"(?:^|\s)#{1,6}\s*")
+_NOISE_PREFIX_RE = re.compile(
+    r"^(?:Show HN:|Ask HN:|Launch HN:|What'?s Changed\s*:?|New Contributors\s*:?|README\s*:?|Comments\s*:?|Top HN takes\s*:?)\s*",
+    re.IGNORECASE,
+)
+_CHANGELOG_TAIL_RE = re.compile(r"\bFull Changelog\b.*$", re.IGNORECASE)
+_WHITESPACE_RE = re.compile(r"\s+")
 
-_COLOR_READ = 0x5C6470
-_COLOR_SURGE = 0xFFE869
-_COLOR_NEW = 0x7CE89A
-_COLOR_COOLING = 0x8FD3FF
+CATEGORY_ORDER: tuple[DigestCategory, ...] = ("models", "builds", "tools", "shifts")
+
+CATEGORY_HEADERS: dict[DigestCategory, str] = {
+    "models": "🚀 **New Models & AI Drops**",
+    "builds": "🤯 **Crazy Builds & Demos**",
+    "tools": "🛠️ **New Tools & Viral Repos**",
+    "shifts": "🧭 **Tech Shifts & Standards**",
+}
+
+_OPENERS_BY_PHASE: dict[str, str] = {
+    "morning": "☕ **Morning AI & tech catch-up** — fresh drops worth checking out:",
+    "afternoon": "👋 **Midday AI & tech rundown** — a few standout drops just landed:",
+    "evening": "🌆 **Evening AI & tech wrap** — cool builds and releases from today:",
+    "late_night": "🌙 **Late-night AI & tech notes** — quick recap of what popped off:",
+}
 
 
 class RadarSummarizer(Protocol):
-    """Interface upgraded in Phase 4 to use the tiny local LLM."""
+    """Interface for plain-English summarization of selected radar stories."""
 
     def summarize_item(self, item: RadarItem) -> str:
-        """Return a concise 1-3 line summary for a Discord radar embed."""
+        """Return a concise 1-2 sentence plain-English explanation."""
+
+
+def clean_context_for_heuristic(raw_summary: str) -> str:
+    """Strip markdown noise, raw URLs, and changelog boilerplate from snippet text."""
+    text = raw_summary.strip()
+    if not text:
+        return ""
+    text = _CHANGELOG_TAIL_RE.sub("", text)
+    text = _RAW_URL_RE.sub("", text)
+    text = _MARKDOWN_HEADING_RE.sub(" ", text)
+    text = text.replace("|", ". ").replace("`", "")
+    text = _WHITESPACE_RE.sub(" ", text).strip()
+    text = _NOISE_PREFIX_RE.sub("", text).strip()
+    return text
 
 
 class HeuristicRadarSummarizer:
-    """Clean zero-LLM summary formatter used in offline dry runs or fallbacks."""
+    """Clean zero-LLM summary formatter used when no API/local LLM runs or on fallback."""
 
     def summarize_item(self, item: RadarItem) -> str:
-        raw = item.summary.strip()
-        if not raw or raw.startswith(("http://", "https://")):
-            return f"Spotted on {item.source_name}."
+        cleaned = clean_context_for_heuristic(item.summary)
+        if not cleaned or len(cleaned) < 12:
+            return f"Trending pick spotted via {item.source_name}."
 
-        sentences = _SENTENCE_SPLIT_RE.split(raw)
+        sentences = _SENTENCE_SPLIT_RE.split(cleaned)
         kept: list[str] = []
         total_len = 0
         for sent in sentences:
-            s = sent.strip()
-            if not s:
+            s = _NOISE_PREFIX_RE.sub("", sent.strip()).strip()
+            if len(s) < 8:
                 continue
-            if total_len + len(s) > 260 and kept:
+            if total_len + len(s) > 250 and kept:
                 break
             kept.append(s)
             total_len += len(s)
             if len(kept) >= 2:
                 break
 
-        summary = " ".join(kept) if kept else raw
+        summary = " ".join(kept) if kept else cleaned
         if len(summary) > 280:
             summary = summary[:277].rstrip() + "..."
+        if summary and summary[-1] not in ".!?":
+            summary += "."
         return summary
 
 
-def build_board_embed(card: ActiveBoardItem) -> dict[str, Any]:
-    """Build a living Discord embed card showing score, +/- delta, and ✓ Read mark."""
-    if card.is_read:
-        prefix = "✓ [Read] "
-        color = _COLOR_READ
-        status_label = "✓ Read"
-    elif card.score <= 0:
-        prefix = "[Archived] "
-        color = _COLOR_READ
-        status_label = "Expired"
-    elif card.age_runs > 0 and card.last_delta > 0:
-        prefix = "🔥 "
-        color = _COLOR_SURGE
-        status_label = f"TRENDING (+{card.last_delta} ▲)"
-    elif card.age_runs == 0:
-        prefix = ""
-        color = _COLOR_NEW
-        status_label = "NEW"
-    else:
-        prefix = ""
-        color = _COLOR_COOLING
-        delta_txt = f" ({card.last_delta} ▼)" if card.last_delta < 0 else ""
-        status_label = f"Active{delta_txt}"
-
-    title = f"{prefix}{card.title}"[:256]
-    description = (card.summary_text or f"Via {card.source_name}").strip()
-    if len(description) > 350:
-        description = description[:347].rstrip() + "..."
-
-    footer_parts = [status_label, f"Score {card.score}/100", card.source_name]
-    if card.score_hint >= 1:
-        metric_label = "stars" if card.item_id.startswith("gh:") else "pts"
-        footer_parts.append(f"{int(card.score_hint)} {metric_label}")
-    if not card.is_read and card.score > 0:
-        footer_parts.append("React ✅ to mark read")
-
-    return {
-        "title": title,
-        "url": card.url,
-        "description": description,
-        "color": color,
-        "footer": {"text": " · ".join(footer_parts)},
-    }
+def get_digest_time_phase(now: datetime, timezone_name: str = "Asia/Kolkata") -> str:
+    """Return coarse time-of-day label for casual opener tone."""
+    hour = now.astimezone(ZoneInfo(timezone_name)).hour
+    if 5 <= hour < 12:
+        return "morning"
+    if 12 <= hour < 17:
+        return "afternoon"
+    if 17 <= hour < 22:
+        return "evening"
+    return "late_night"
 
 
-def build_radar_embed(
-    ranked: RankedRadarItem,
+def _clean_item_title(title: str) -> str:
+    cleaned = _WHITESPACE_RE.sub(" ", title).strip()
+    if len(cleaned) > 140:
+        cleaned = cleaned[:137].rstrip() + "..."
+    return cleaned
+
+
+def format_digest_messages(
+    items: list[RankedRadarItem],
     *,
-    embed_color: int,
-    summary_override: str | None = None,
-) -> dict[str, Any]:
-    """Legacy static embed helper kept for direct embed callers."""
-    item = ranked.item
-    description = (summary_override or ranked.summary_text or item.summary or "").strip()
-    if len(description) > 350:
-        description = description[:347].rstrip() + "..."
+    time_phase: str = "afternoon",
+    max_chars: int = 1950,
+) -> list[str]:
+    """Render selected items into clean, readable Discord digest message chunks."""
+    if not items:
+        return []
 
-    footer_parts = [item.source_name]
-    if item.score_hint >= 1:
-        label = "stars" if item.item_id.startswith("gh:") else "pts"
-        footer_parts.append(f"{int(item.score_hint)} {label}")
-    footer_parts.append(f"match {ranked.relevance_score:.2f}")
+    by_category: dict[DigestCategory, list[RankedRadarItem]] = {cat: [] for cat in CATEGORY_ORDER}
+    for ranked in items:
+        by_category[ranked.category].append(ranked)
 
-    return {
-        "title": item.title[:256],
-        "url": item.url,
-        "description": description or f"Via {item.source_name}",
-        "color": embed_color,
-        "footer": {"text": " · ".join(footer_parts)},
-    }
+    blocks: list[str] = []
+    for cat in CATEGORY_ORDER:
+        cat_items = by_category[cat]
+        if not cat_items:
+            continue
+        lines = [CATEGORY_HEADERS[cat]]
+        for r in cat_items:
+            title = _clean_item_title(r.item.title)
+            url = r.item.url.strip()
+            summary = (r.summary_text or f"Spotted via {r.item.source_name}.").strip()
+            if len(summary) > 320:
+                summary = summary[:317].rstrip() + "..."
+            lines.append(f"• **[{title}](<{url}>)** — {summary}")
+        blocks.append("\n".join(lines))
+
+    if not blocks:
+        return []
+
+    opener = _OPENERS_BY_PHASE.get(time_phase, _OPENERS_BY_PHASE["afternoon"])
+    messages: list[str] = []
+    current = opener
+
+    for block in blocks:
+        candidate = f"{current}\n\n{block}" if current else block
+        if len(candidate) <= max_chars:
+            current = candidate
+            continue
+
+        if current:
+            messages.append(current)
+            current = ""
+
+        if len(block) <= max_chars:
+            current = block
+        else:
+            # Rare fallback: split a single oversized category across lines cleanly.
+            block_lines = block.splitlines()
+            header = block_lines[0]
+            part = header
+            for line in block_lines[1:]:
+                joined = f"{part}\n{line}"
+                if len(joined) <= max_chars:
+                    part = joined
+                else:
+                    messages.append(part)
+                    part = f"{header} (cont.)\n{line}"
+            if part:
+                current = part
+
+    if current:
+        messages.append(current)
+
+    return messages

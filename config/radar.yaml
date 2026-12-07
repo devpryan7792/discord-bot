@@ -6,22 +6,16 @@ dedup:
   in_run_similarity_threshold: 0.76
   hash_similarity_threshold: 0.65
 
-board:
-  max_active_slots: 7
-  min_entry_score: 45
-  max_per_source: 2
-  max_item_age_days: 5
-  decay_per_run_unread: 9
-  decay_per_run_read: 16
-  max_age_days: 5
-  replace_margin: 8
-  delete_expired_messages: true
-  read_emoji: "✅"
+digest:
+  max_items_per_run: 5
+  max_per_category: 2
+  min_entry_score: 42
+  max_item_age_days: 4
 
 channels:
   ai_news:
-    max_posts_per_run: 7
-    daily_post_cap: 14
+    max_posts_per_run: 5
+    daily_post_cap: 20
     min_relevance_score: 0.12
     embed_color: 0x7CE89A
     interests:
@@ -77,6 +71,11 @@ channels:
         name: Hacker News (Front Page)
         tags: front_page
         min_points: 60
+        limit: 20
+      - kind: hn_algolia
+        name: Hacker News (Show HN)
+        tags: show_hn
+        min_points: 30
         limit: 20
       - kind: github_search
         name: GitHub Breakout Repos

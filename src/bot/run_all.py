@@ -1,4 +1,4 @@
-"""Unified orchestrator running Nora's live #ai-news board and/or #lounge."""
+"""Unified orchestrator running Nora's casual #ai-news digest and/or #lounge."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from bot.llm import (
     LlmRadarSummarizer,
     load_llm_config,
     try_create_llm_backend,
+    try_create_news_backend,
 )
 from bot.lounge_engine import (
     DialogueGenerator,
@@ -29,7 +30,7 @@ from bot.lounge_engine import (
 from bot.personas import load_personas_config
 from bot.radar.config import load_radar_config
 from bot.radar.embeddings import EmbedderBackend, create_embedder
-from bot.radar.formatter import HeuristicRadarSummarizer, RadarSummarizer
+from bot.radar.formatter import CATEGORY_HEADERS, HeuristicRadarSummarizer, RadarSummarizer
 from bot.radar.models import RadarState
 from bot.radar.pipeline import run_radar
 from bot.state import LatestRadarHook, LoungeState
@@ -79,28 +80,34 @@ def run_all(
         if not skip_radar and ("nora" not in clients or not channel_ids["ai_news"]):
             raise ValueError("NORA_BOT_TOKEN and DISCORD_AI_NEWS_CHANNEL_ID are required when running Radar")
 
-    llm_backend = None if no_llm else try_create_llm_backend(llm_cfg)
+    news_backend = None if (no_llm or skip_radar) else try_create_news_backend(llm_cfg)
+    lounge_backend = None if (no_llm or skip_lounge) else try_create_llm_backend(llm_cfg)
     summarizer: RadarSummarizer = (
-        LlmRadarSummarizer(llm_backend, llm_cfg)
-        if llm_backend is not None
+        LlmRadarSummarizer(news_backend, llm_cfg)
+        if news_backend is not None
         else HeuristicRadarSummarizer()
     )
     dialogue_gen: DialogueGenerator = (
-        LlmDialogueGenerator(llm_backend, llm_cfg)
-        if llm_backend is not None
+        LlmDialogueGenerator(lounge_backend, llm_cfg)
+        if lounge_backend is not None
         else RuleTemplateDialogueGenerator()
     )
 
     top_radar_topic: str | None = None
 
-    # 1. Necessary Job: Live #ai-news Board
+    # 1. Necessary Job: Nora's Casual #ai-news Digest
     if not skip_radar:
         radar_state = RadarState.load(radar_state_path)
         embedder = create_embedder(embedder_backend)
+        news_label = getattr(
+            news_backend,
+            "backend_name",
+            "local-gguf" if news_backend is not None else "heuristic",
+        )
         logger.info(
-            "Running #ai-news Board (embedder=%s, llm=%s, dry_run=%s)",
+            "Running #ai-news Digest (embedder=%s, summarizer=%s, dry_run=%s)",
             embedder.backend_name,
-            llm_backend is not None,
+            news_label,
             dry_run,
         )
 
@@ -114,20 +121,19 @@ def run_all(
             now=now,
             dry_run=dry_run,
         )
-        rep = radar_res.board_report
+        rep = radar_res.digest_report
         print(
-            f"[#ai-news Board] added={len(rep.added)} surged={len(rep.surged)} "
-            f"cooled={len(rep.cooled)} expired={len(rep.expired)} "
-            f"marked_read={len(rep.newly_read)} active={len(radar_state.active_board)}"
+            f"[#ai-news Digest] selected={len(rep.selected)} chunks={len(rep.messages)} "
+            f"exact_dup={rep.dropped_exact_dup} sem_dup={rep.dropped_semantic_dup} "
+            f"below_thresh={rep.dropped_below_threshold} stale={rep.dropped_stale} "
+            f"capped={rep.dropped_capped}"
         )
-        for title, score in rep.added:
-            print(f"  + [NEW · {score}] {title}")
-        for title, old_s, new_s in rep.surged:
-            print(f"  ^ [+{new_s - old_s} -> {new_s}] {title}")
-        for title, old_s, new_s in rep.cooled:
-            print(f"  v [-{old_s - new_s} -> {new_s}] {title}")
-        for title in rep.expired:
-            print(f"  x [0 EXPIRED] {title}")
+        for ranked in rep.selected:
+            print(f"  [{CATEGORY_HEADERS[ranked.category]}] {ranked.item.title} ({ranked.item.source_name})")
+        if dry_run and rep.messages:
+            print("\n[#ai-news Digest Dry-Run Preview]")
+            for idx, chunk in enumerate(rep.messages, start=1):
+                print(f"--- Message {idx}/{len(rep.messages)} ({len(chunk)} chars) ---\n{chunk}")
 
         if radar_res.top_lounge_topic:
             if not dry_run:
@@ -264,9 +270,9 @@ def _preview_lounge_dry_run(
 
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    parser = argparse.ArgumentParser(description="Run Discord #ai-news Board and/or Ghost Lounge.")
+    parser = argparse.ArgumentParser(description="Run Discord #ai-news Digest and/or Ghost Lounge.")
     parser.add_argument("--dry-run", action="store_true", help="Preview without posting or saving state.")
-    parser.add_argument("--skip-radar", action="store_true", help="Skip #ai-news board.")
+    parser.add_argument("--skip-radar", action="store_true", help="Skip #ai-news digest.")
     parser.add_argument("--skip-lounge", action="store_true", help="Skip #lounge burst.")
     parser.add_argument("--no-llm", action="store_true", help="Disable local GGUF model and use templates.")
     parser.add_argument("--embedder", choices=["auto", "fastembed", "hash"], default="auto")

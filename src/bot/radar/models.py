@@ -1,4 +1,4 @@
-"""Data models and persistent state for the live #ai-news board."""
+"""Data models and persistent state for Nora's #ai-news digest."""
 
 from __future__ import annotations
 
@@ -7,10 +7,13 @@ import os
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
+from typing import Literal
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, Field
+
+DigestCategory = Literal["models", "builds", "tools", "shifts"]
 
 _TRACKING_PARAMS = frozenset(
     {
@@ -69,7 +72,9 @@ class RankedRadarItem(BaseModel):
     relevance_score: float
     total_score: float
     impact_score: int = 0
+    category: DigestCategory = "tools"
     summary_text: str = ""
+    sources_seen: list[str] = Field(default_factory=list)
     embedding: list[float] = Field(default_factory=list)
 
 

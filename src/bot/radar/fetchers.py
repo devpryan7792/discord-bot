@@ -105,6 +105,8 @@ def _fetch_hn_algolia(
         story_text = clean_html_text(str(hit.get("story_text") or ""))
         summary = story_text or f"HN discussion: {int(points)} pts · {comments} comments"
 
+        item_tags = ["hn"] + ([source.tags] if source.tags and source.tags != "hn" else [])
+
         items.append(
             RadarItem(
                 item_id=f"hn:{object_id}",
@@ -116,7 +118,7 @@ def _fetch_hn_algolia(
                 channel=channel,
                 published_at=str(hit.get("created_at") or ""),
                 score_hint=points,
-                tags=["hn"],
+                tags=item_tags,
             )
         )
     return items

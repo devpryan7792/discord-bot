@@ -18,19 +18,14 @@ class DedupConfig(BaseModel):
     hash_similarity_threshold: float = Field(default=0.65, ge=0.1, le=0.99)
 
 
-class BoardConfig(BaseModel):
-    """Living #ai-news board capacity, scoring, decay, and read-mark rules."""
+class DigestConfig(BaseModel):
+    """Selection, diversity, and freshness rules for Nora's #ai-news digest."""
 
-    max_active_slots: int = Field(default=7, ge=1, le=20)
-    min_entry_score: int = Field(default=45, ge=0, le=100)
-    max_per_source: int = Field(default=2, ge=1, le=20)
-    max_item_age_days: int = Field(default=5, ge=1, le=30)
-    decay_per_run_unread: int = Field(default=12, ge=1, le=100)
-    decay_per_run_read: int = Field(default=20, ge=1, le=100)
-    max_age_days: int = Field(default=5, ge=1, le=30)
-    replace_margin: int = Field(default=8, ge=0, le=50)
-    delete_expired_messages: bool = True
-    read_emoji: str = "✅"
+    max_items_per_run: int = Field(default=5, ge=1, le=15)
+    max_per_category: int = Field(default=2, ge=1, le=10)
+    max_per_source: int = Field(default=2, ge=1, le=10)
+    min_entry_score: int = Field(default=42, ge=0, le=100)
+    max_item_age_days: int = Field(default=4, ge=1, le=30)
 
 
 class SourceConfig(BaseModel):
@@ -66,7 +61,7 @@ class RadarConfig(BaseModel):
 
     timezone: str = "Asia/Kolkata"
     dedup: DedupConfig = Field(default_factory=DedupConfig)
-    board: BoardConfig = Field(default_factory=BoardConfig)
+    digest: DigestConfig = Field(default_factory=DigestConfig)
     channels: dict[str, RadarChannelConfig]
 
 
