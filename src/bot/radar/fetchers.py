@@ -1,4 +1,4 @@
-"""Fault-isolated fetchers for Hacker News, Hugging Face Papers, RSS/Atom, and GitHub."""
+"""Fault-isolated fetchers for Hacker News, HF Papers, RSS/Atom/YouTube, Reddit (Arctic Shift), and GitHub."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ _TAG_RE = re.compile(r"<[^>]+>")
 _SPACE_RE = re.compile(r"\s+")
 _PRERELEASE_RE = re.compile(r"(?:^|[-._])(rc|alpha|beta|dev|nightly)\d*\b", re.I)
 _VERSION_ONLY_RE = re.compile(r"^v?\d+\.\d+(?:\.\d+)?$", re.I)
-_USER_AGENT = "PersonalRadarBot/1.0 (+https://github.com)"
+_USER_AGENT = "Mozilla/5.0 (compatible; PersonalRadarBot/1.0; +https://github.com)"
 
 
 def clean_html_text(raw: str, *, max_len: int = 500) -> str:
@@ -57,6 +57,8 @@ def fetch_source_items(
             return _fetch_rss(sess, source, channel, timeout=timeout)
         if source.kind == "github_search":
             return _fetch_github_search(sess, source, channel, now=now, timeout=timeout)
+        if source.kind == "reddit_arctic":
+            return _fetch_reddit_arctic(sess, source, channel, timeout=timeout)
     except Exception as exc:  # noqa: BLE001 — isolate faulty feeds so other sources succeed
         logger.warning("Source '%s' (%s) failed: %s", source.name, source.kind, exc)
         return []
@@ -116,6 +118,7 @@ def _fetch_hn_algolia(
                 summary=summary,
                 source_name=source.name,
                 channel=channel,
+                domain=source.domain,
                 published_at=str(hit.get("created_at") or ""),
                 score_hint=points,
                 tags=item_tags,
@@ -163,11 +166,83 @@ def _fetch_hf_daily_papers(
                 summary=summary,
                 source_name=source.name,
                 channel=channel,
+                domain=source.domain,
                 published_at=str(paper.get("publishedAt") or entry.get("publishedAt") or ""),
                 score_hint=upvotes,
                 tags=["paper", "hf"],
             )
         )
+    return items
+
+
+def _fetch_reddit_arctic(
+    session: requests.Session,
+    source: SourceConfig,
+    channel: str,
+    *,
+    timeout: float,
+) -> list[RadarItem]:
+    subreddit = (source.subreddit or "").strip().lstrip("r/")
+    if not subreddit:
+        return []
+    resp = session.get(
+        "https://arctic-shift.photon-reddit.com/api/posts/search",
+        params={"subreddit": subreddit, "limit": min(max(source.limit, 10), 50), "sort": "desc"},
+        headers={"User-Agent": _USER_AGENT},
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    posts = (resp.json() or {}).get("data") or []
+    items: list[RadarItem] = []
+
+    for post in posts:
+        if not isinstance(post, dict):
+            continue
+        post_id = str(post.get("id") or "").strip()
+        title = _SPACE_RE.sub(" ", str(post.get("title") or "")).strip()
+        if not post_id or not title:
+            continue
+        if bool(post.get("over_18")) or bool(post.get("stickied")):
+            continue
+        if _is_mostly_non_english(title):
+            continue
+
+        selftext = clean_html_text(str(post.get("selftext") or ""))
+        if selftext.lower() in ("[removed]", "[deleted]"):
+            continue
+        raw_url = str(post.get("url") or "").strip()
+        permalink = str(post.get("permalink") or "").strip()
+        reddit_link = f"https://www.reddit.com{permalink}" if permalink else f"https://www.reddit.com/r/{subreddit}/comments/{post_id}/"
+        url = raw_url if raw_url.startswith(("http://", "https://")) and "reddit.com" not in raw_url else reddit_link
+
+        flair = str(post.get("link_flair_text") or "").strip()
+        prefix = f"[{flair}] " if flair else ""
+        summary = f"{prefix}{selftext}" if selftext else f"{prefix}Discussion on r/{subreddit}"
+        if reddit_link != url:
+            summary = f"{summary} (Thread: {reddit_link})"
+
+        created_utc = post.get("created_utc")
+        pub_iso = ""
+        if isinstance(created_utc, (int, float)) and created_utc > 0:
+            pub_iso = datetime.fromtimestamp(float(created_utc), tz=timezone.utc).isoformat()
+
+        items.append(
+            RadarItem(
+                item_id=f"reddit:{post_id}",
+                canonical_url=canonicalize_url(url),
+                url=url,
+                title=title,
+                summary=summary[:500],
+                source_name=source.name,
+                channel=channel,
+                domain=source.domain,
+                published_at=pub_iso,
+                score_hint=float(post.get("score") or 1),
+                tags=["reddit", f"r/{subreddit.lower()}"],
+            )
+        )
+        if len(items) >= source.limit:
+            break
     return items
 
 
@@ -183,7 +258,14 @@ def _fetch_rss(
     resp = session.get(source.url, headers={"User-Agent": _USER_AGENT}, timeout=timeout)
     resp.raise_for_status()
     is_release = source.url.rstrip("/").endswith("releases.atom")
-    return parse_rss_or_atom(resp.text, source.name, channel, limit=source.limit, is_release_feed=is_release)
+    return parse_rss_or_atom(
+        resp.text,
+        source.name,
+        channel,
+        limit=source.limit,
+        is_release_feed=is_release,
+        domain=source.domain,
+    )
 
 
 def parse_rss_or_atom(
@@ -193,8 +275,9 @@ def parse_rss_or_atom(
     *,
     limit: int = 15,
     is_release_feed: bool = False,
+    domain: str = "ai",
 ) -> list[RadarItem]:
-    """Parse RSS 2.0 or Atom XML cleanly using stdlib ElementTree."""
+    """Parse RSS 2.0 or Atom/YouTube XML cleanly using stdlib ElementTree."""
     root = ET.fromstring(xml_text.lstrip("\ufeff \t\r\n"))
     items: list[RadarItem] = []
 
@@ -217,20 +300,28 @@ def parse_rss_or_atom(
                         summary=desc,
                         source_name=source_name,
                         channel=channel,
+                        domain=domain,
                         published_at=pub,
                         tags=["rss"],
                     )
                 )
         return items
 
-    # Atom: <feed><entry>... (strip XML namespaces via localname matching)
+    # Atom / YouTube: <feed><entry>... (strip XML namespaces via localname matching)
     for node in _find_by_localname(root, "entry")[:limit]:
         title = _SPACE_RE.sub(" ", _first_child_local(node, "title")).strip()
         link = _extract_atom_link(node)
+        if "/shorts/" in link.lower():
+            continue
+        video_id = _first_child_local(node, "videoId").strip()
         entry_id = _first_child_local(node, "id").strip() or link
-        raw_sum = _first_child_local(node, "summary") or _first_child_local(node, "content")
+        raw_sum = (
+            _first_child_local(node, "summary")
+            or _first_child_local(node, "content")
+            or _first_descendant_local(node, "description")
+        )
         summary = clean_html_text(raw_sum)
-        pub = (_first_child_local(node, "updated") or _first_child_local(node, "published")).strip()
+        pub = (_first_child_local(node, "published") or _first_child_local(node, "updated")).strip()
         if is_release_feed and title:
             if _PRERELEASE_RE.search(title) or _PRERELEASE_RE.search(link):
                 continue
@@ -238,6 +329,7 @@ def parse_rss_or_atom(
                 project_prefix = re.sub(r"\s+releases$", "", source_name, flags=re.I).strip()
                 if project_prefix and project_prefix.lower() not in title.lower():
                     title = f"{project_prefix} {title}"
+        tags = ["atom", "youtube"] if (video_id or "youtube.com/" in link) else ["atom"]
         if title and link:
             items.append(
                 RadarItem(
@@ -248,8 +340,9 @@ def parse_rss_or_atom(
                     summary=summary,
                     source_name=source_name,
                     channel=channel,
+                    domain=domain,
                     published_at=pub,
-                    tags=["atom"],
+                    tags=tags,
                 )
             )
     return items
@@ -335,6 +428,7 @@ def _fetch_github_search(
                     summary=summary,
                     source_name=source.name,
                     channel=channel,
+                    domain=source.domain,
                     published_at=published,
                     score_hint=stars,
                     tags=[str(t) for t in (repo.get("topics") or [])[:5]],
@@ -359,6 +453,15 @@ def _first_child_local(node: ET.Element, target: str) -> str:
     for child in node:
         if child.tag.split("}", 1)[-1] == target:
             return "".join(child.itertext())
+    return ""
+
+
+def _first_descendant_local(node: ET.Element, target: str) -> str:
+    for el in node.iter():
+        if el.tag.split("}", 1)[-1] == target:
+            txt = "".join(el.itertext()).strip()
+            if txt:
+                return txt
     return ""
 
 

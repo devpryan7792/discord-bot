@@ -7,11 +7,13 @@ from pathlib import Path
 from typing import Any
 
 from bot.llm import (
+    FallbackChainChatBackend,
     GeminiChatBackend,
     GroqChatBackend,
     LlmConfig,
     LlmDialogueGenerator,
     LlmRadarSummarizer,
+    OpenRouterChatBackend,
     try_create_news_backend,
     validate_and_clean_lounge_line,
 )
@@ -199,7 +201,7 @@ def test_llm_radar_summarizer_rejects_slop_and_strips_title_echo() -> None:
     assert echo_out == "Keeps hybrid vector search inside one local SQLite file."
 
 
-def test_gemini_groq_backends_and_news_selection(monkeypatch: Any) -> None:
+def test_openrouter_gemini_groq_backends_and_failover_chain(monkeypatch: Any) -> None:
     captured: list[dict[str, Any]] = []
 
     class FakeResp:
@@ -215,6 +217,10 @@ def test_gemini_groq_backends_and_news_selection(monkeypatch: Any) -> None:
     class FakeSession:
         def post(self, url: str, **kwargs: Any) -> FakeResp:
             captured.append({"url": url, **kwargs})
+            if "openrouter.ai" in url:
+                return FakeResp(
+                    {"choices": [{"message": {"content": "Plain OpenRouter summary."}}]}
+                )
             if "generativelanguage.googleapis.com" in url:
                 return FakeResp(
                     {"candidates": [{"content": {"parts": [{"text": "Plain Gemini summary."}]}}]}
@@ -224,6 +230,18 @@ def test_gemini_groq_backends_and_news_selection(monkeypatch: Any) -> None:
             )
 
     sess = FakeSession()
+    openrouter = OpenRouterChatBackend("or-secret", session=sess)  # type: ignore[arg-type]
+    assert (
+        openrouter.chat(
+            system_prompt="Be clear.",
+            user_prompt="Summarize X.",
+            max_tokens=100,
+            temperature=0.2,
+        )
+        == "Plain OpenRouter summary."
+    )
+    assert captured[0]["headers"]["Authorization"] == "Bearer or-secret"
+
     gemini = GeminiChatBackend("gem-secret", session=sess)  # type: ignore[arg-type]
     assert (
         gemini.chat(
@@ -234,8 +252,8 @@ def test_gemini_groq_backends_and_news_selection(monkeypatch: Any) -> None:
         )
         == "Plain Gemini summary."
     )
-    assert captured[0]["params"] == {"key": "gem-secret"}
-    assert "system_instruction" in captured[0]["json"]
+    assert captured[1]["params"] == {"key": "gem-secret"}
+    assert "system_instruction" in captured[1]["json"]
 
     groq = GroqChatBackend("groq-secret", session=sess)  # type: ignore[arg-type]
     assert (
@@ -247,17 +265,47 @@ def test_gemini_groq_backends_and_news_selection(monkeypatch: Any) -> None:
         )
         == "Plain Groq summary."
     )
-    assert captured[1]["headers"]["Authorization"] == "Bearer groq-secret"
+    assert captured[2]["headers"]["Authorization"] == "Bearer groq-secret"
 
+    # Failover chain: broken OpenRouter automatically fails over to Gemini cleanly
+    class FailingOpenRouter:
+        backend_name = "openrouter/broken"
+
+        def chat(self, **kwargs: Any) -> str:
+            raise RuntimeError("429 Too Many Requests")
+
+    chain = FallbackChainChatBackend([FailingOpenRouter(), gemini], max_calls=4)
+    assert (
+        chain.chat(
+            system_prompt="Be clear.",
+            user_prompt="Fallback check.",
+            max_tokens=100,
+            temperature=0.2,
+        )
+        == "Plain Gemini summary."
+    )
+    assert chain.calls_made == 2
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "or-1")
     monkeypatch.setenv("GEMINI_API_KEY", "g-1")
     monkeypatch.setenv("GROQ_API_KEY", "q-1")
-    assert isinstance(try_create_news_backend(LlmConfig(enabled=False)), GeminiChatBackend)
+    built = try_create_news_backend(LlmConfig(enabled=False), max_calls=8)
+    assert isinstance(built, FallbackChainChatBackend)
+    assert "openrouter/" in built.backend_name
+    assert "gemini/" in built.backend_name
+
+    monkeypatch.delenv("OPENROUTER_API_KEY")
+    built_gem = try_create_news_backend(LlmConfig(enabled=False))
+    assert isinstance(built_gem, FallbackChainChatBackend)
+    assert built_gem.backend_name.startswith("gemini/")
 
     monkeypatch.delenv("GEMINI_API_KEY")
-    assert isinstance(try_create_news_backend(LlmConfig(enabled=False)), GroqChatBackend)
+    built_groq = try_create_news_backend(LlmConfig(enabled=False))
+    assert isinstance(built_groq, FallbackChainChatBackend)
+    assert built_groq.backend_name.startswith("groq/")
 
     monkeypatch.delenv("GROQ_API_KEY")
-    assert try_create_news_backend(LlmConfig(enabled=False)) is None
+    assert try_create_news_backend(LlmConfig(enabled=False), allow_local_fallback=False) is None
 
 
 def test_latest_radar_hook_roundtrip_and_clear(tmp_path: Path) -> None:

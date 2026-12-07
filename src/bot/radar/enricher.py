@@ -1,20 +1,24 @@
-"""Post-selection context enrichment for winning #ai-news board cards."""
+"""Post-selection context enrichment for #ai-news winners, including YouTube captions and clusters."""
 
 from __future__ import annotations
 
+import html
+import json
 import logging
 import re
+import xml.etree.ElementTree as ET
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import requests
 
 from bot.radar.fetchers import clean_html_text
-from bot.radar.models import RadarItem
+from bot.radar.models import RadarItem, StoryCluster
 
 logger = logging.getLogger(__name__)
 
-_USER_AGENT = "PersonalRadarBot/1.0 (+https://github.com)"
+_USER_AGENT = "Mozilla/5.0 (compatible; PersonalRadarBot/1.0; +https://github.com)"
+_YT_CAPTION_TRACKS_RE = re.compile(r'"captionTracks"\s*:\s*(\[.*?\])')
 _NOISE_BLOCK_RE = re.compile(
     r"<(script|style|noscript|nav|header|footer|aside)\b[^>]*>.*?</\1>",
     re.IGNORECASE | re.DOTALL,
@@ -47,14 +51,18 @@ def enrich_item_context(
         readme_text = _fetch_github_readme(sess, gh_repo, timeout=timeout, max_chars=max_chars)
         if readme_text:
             parts.append(f"README: {readme_text}")
+    elif _extract_youtube_video_id(item.url):
+        yt_text = _fetch_youtube_transcript(sess, item.url, timeout=timeout, max_chars=1400)
+        if yt_text:
+            parts.append(f"Video transcript: {yt_text}")
     elif _needs_article_fetch(item, base_summary):
-        article_text = _fetch_article_excerpt(sess, item.url, timeout=timeout, max_chars=900)
+        article_text = _fetch_article_excerpt(sess, item.url, timeout=timeout, max_chars=1100)
         if article_text:
             parts.append(f"Article: {article_text}")
 
     if item.item_id.startswith("hn:"):
         hn_id = item.item_id.split(":", 1)[1]
-        comments_text = _fetch_hn_top_comments(sess, hn_id, timeout=timeout, max_chars=500)
+        comments_text = _fetch_hn_top_comments(sess, hn_id, timeout=timeout, max_chars=600)
         if comments_text:
             parts.append(f"HN reactions: {comments_text}")
 
@@ -65,6 +73,59 @@ def enrich_item_context(
     if len(combined) > max_chars:
         combined = combined[: max_chars - 3].rstrip() + "..."
     return item.model_copy(update={"summary": combined})
+
+
+def enrich_cluster_context(
+    cluster: StoryCluster,
+    *,
+    session: requests.Session | None = None,
+    max_chars: int = 2400,
+    timeout: float = 8.0,
+) -> StoryCluster:
+    """Enrich a multi-source story cluster using primary URL, YouTube captions, README, and HN comments."""
+    sess = session or requests.Session()
+    hn_id = next((iid[3:] for iid in cluster.item_ids if iid.startswith("hn:")), "")
+    gh_id = next((iid for iid in cluster.item_ids if iid.startswith("gh:")), "")
+
+    seed_item = RadarItem(
+        item_id=gh_id or (f"hn:{hn_id}" if hn_id else cluster.cluster_id),
+        canonical_url=cluster.canonical_url,
+        url=cluster.primary_url,
+        title=cluster.title,
+        summary=cluster.snippet,
+        source_name=cluster.sources[0] if cluster.sources else "Web",
+        channel="ai_news",
+        domain=cluster.domain,
+        published_at=cluster.published_at,
+        score_hint=cluster.peak_score_hint,
+        tags=cluster.tags,
+    )
+    enriched_primary = enrich_item_context(seed_item, session=sess, max_chars=1800, timeout=timeout)
+    parts = [enriched_primary.summary] if enriched_primary.summary else []
+
+    # Check if any secondary URL in the cluster is a YouTube video or GitHub repo we haven't read yet
+    seen_urls = {cluster.primary_url}
+    for extra_url in cluster.urls:
+        if extra_url in seen_urls:
+            continue
+        seen_urls.add(extra_url)
+        if _extract_youtube_video_id(extra_url) and not _extract_youtube_video_id(cluster.primary_url):
+            yt_text = _fetch_youtube_transcript(sess, extra_url, timeout=timeout, max_chars=900)
+            if yt_text:
+                parts.append(f"YouTube coverage ({extra_url}): {yt_text}")
+                break
+        if "github.com/" in extra_url.lower() and not _extract_github_repo(seed_item):
+            gh_probe = _extract_github_repo(seed_item.model_copy(update={"url": extra_url, "item_id": ""}))
+            if gh_probe:
+                rm = _fetch_github_readme(sess, gh_probe, timeout=timeout, max_chars=700)
+                if rm:
+                    parts.append(f"Repo README ({gh_probe}): {rm}")
+                    break
+
+    combined = " | ".join(p for p in parts if p).strip()
+    if len(combined) > max_chars:
+        combined = combined[: max_chars - 3].rstrip() + "..."
+    return cluster.model_copy(update={"snippet": combined or cluster.snippet})
 
 
 def _extract_github_repo(item: RadarItem) -> str | None:
@@ -84,9 +145,87 @@ def _needs_article_fetch(item: RadarItem, base_summary: str) -> bool:
     if not item.url.startswith(("http://", "https://")):
         return False
     parsed = urlparse(item.url)
-    if parsed.netloc.lower() in ("news.ycombinator.com", "github.com", "www.github.com"):
+    skip_hosts = (
+        "news.ycombinator.com",
+        "github.com",
+        "www.github.com",
+        "reddit.com",
+        "www.reddit.com",
+        "x.com",
+        "twitter.com",
+        "youtube.com",
+        "www.youtube.com",
+        "youtu.be",
+    )
+    if parsed.netloc.lower() in skip_hosts:
         return False
-    return len(base_summary) < 220 or base_summary.startswith("HN discussion:") or base_summary.startswith(("http://", "https://"))
+    return len(base_summary) < 260 or base_summary.startswith("HN discussion:") or base_summary.startswith(("http://", "https://"))
+
+
+def _extract_youtube_video_id(url: str) -> str | None:
+    parsed = urlparse(url)
+    host = parsed.netloc.lower()
+    if host in ("youtu.be", "www.youtu.be"):
+        vid = parsed.path.strip("/").split("/", 1)[0]
+        return vid or None
+    if "youtube.com" in host:
+        if parsed.path == "/watch":
+            qs = parse_qs(parsed.query)
+            vals = qs.get("v")
+            return vals[0] if vals else None
+        if parsed.path.startswith("/embed/"):
+            return parsed.path.split("/", 2)[2] or None
+    return None
+
+
+def _fetch_youtube_transcript(
+    session: requests.Session,
+    url: str,
+    *,
+    timeout: float,
+    max_chars: int,
+) -> str:
+    video_id = _extract_youtube_video_id(url)
+    if not video_id:
+        return ""
+    try:
+        watch_url = f"https://www.youtube.com/watch?v={video_id}"
+        resp = session.get(
+            watch_url,
+            headers={"User-Agent": _USER_AGENT, "Accept-Language": "en-US,en;q=0.9"},
+            timeout=timeout,
+        )
+        if resp.status_code >= 400:
+            return ""
+        match = _YT_CAPTION_TRACKS_RE.search(resp.text)
+        if not match:
+            return ""
+        tracks = json.loads(match.group(1))
+        if not isinstance(tracks, list) or not tracks:
+            return ""
+        chosen = next(
+            (t for t in tracks if str(t.get("languageCode", "")).startswith("en")),
+            tracks[0],
+        )
+        base_url = str(chosen.get("baseUrl") or "").replace("\\u0026", "&")
+        if not base_url:
+            return ""
+        cap_resp = session.get(base_url, headers={"User-Agent": _USER_AGENT}, timeout=timeout)
+        if cap_resp.status_code >= 400 or not cap_resp.text.strip():
+            return ""
+        root = ET.fromstring(cap_resp.text.lstrip("\ufeff \t\r\n"))
+        lines = [
+            html.unescape("".join(el.itertext())).strip()
+            for el in root.iter()
+            if el.tag.split("}", 1)[-1] == "text"
+        ]
+        joined = _SPACE_RE.sub(" ", " ".join(l for l in lines if l)).strip()
+        if len(joined) > max_chars:
+            return joined[: max_chars - 3].rstrip() + "..."
+        return joined
+    except Exception as exc:  # noqa: BLE001
+        logger.debug("YouTube caption fetch skipped for %s: %s", url, exc)
+        return ""
 
 
 def _fetch_github_readme(

@@ -175,6 +175,13 @@ class DiscordBotClient:
             self._me_cache = data
         return self._me_cache
 
+    def get_application_info(self) -> dict[str, Any]:
+        """Fetch application metadata including `id` and `verify_key` (`GET /oauth2/applications/@me`)."""
+        data = self._request("GET", "/oauth2/applications/@me", route_key="GET:/oauth2/applications/@me")
+        if not isinstance(data, dict):
+            raise DiscordAPIError(500, "Unexpected payload from /oauth2/applications/@me")
+        return data
+
     def fetch_messages(
         self,
         channel_id: str,
@@ -305,6 +312,65 @@ class DiscordBotClient:
             return True
         except DiscordNotFoundError:
             return False
+
+    def register_slash_commands(
+        self,
+        application_id: str,
+        commands: list[dict[str, Any]],
+        *,
+        guild_id: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Bulk overwrite global or guild slash commands (`PUT /applications/{id}/commands`)."""
+        path = (
+            f"/applications/{application_id}/guilds/{guild_id}/commands"
+            if guild_id
+            else f"/applications/{application_id}/commands"
+        )
+        data = self._request(
+            "PUT",
+            path,
+            route_key=f"PUT:{path}",
+            json=commands,
+        )
+        return data if isinstance(data, list) else []
+
+    def edit_interaction_response(
+        self,
+        application_id: str,
+        interaction_token: str,
+        *,
+        content: str,
+    ) -> dict[str, Any]:
+        """Edit the deferred `@original` Discord interaction response via webhook."""
+        url = f"{DISCORD_API_BASE}/webhooks/{application_id}/{interaction_token}/messages/@original"
+        resp = self._session.patch(
+            url,
+            json={"content": _clip_content(content)},
+            timeout=self._timeout,
+        )
+        if resp.status_code >= 400:
+            code, msg, _ = _parse_error_body(resp)
+            raise DiscordAPIError(resp.status_code, msg, code=code)
+        return resp.json() if resp.text else {}
+
+    def send_interaction_followup(
+        self,
+        application_id: str,
+        interaction_token: str,
+        *,
+        content: str,
+    ) -> dict[str, Any]:
+        """Send an additional chunk for an active Discord interaction token."""
+        url = f"{DISCORD_API_BASE}/webhooks/{application_id}/{interaction_token}"
+        resp = self._session.post(
+            url,
+            json={"content": _clip_content(content)},
+            timeout=self._timeout,
+        )
+        if resp.status_code >= 400:
+            code, msg, _ = _parse_error_body(resp)
+            raise DiscordAPIError(resp.status_code, msg, code=code)
+        return resp.json() if resp.text else {}
 
     def _request(
         self,

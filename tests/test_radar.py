@@ -6,23 +6,32 @@ from datetime import datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import json
+
+from bot.radar.ask import deliver_ask_result, parse_window_hours, run_ask_nora
 from bot.radar.config import DedupConfig, DigestConfig, RadarChannelConfig, SourceConfig, load_radar_config
 from bot.radar.digest import (
     classify_item_category,
     compute_impact_score,
     select_and_summarize_digest,
 )
+from bot.radar.editor import cluster_fresh_candidates, run_api_editorial_pipeline
 from bot.radar.embeddings import HashNgramEmbedder
 from bot.radar.enricher import enrich_item_context
 from bot.radar.fetchers import fetch_source_items, parse_rss_or_atom
 from bot.radar.formatter import (
+    BUCKET_HEADERS,
     CATEGORY_HEADERS,
     HeuristicRadarSummarizer,
     clip_to_clean_sentences,
     format_digest_messages,
 )
 from bot.radar.models import (
+    IMPORTANCE_BADGES,
     ActiveBoardItem,
+    ArchivedStory,
+    CandidateSnapshot,
+    NewsArchive,
     RadarItem,
     RadarState,
     RankedRadarItem,
@@ -618,4 +627,361 @@ def test_clip_to_clean_sentences_avoids_mid_word_cutoffs() -> None:
     )
     clipped = clip_to_clean_sentences(text, max_len=120)
     assert clipped == "Materia-UI is a React UI library inspired by Final Fantasy VII components."
+
+
+def test_youtube_atom_captions_and_reddit_arctic_fetcher() -> None:
+    yt_xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+      <entry>
+        <id>yt:video:short1</id>
+        <yt:videoId>short1</yt:videoId>
+        <title>Quick Short</title>
+        <link rel="alternate" href="https://www.youtube.com/shorts/short1"/>
+        <published>2026-12-07T10:00:00+00:00</published>
+      </entry>
+      <entry>
+        <id>yt:video:abc123</id>
+        <yt:videoId>abc123</yt:videoId>
+        <title>New Open Chinese Reasoning Model Explained</title>
+        <link rel="alternate" href="https://www.youtube.com/watch?v=abc123"/>
+        <published>2026-12-07T12:00:00+00:00</published>
+        <updated>2026-12-07T18:00:00+00:00</updated>
+        <media:group>
+          <media:description>Deep dive on KV cache compression and benchmarks.</media:description>
+        </media:group>
+      </entry>
+    </feed>"""
+
+    yt_items = parse_rss_or_atom(yt_xml, "YouTube — AI Explained", "ai_news", domain="youtube")
+    assert len(yt_items) == 1
+    assert yt_items[0].title == "New Open Chinese Reasoning Model Explained"
+    assert yt_items[0].published_at == "2026-12-07T12:00:00+00:00"
+    assert "youtube" in yt_items[0].tags
+    assert "KV cache compression" in yt_items[0].summary
+
+    class FakeResp:
+        def __init__(self, status_code: int, text: str = "", json_data: Any = None) -> None:
+            self.status_code = status_code
+            self.text = text
+            self._json = json_data
+
+        def raise_for_status(self) -> None:
+            pass
+
+        def json(self) -> Any:
+            return self._json
+
+    class FakeSession:
+        def get(self, url: str, **kwargs: Any) -> FakeResp:
+            if "watch?v=abc123" in url:
+                html_doc = '<script>{"captionTracks":[{"languageCode":"en","baseUrl":"https://www.youtube.com/api/timedtext?v=abc123"}]}</script>'
+                return FakeResp(200, text=html_doc)
+            if "timedtext?v=abc123" in url:
+                return FakeResp(200, text="<transcript><text>It cuts KV cache memory by 4x on 24GB GPUs.</text></transcript>")
+            if "arctic-shift.photon-reddit.com" in url:
+                return FakeResp(
+                    200,
+                    json_data={
+                        "data": [
+                            {
+                                "id": "r1",
+                                "title": "Removed post",
+                                "selftext": "[removed]",
+                                "url": "https://reddit.com/r/LocalLLaMA/1",
+                                "permalink": "/r/LocalLLaMA/comments/r1/x/",
+                            },
+                            {
+                                "id": "r2",
+                                "title": "CUDA sparse flash attention speedup trick",
+                                "selftext": "Benchmarked 1.9x faster decode on RTX 4090.",
+                                "url": "https://github.com/dev/sparse-fa",
+                                "permalink": "/r/LocalLLaMA/comments/r2/sparse/",
+                                "score": 180,
+                                "created_utc": 1796670000,
+                            },
+                        ]
+                    },
+                )
+            return FakeResp(404)
+
+    enriched = enrich_item_context(yt_items[0], session=FakeSession())  # type: ignore[arg-type]
+    assert "cuts KV cache memory by 4x" in enriched.summary
+
+    reddit_src = SourceConfig(kind="reddit_arctic", name="Reddit r/LocalLLaMA", domain="ai", subreddit="LocalLLaMA")
+    r_items = fetch_source_items(reddit_src, "ai_news", session=FakeSession())  # type: ignore[arg-type]
+    assert len(r_items) == 1
+    assert r_items[0].item_id == "reddit:r2"
+    assert r_items[0].domain == "ai"
+    assert r_items[0].url == "https://github.com/dev/sparse-fa"
+
+
+def test_cross_source_clustering_and_api_editorial_pipeline() -> None:
+    embedder = HashNgramEmbedder()
+    ch_cfg = _make_channel_cfg()
+    digest_cfg = DigestConfig(
+        max_selected_stories=6,
+        max_per_domain_bucket=3,
+        max_api_calls=8,
+        min_entry_score=30,
+    )
+    now = datetime(2026, 12, 8, 20, 13, tzinfo=IST)
+    state = RadarState()
+    archive = NewsArchive()
+    client = FakeDigestDiscordClient()
+
+    cands = [
+        RadarItem(
+            item_id="hn:100",
+            canonical_url="https://deepseek.example/v4",
+            url="https://deepseek.example/v4",
+            title="DeepSeek V4 Open Weights Model Released",
+            summary="Open weights coding and reasoning model beats closed baselines on SWE-bench.",
+            source_name="Hacker News (Front Page)",
+            channel="ai_news",
+            domain="ai",
+            published_at=now.isoformat(),
+            score_hint=950.0,
+        ),
+        RadarItem(
+            item_id="yt:deep4",
+            canonical_url="https://deepseek.example/v4",
+            url="https://deepseek.example/v4",
+            title="DeepSeek V4 Open Weights Model Released (Video)",
+            summary="Full benchmark verification on 4-bit local quantization.",
+            source_name="YouTube — AI Explained",
+            channel="ai_news",
+            domain="youtube",
+            published_at=now.isoformat(),
+        ),
+        RadarItem(
+            item_id="foss:1",
+            canonical_url="https://news.itsfoss.com/mesa-26-gaming",
+            url="https://news.itsfoss.com/mesa-26-gaming",
+            title="Mesa 26 boosts Linux & Proton ray-tracing FPS by 35%",
+            summary="Open-source Vulkan driver lands major optimization for RDNA3/4 gaming.",
+            source_name="It's FOSS News",
+            channel="ai_news",
+            domain="hardware_gaming",
+            published_at=now.isoformat(),
+        ),
+        RadarItem(
+            item_id="sec:cve",
+            canonical_url="https://bleeping.example/cve-auth",
+            url="https://bleeping.example/cve-auth",
+            title="Critical OpenSSL auth bypass CVE actively exploited",
+            summary="Patch released today for widely deployed Linux servers.",
+            source_name="BleepingComputer",
+            channel="ai_news",
+            domain="privacy_security",
+            published_at=now.isoformat(),
+        ),
+    ]
+
+    clusters, _ = cluster_fresh_candidates(
+        candidates=cands,
+        channel_cfg=ch_cfg,
+        dedup_cfg=DedupConfig(hash_similarity_threshold=0.65),
+        digest_cfg=digest_cfg,
+        state=state,
+        embedder=embedder,
+        now=now,
+    )
+    assert len(clusters) == 3  # Two identical URLs collapsed into one DeepSeek cluster!
+    ds_cluster = next(c for c in clusters if "DeepSeek" in c.title)
+    assert len(ds_cluster.sources) == 2
+
+    class StubEditorialBackend:
+        backend_name = "openrouter/test"
+
+        def __init__(self) -> None:
+            self.calls_made = 0
+
+        def chat(self, *, system_prompt: str, user_prompt: str, max_tokens: int, temperature: float) -> str:
+            self.calls_made += 1
+            if '"picks"' in system_prompt:
+                return json.dumps(
+                    {
+                        "picks": [
+                            {"id": 0, "bucket": "ai_models", "importance": "big_news", "why": "major Chinese open model"},
+                            {"id": 1, "bucket": "hardware_gaming", "importance": "good_to_know", "why": "Linux gaming driver boost"},
+                            {"id": 2, "bucket": "privacy_security", "importance": "big_news", "why": "critical CVE fix"},
+                        ]
+                    }
+                )
+            if '"stories"' in system_prompt:
+                # Parse incoming IDs so each domain batch returns matching story objects
+                ids = [int(line.split(":", 1)[1].strip()) for line in user_prompt.splitlines() if line.startswith("ID: ")]
+                stories_out = []
+                for sid in ids:
+                    if sid == 0:
+                        stories_out.append(
+                            {
+                                "id": 0,
+                                "title": "DeepSeek V4 Open Weights Model",
+                                "bucket": "ai_models",
+                                "importance": "big_news",
+                                "remark": "major new Chinese open-weight release worth tracking closely",
+                                "explanation": "DeepSeek released V4 under permissive weights, matching proprietary frontier coding baselines while fitting on local multi-GPU boxes via 4-bit quantization.",
+                            }
+                        )
+                    elif sid == 1:
+                        stories_out.append(
+                            {
+                                "id": 1,
+                                "title": "Mesa 26 boosts Linux & Proton ray-tracing",
+                                "bucket": "hardware_gaming",
+                                "importance": "good_to_know",
+                                "remark": "solid FPS bump if you game on Linux",
+                                "explanation": "It's FOSS reports Mesa 26 reworks shader scheduling for RDNA cards, cutting Proton ray-tracing overhead up to 35 percent in supported titles.",
+                            }
+                        )
+                    else:
+                        stories_out.append(
+                            {
+                                "id": sid,
+                                "title": "Critical OpenSSL auth bypass CVE",
+                                "bucket": "privacy_security",
+                                "importance": "big_news",
+                                "remark": "urgent security patch for production servers",
+                                "explanation": "A newly discovered certificate verification flaw is seeing active exploitation. Update Linux server packages immediately.",
+                            }
+                        )
+                return json.dumps({"stories": stories_out})
+
+            return json.dumps(
+                {
+                    "intro_tldr": "Big evening across open models and security — DeepSeek V4 landed alongside an urgent OpenSSL CVE patch and nice Linux gaming gains.",
+                    "lounge_hook": "DeepSeek V4 open weights just dropped",
+                }
+            )
+
+    api_backend = StubEditorialBackend()
+    ed_rep = run_api_editorial_pipeline(
+        candidates=cands,
+        channel_cfg=ch_cfg,
+        dedup_cfg=DedupConfig(hash_similarity_threshold=0.65),
+        digest_cfg=digest_cfg,
+        state=state,
+        archive=archive,
+        embedder=embedder,
+        backend=api_backend,
+        nora_client=client,  # type: ignore[arg-type]
+        channel_id="chan-news",
+        now=now,
+        post_delay_seconds=0.0,
+    )
+
+    assert 4 <= ed_rep.api_calls_used <= 8
+    assert len(ed_rep.stories) == 3
+    assert len(ed_rep.messages) >= 1
+    assert all(len(m) <= 2000 for m in ed_rep.messages)
+    full_text = "\n".join(ed_rep.messages)
+    assert IMPORTANCE_BADGES["big_news"] in full_text
+    assert BUCKET_HEADERS["hardware_gaming"] in full_text
+    assert BUCKET_HEADERS["privacy_security"] in full_text
+    assert "(<https://deepseek.example/v4>)" in full_text
+    assert len(archive.selected_stories) == 3
+    assert len(archive.candidate_pool) == 3
+
+
+def test_ask_nora_major_exam_catchup_more_ask_and_interaction_delivery() -> None:
+    assert parse_window_hours("24h")[0] == 24
+    assert parse_window_hours("1 week")[0] == 168
+    assert parse_window_hours("2w")[0] == 336
+
+    now = datetime(2026, 12, 8, 20, 30, tzinfo=IST)
+    archive = NewsArchive(
+        last_updated=now.isoformat(),
+        selected_stories=[
+            ArchivedStory(
+                story_id="s-old-major",
+                title="Qwen 4 Open Frontier Reasoning Release",
+                url="https://example.com/qwen4",
+                domain="ai",
+                bucket="ai_models",
+                importance="big_news",
+                remark="major open model milestone",
+                explanation="Ships hybrid thinking modes and native tool use under Apache 2.0.",
+                sources=["Hugging Face Blog"],
+                impact_score=86,
+                archived_at=(now - timedelta(days=4)).isoformat(),
+            ),
+            ArchivedStory(
+                story_id="s-today-minor",
+                title="Cute Retro Game Shader Experiment",
+                url="https://example.com/shader",
+                domain="coding",
+                bucket="crazy_builds",
+                importance="cool_build",
+                remark="fun demo, safe to skip during exams",
+                explanation="Weekend CRT shader toy running in WebGPU.",
+                sources=["Hacker News (Show HN)"],
+                impact_score=52,
+                archived_at=(now - timedelta(hours=3)).isoformat(),
+            ),
+        ],
+        candidate_pool=[
+            CandidateSnapshot(
+                cluster_id="c-extra",
+                title="Fedora Atomic adds native Wayland HDR toggle",
+                url="https://itsfoss.example/fedora-hdr",
+                domain="hardware_gaming",
+                sources=["It's FOSS"],
+                snippet="Cleaner HDR display management lands for KDE Spin users.",
+                impact_score=64,
+                archived_at=(now - timedelta(hours=6)).isoformat(),
+            )
+        ],
+    )
+
+    # Exam guard: last 24h has zero big_news -> Nora tells user directly to stay focused on studying!
+    res_24h = run_ask_nora(mode="major", archive=archive, backend=None, window="24h", now=now)
+    assert "focus" in "\n".join(res_24h.messages).lower()
+    assert "no major" in "\n".join(res_24h.messages).lower()
+
+    # Catch-up across 1w surfaces Qwen 4 big_news cleanly!
+    res_1w = run_ask_nora(mode="major", archive=archive, backend=None, window="1w", now=now)
+    assert "Qwen 4 Open Frontier Reasoning Release" in "\n".join(res_1w.messages)
+
+    # /more hardware_gaming surfaces overlooked candidate pool items!
+    res_more = run_ask_nora(mode="more", archive=archive, backend=None, window="48h", domain="hardware_gaming", now=now)
+    assert "Fedora Atomic" in "\n".join(res_more.messages)
+
+    # /ask answers topic query from rolling archive!
+    res_ask = run_ask_nora(
+        mode="ask",
+        archive=archive,
+        backend=None,
+        embedder=HashNgramEmbedder(),
+        query="What happened with Wayland HDR in Fedora?",
+        window="1w",
+        now=now,
+    )
+    assert "Fedora Atomic" in "\n".join(res_ask.messages)
+
+    # Verify interaction webhook delivery edits @original first then posts followups!
+    class FakeInteractionClient:
+        def __init__(self) -> None:
+            self.edited: list[str] = []
+            self.followups: list[str] = []
+
+        def edit_interaction_response(self, app_id: str, token: str, *, content: str) -> dict[str, Any]:
+            self.edited.append(content)
+            return {}
+
+        def send_interaction_followup(self, app_id: str, token: str, *, content: str) -> dict[str, Any]:
+            self.followups.append(content)
+            return {}
+
+    fake_ic = FakeInteractionClient()
+    res_ask.messages = ["Part 1", "Part 2"]
+    deliver_ask_result(
+        result=res_ask,
+        nora_client=fake_ic,  # type: ignore[arg-type]
+        application_id="app-123",
+        interaction_token="tok-xyz",
+    )
+    assert fake_ic.edited == ["Part 1"]
+    assert fake_ic.followups == ["Part 2"]
+
 

@@ -7,7 +7,32 @@ from datetime import datetime
 from typing import Protocol
 from zoneinfo import ZoneInfo
 
-from bot.radar.models import DigestCategory, RadarItem, RankedRadarItem
+from bot.radar.models import (
+    IMPORTANCE_BADGES,
+    ArchivedStory,
+    DigestCategory,
+    EditorialBucket,
+    RadarItem,
+    RankedRadarItem,
+)
+
+EDITORIAL_ORDER: tuple[EditorialBucket, ...] = (
+    "ai_models",
+    "coding_tech",
+    "crazy_builds",
+    "hardware_gaming",
+    "privacy_security",
+    "tech_tea",
+)
+
+BUCKET_HEADERS: dict[EditorialBucket, str] = {
+    "ai_models": "🚀 **AI, Models & Research**",
+    "coding_tech": "🛠️ **Coding, Tools & New Techniques**",
+    "crazy_builds": "🤯 **Crazy Builds & Viral Demos**",
+    "hardware_gaming": "🎮 **Hardware, Gaming & Linux/FOSS**",
+    "privacy_security": "🛡️ **Privacy, Security & Major Alerts**",
+    "tech_tea": "☕ **Industry Tea & Drama**",
+}
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 _RAW_URL_RE = re.compile(r"https?://\S+")
@@ -195,3 +220,87 @@ def format_digest_messages(
         messages.append(current)
 
     return messages
+
+
+def pack_markdown_chunks(blocks: list[str], *, max_chars: int = 1950, separator: str = "\n\n") -> list[str]:
+    """Pack logical markdown blocks into <= max_chars Discord messages without splitting inside blocks."""
+    messages: list[str] = []
+    current = ""
+
+    for raw_block in blocks:
+        block = raw_block.strip()
+        if not block:
+            continue
+
+        candidate = f"{current}{separator}{block}" if current else block
+        if len(candidate) <= max_chars:
+            current = candidate
+            continue
+
+        if current:
+            messages.append(current)
+            current = ""
+
+        if len(block) <= max_chars:
+            current = block
+            continue
+
+        # Fallback only if an individual block exceeds max_chars: split by paragraph/line boundaries
+        part = ""
+        for para in block.splitlines():
+            joined = f"{part}\n{para}" if part else para
+            if len(joined) <= max_chars:
+                part = joined
+            else:
+                if part:
+                    messages.append(part)
+                part = para if len(para) <= max_chars else clip_to_clean_sentences(para, max_len=max_chars)
+        if part:
+            current = part
+
+    if current:
+        messages.append(current)
+    return messages
+
+
+def format_editorial_messages(
+    *,
+    intro_tldr: str,
+    stories: list[ArchivedStory],
+    date_label: str = "",
+    max_chars: int = 1950,
+) -> list[str]:
+    """Render Nora's full daily assistant edition grouped by domain with importance remarks."""
+    if not stories:
+        return []
+
+    by_bucket: dict[EditorialBucket, list[ArchivedStory]] = {b: [] for b in EDITORIAL_ORDER}
+    for s in stories:
+        by_bucket[s.bucket].append(s)
+
+    header_line = f"🗞️ **Nora's Daily AI & Tech Edition{f' · {date_label}' if date_label else ''}**"
+    blocks: list[str] = [f"{header_line}\n{intro_tldr.strip()}".strip()]
+
+    for bucket in EDITORIAL_ORDER:
+        bucket_stories = by_bucket[bucket]
+        if not bucket_stories:
+            continue
+        blocks.append(BUCKET_HEADERS[bucket])
+        for s in bucket_stories:
+            badge = IMPORTANCE_BADGES[s.importance]
+            remark = s.remark.strip()
+            tag_line = f"{badge} — {remark}" if remark else badge
+            extra_links = " · ".join(f"[more](<{u}>)" for u in s.extra_urls[:2] if u != s.url)
+            src_label = f" · *via {', '.join(s.sources[:3])}*" if s.sources else ""
+            tail = f" ({extra_links})" if extra_links else ""
+            entry = (
+                f"**[{_clean_item_title(s.title)}](<{s.url.strip()}>)**{src_label}{tail}\n"
+                f"{tag_line}\n"
+                f"{s.explanation.strip()}"
+            )
+            blocks.append(entry)
+
+    blocks.append(
+        "💬 *Busy with exams or want a deeper dive? Use `/major` (`24h` / `1w`), `/more`, or `/ask` anytime.*"
+    )
+    return pack_markdown_chunks(blocks, max_chars=max_chars, separator="\n\n")

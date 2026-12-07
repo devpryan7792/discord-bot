@@ -1,4 +1,4 @@
-"""LLM backends (free Gemini/Groq API + local GGUF fallback) with anti-slop guardrails."""
+"""LLM backends (OpenRouter primary + Gemini/Groq fallback + local GGUF for #lounge)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import os
 import random
 import re
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any, Protocol, Sequence
 
 import requests
 import yaml
@@ -164,8 +164,51 @@ class LlamaCppBackend:
         return str((choices[0].get("message") or {}).get("content") or "").strip()
 
 
-class GeminiChatBackend:
-    """Optional free-tier Google Gemini REST backend for crisp #ai-news writing."""
+def _post_openai_chat(
+    *,
+    session: requests.Session,
+    endpoint: str,
+    api_key: str,
+    model: str,
+    system_prompt: str,
+    user_prompt: str,
+    max_tokens: int,
+    temperature: float,
+    timeout: float,
+    extra_headers: dict[str, str] | None = None,
+) -> str:
+    """Shared OpenAI-compatible chat completion helper for OpenRouter and Groq."""
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    resp = session.post(
+        endpoint,
+        headers=headers,
+        json={
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+        },
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    choices = data.get("choices") or []
+    if not choices:
+        return ""
+    msg = choices[0].get("message") or {}
+    return str(msg.get("content") or "").strip()
+
+
+class OpenRouterChatBackend:
+    """Primary free-tier OpenRouter backend (`openrouter/free` or configured model)."""
 
     def __init__(
         self,
@@ -173,7 +216,49 @@ class GeminiChatBackend:
         *,
         model: str | None = None,
         session: requests.Session | None = None,
-        timeout: float = 20.0,
+        timeout: float = 45.0,
+    ) -> None:
+        self.api_key = api_key
+        self.model = model or os.getenv("OPENROUTER_MODEL", "openrouter/free")
+        self.backend_name = f"openrouter/{self.model}"
+        self._session = session or requests.Session()
+        self._timeout = timeout
+
+    def chat(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int,
+        temperature: float,
+    ) -> str:
+        return _post_openai_chat(
+            session=self._session,
+            endpoint="https://openrouter.ai/api/v1/chat/completions",
+            api_key=self.api_key,
+            model=self.model,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            timeout=self._timeout,
+            extra_headers={
+                "HTTP-Referer": os.getenv("OPENROUTER_REFERER", "https://github.com/devpryan7792/discord-bot"),
+                "X-Title": "Nora AI & Tech Daily",
+            },
+        )
+
+
+class GeminiChatBackend:
+    """Google Gemini REST fallback/primary backend for #ai-news synthesis."""
+
+    def __init__(
+        self,
+        api_key: str,
+        *,
+        model: str | None = None,
+        session: requests.Session | None = None,
+        timeout: float = 45.0,
     ) -> None:
         self.api_key = api_key
         self.model = model or os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
@@ -214,7 +299,7 @@ class GeminiChatBackend:
 
 
 class GroqChatBackend:
-    """Optional free-tier Groq OpenAI-compatible backend for crisp #ai-news writing."""
+    """Optional free-tier Groq backend for crisp #ai-news writing."""
 
     def __init__(
         self,
@@ -222,7 +307,7 @@ class GroqChatBackend:
         *,
         model: str | None = None,
         session: requests.Session | None = None,
-        timeout: float = 20.0,
+        timeout: float = 45.0,
     ) -> None:
         self.api_key = api_key
         self.model = model or os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
@@ -238,29 +323,75 @@ class GroqChatBackend:
         max_tokens: int,
         temperature: float,
     ) -> str:
-        resp = self._session.post(
-            "https://api.groq.com/openai/v1/chat/completions",
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-            },
-            json={
-                "model": self.model,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt},
-                ],
-                "max_tokens": max_tokens,
-                "temperature": temperature,
-            },
+        return _post_openai_chat(
+            session=self._session,
+            endpoint="https://api.groq.com/openai/v1/chat/completions",
+            api_key=self.api_key,
+            model=self.model,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            max_tokens=max_tokens,
+            temperature=temperature,
             timeout=self._timeout,
         )
-        resp.raise_for_status()
-        data = resp.json()
-        choices = data.get("choices") or []
-        if not choices:
-            return ""
-        return str((choices[0].get("message") or {}).get("content") or "").strip()
+
+
+class FallbackChainChatBackend:
+    """Executes API chat calls across ordered providers with failover and call budgeting."""
+
+    def __init__(
+        self,
+        backends: Sequence[ChatBackend],
+        *,
+        max_calls: int = 8,
+    ) -> None:
+        if not backends:
+            raise ValueError("FallbackChainChatBackend requires at least one backend")
+        self._backends = list(backends)
+        self.max_calls = max_calls
+        self.calls_made = 0
+        self.backend_name = " -> ".join(
+            getattr(b, "backend_name", type(b).__name__) for b in self._backends
+        )
+
+    @property
+    def calls_remaining(self) -> int:
+        return max(0, self.max_calls - self.calls_made)
+
+    def chat(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int,
+        temperature: float,
+    ) -> str:
+        if self.calls_made >= self.max_calls:
+            raise RuntimeError(f"API call budget reached ({self.calls_made}/{self.max_calls})")
+
+        last_exc: Exception | None = None
+        for idx, backend in enumerate(self._backends):
+            name = getattr(backend, "backend_name", type(backend).__name__)
+            try:
+                self.calls_made += 1
+                out = backend.chat(
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    max_tokens=max_tokens,
+                    temperature=temperature,
+                ).strip()
+                if out:
+                    return out
+                raise ValueError(f"{name} returned empty completion")
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                if idx + 1 < len(self._backends):
+                    next_name = getattr(self._backends[idx + 1], "backend_name", "next")
+                    logger.warning("LLM provider '%s' failed (%s); failing over to '%s'.", name, exc, next_name)
+                    if self.calls_made >= self.max_calls:
+                        break
+        assert last_exc is not None
+        raise last_exc
 
 
 def try_create_llm_backend(cfg: LlmConfig) -> ChatBackend | None:
@@ -275,19 +406,42 @@ def try_create_llm_backend(cfg: LlmConfig) -> ChatBackend | None:
     return LlamaCppBackend(cfg)
 
 
-def try_create_news_backend(cfg: LlmConfig) -> ChatBackend | None:
-    """Prefer free-tier Gemini or Groq for #ai-news summaries, falling back to local GGUF."""
+def is_api_chat_backend(backend: ChatBackend | None) -> bool:
+    """Return True if backend is an API model (OpenRouter/Gemini/Groq/Chain) rather than local GGUF."""
+    return isinstance(
+        backend,
+        (OpenRouterChatBackend, GeminiChatBackend, GroqChatBackend, FallbackChainChatBackend),
+    )
+
+
+def try_create_news_backend(
+    cfg: LlmConfig,
+    *,
+    allow_local_fallback: bool = True,
+    max_calls: int = 8,
+) -> ChatBackend | None:
+    """Build OpenRouter -> Gemini -> Groq failover chain, optionally falling back to local GGUF."""
+    chain: list[ChatBackend] = []
+    openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    if openrouter_key:
+        chain.append(OpenRouterChatBackend(openrouter_key))
+
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
     if gemini_key:
-        logger.info("Using Gemini API backend for Nora's #ai-news digest.")
-        return GeminiChatBackend(gemini_key)
+        chain.append(GeminiChatBackend(gemini_key))
 
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if groq_key:
-        logger.info("Using Groq API backend for Nora's #ai-news digest.")
-        return GroqChatBackend(groq_key)
+        chain.append(GroqChatBackend(groq_key))
 
-    return try_create_llm_backend(cfg)
+    if chain:
+        wrapped = FallbackChainChatBackend(chain, max_calls=max_calls)
+        logger.info("Using API news backend chain: %s (budget=%d)", wrapped.backend_name, max_calls)
+        return wrapped
+
+    if allow_local_fallback:
+        return try_create_llm_backend(cfg)
+    return None
 
 
 def validate_and_clean_lounge_line(

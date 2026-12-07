@@ -13,7 +13,6 @@ from bot.discord_client import DiscordAPIError, DiscordBotClient, RateLimiter
 from bot.env import load_dotenv
 from bot.llm import (
     LlmDialogueGenerator,
-    LlmRadarSummarizer,
     load_llm_config,
     try_create_llm_backend,
     try_create_news_backend,
@@ -30,8 +29,8 @@ from bot.lounge_engine import (
 from bot.personas import load_personas_config
 from bot.radar.config import load_radar_config
 from bot.radar.embeddings import EmbedderBackend, create_embedder
-from bot.radar.formatter import CATEGORY_HEADERS, HeuristicRadarSummarizer, RadarSummarizer
-from bot.radar.models import RadarState
+from bot.radar.formatter import BUCKET_HEADERS, CATEGORY_HEADERS, HeuristicRadarSummarizer
+from bot.radar.models import NewsArchive, RadarState
 from bot.radar.pipeline import run_radar
 from bot.state import LatestRadarHook, LoungeState
 
@@ -50,6 +49,7 @@ def run_all(
     max_messages: int | None = None,
     ignore_schedule: bool = False,
     radar_state_path: str = "state/radar_state.json",
+    archive_state_path: str = "state/news_archive.json",
     chat_state_path: str = "state/chat_state.json",
     hook_path: str = "state/latest_hook.json",
     seed: int | None = None,
@@ -80,13 +80,16 @@ def run_all(
         if not skip_radar and ("nora" not in clients or not channel_ids["ai_news"]):
             raise ValueError("NORA_BOT_TOKEN and DISCORD_AI_NEWS_CHANNEL_ID are required when running Radar")
 
-    news_backend = None if (no_llm or skip_radar) else try_create_news_backend(llm_cfg)
-    lounge_backend = None if (no_llm or skip_lounge) else try_create_llm_backend(llm_cfg)
-    summarizer: RadarSummarizer = (
-        LlmRadarSummarizer(news_backend, llm_cfg)
-        if news_backend is not None
-        else HeuristicRadarSummarizer()
+    news_backend = (
+        None
+        if (no_llm or skip_radar)
+        else try_create_news_backend(
+            llm_cfg,
+            allow_local_fallback=False,
+            max_calls=radar_cfg.digest.max_api_calls,
+        )
     )
+    lounge_backend = None if (no_llm or skip_lounge) else try_create_llm_backend(llm_cfg)
     dialogue_gen: DialogueGenerator = (
         LlmDialogueGenerator(lounge_backend, llm_cfg)
         if lounge_backend is not None
@@ -95,17 +98,14 @@ def run_all(
 
     top_radar_topic: str | None = None
 
-    # 1. Necessary Job: Nora's Casual #ai-news Digest
+    # 1. Core Job: Nora's Daily API-First #ai-news Edition
     if not skip_radar:
         radar_state = RadarState.load(radar_state_path)
+        news_archive = NewsArchive.load(archive_state_path)
         embedder = create_embedder(embedder_backend)
-        news_label = getattr(
-            news_backend,
-            "backend_name",
-            "local-gguf" if news_backend is not None else "heuristic",
-        )
+        news_label = getattr(news_backend, "backend_name", "heuristic (no API key)")
         logger.info(
-            "Running #ai-news Digest (embedder=%s, summarizer=%s, dry_run=%s)",
+            "Running #ai-news Edition (embedder=%s, news_brain=%s, dry_run=%s)",
             embedder.backend_name,
             news_label,
             dry_run,
@@ -117,21 +117,34 @@ def run_all(
             embedder=embedder,
             nora_client=clients.get("nora"),
             channel_id_map=channel_ids,
-            summarizer=summarizer,
+            archive=news_archive,
+            api_backend=news_backend,
+            summarizer=HeuristicRadarSummarizer(),
             now=now,
             dry_run=dry_run,
         )
+        ed = radar_res.editorial_report
         rep = radar_res.digest_report
-        print(
-            f"[#ai-news Digest] selected={len(rep.selected)} chunks={len(rep.messages)} "
-            f"exact_dup={rep.dropped_exact_dup} sem_dup={rep.dropped_semantic_dup} "
-            f"below_thresh={rep.dropped_below_threshold} stale={rep.dropped_stale} "
-            f"capped={rep.dropped_capped}"
-        )
-        for ranked in rep.selected:
-            print(f"  [{CATEGORY_HEADERS[ranked.category]}] {ranked.item.title} ({ranked.item.source_name})")
+        if ed is not None:
+            print(
+                f"[#ai-news Daily Edition] stories={len(ed.stories)} chunks={len(ed.messages)} "
+                f"clusters={ed.clusters_formed} api_calls={ed.api_calls_used}/{radar_cfg.digest.max_api_calls} "
+                f"exact_dup={ed.dropped_exact_dup} sem_dup={ed.dropped_semantic_dup} stale={ed.dropped_stale}"
+            )
+            for st in ed.stories:
+                print(f"  [{st.importance} | {BUCKET_HEADERS[st.bucket]}] {st.title}")
+        else:
+            print(
+                f"[#ai-news Fallback Digest] selected={len(rep.selected)} chunks={len(rep.messages)} "
+                f"exact_dup={rep.dropped_exact_dup} sem_dup={rep.dropped_semantic_dup} "
+                f"below_thresh={rep.dropped_below_threshold} stale={rep.dropped_stale} "
+                f"capped={rep.dropped_capped}"
+            )
+            for ranked in rep.selected:
+                print(f"  [{CATEGORY_HEADERS[ranked.category]}] {ranked.item.title} ({ranked.item.source_name})")
+
         if dry_run and rep.messages:
-            print("\n[#ai-news Digest Dry-Run Preview]")
+            print("\n[#ai-news Dry-Run Preview]")
             for idx, chunk in enumerate(rep.messages, start=1):
                 print(f"--- Message {idx}/{len(rep.messages)} ({len(chunk)} chars) ---\n{chunk}")
 
@@ -146,6 +159,7 @@ def run_all(
 
         if not dry_run:
             radar_state.save(radar_state_path)
+            news_archive.save(archive_state_path)
 
     # 2. Fun Side Act: Pac-Man Ghost Lounge
     if not skip_lounge:

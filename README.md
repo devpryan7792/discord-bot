@@ -1,45 +1,48 @@
-# Discord AI & Tech Digest + Ghost Lounge
+# Nora Daily Tech & AI Assistant + Ghost Lounge
 
-Automated personal Discord command center running on GitHub Actions (`16 GB` RAM CPU runners) using real Option B Discord Bot accounts.
+Automated personal Discord command center running on GitHub Actions using Option B Discord Bot accounts.
 
-## Two Separate Scheduled Jobs
+## Architecture Split
 
-1. **Core Utility — [radar.yml](file:///home/pryan/code/discord-bot/.github/workflows/radar.yml)** (`~08:47`, `~13:11`, `~17:37`, `~21:53 IST`)
-   - **`Nora`** posts a clean, casual **#ai-news briefing** grouped into 4 sections (`🚀 New Models & AI Drops`, `🤯 Crazy Builds & Demos`, `🛠️ New Tools & Viral Repos`, `🧭 Tech Shifts & Standards`), explained in plain everyday English (like a tight 13-minute AI news video) instead of robotic links or scoreboards.
-   - **Smart 14-day dedup (`fastembed`):** Uses `BAAI/bge-small-en-v1.5` semantic + URL matching in `state/radar_state.json` so you never get repeat stories, and skips posting quietly when nothing genuinely new cleared the bar.
-   - **Flexible summarization:** Uses optional free-tier **`GEMINI_API_KEY`** (`gemini-2.5-flash`) or **`GROQ_API_KEY`** (`llama-3.3-70b-versatile`) when configured, falling back automatically to local `Qwen2.5-3B-Instruct` GGUF or heuristic extraction.
-2. **Side Act — [lounge.yml](file:///home/pryan/code/discord-bot/.github/workflows/lounge.yml)** (`~09:23`, `~13:29`, `~17:43`, `~20:47`, `~23:29 IST`)
-   - Each persona has realistic `active_hours` (`Asia/Kolkata`) in [personas.yaml](file:///home/pryan/code/discord-bot/config/personas.yaml):
-     - **`Nora`** (`08:00–21:59`): Occasionally drops the top `#ai-news` hook and waits for `Rohan`.
-     - **`Rohan`** (`08:00–22:59`, *Blinky*): Working pro — always replies to `Nora` with prod reality checks.
-     - **`Zoe`** (`11:00–02:59`, *Pinky*): Student — annoyed (`🙄`) at `Rohan`, hyped (`🔥`) around `Devon`.
-     - **`Devon`** (`15:00–04:59`, *Inky*): Night-owl hacker — flanks `Rohan` + `Zoe` with terse local-first takes.
-     - **`Sam`** (`09:00–02:59`, *Clyde*): Drifter — steers chat off-topic after 3+ consecutive tech messages.
+1. **Core Utility — [radar.yml](file:///home/pryan/code/discord-bot/.github/workflows/radar.yml)** (*Strictly 1×/day at ~20:13 IST*)
+   - **`Nora`** uses **`OPENROUTER_API_KEY`** (primary, `openrouter/free`) with automatic **`GEMINI_API_KEY`** (`gemini-2.5-flash`) fallback, budgeted to **6–8 API requests/day**.
+   - Harvests across **5 domains**: AI/Models & Labs (Smol AI/X, OpenAI, DeepMind, HF Blog & Papers, Ollama, r/LocalLLaMA), Coding & Indie Builds (HN Front Page, Show HN, AI/Dev, Lobsters, LWN, Dev.to, GitHub Breakout Repos, r/programming), **Hardware/Gaming/Linux & FOSS** (It's FOSS, Phoronix, GamingOnLinux, Tom's Hardware, Ars Technica, r/linux, r/hardware, r/pcgaming), **Privacy & Security Blow-Ups** (BleepingComputer, 404 Media, EFF, The Verge, r/privacy), and **YouTube Tech/AI Breakdowns** (with automatic caption transcript extraction).
+   - Uses `fastembed` (`BAAI/bge-small-en-v1.5`) to deduplicate 14-day history and **cluster multi-source stories**, then runs an editorial Triage -> Deep Enrichment -> Domain Synthesizers -> Master TL;DR pipeline that assigns importance tags (`🔴 Big News`, `🟡 Good to Know`, `🟢 Cool Build`, `☕ Nice to Know`) with plain-English assistant explanations.
+   - Persists the rolling 14-day archive in `state/news_archive.json`.
 
-## Local Quickstart
+2. **On-Demand Exam Catch-Up & Deep-Dives — [ask_nora.yml](file:///home/pryan/code/discord-bot/.github/workflows/ask_nora.yml)**
+   - **`/major` (`window: 24h | 48h | 1w | 2w`, optional `domain`):** Ideal during exams or busy weeks. Synthesizes *only* truly major developments from the rolling `state/news_archive.json` — or honestly tells you when nothing critical broke so you can stay focused.
+   - **`/more` (`domain`, `window`):** Pulls extra stories from Nora's daily candidate pool that didn't make the main brief.
+   - **`/ask` (`question`, `window`):** Searches the archive (plus live HN fallback) and gives a grounded plain-English explanation.
+   - Works out-of-the-box via GitHub Actions **Run workflow** (`ask_nora.yml`) or `gh workflow run ask_nora.yml -f mode=major -f window=1w`.
+   - **Optional Native Discord Slash Commands (Free, Zero Daemon):**
+     1. Run `PYTHONPATH=src python3 -m bot.register_commands` (add `--guild-id <ID>` for instant sync) — prints your `Discord Public Key`.
+     2. Deploy [deploy/cloudflare_worker.js](file:///home/pryan/code/discord-bot/deploy/cloudflare_worker.js) to Cloudflare Workers (Free tier: 100k req/day) with `DISCORD_PUBLIC_KEY`, `GITHUB_PAT`, `GITHUB_REPO=devpryan7792/discord-bot`.
+     3. Paste the Worker URL into **Discord Developer Portal -> Interactions Endpoint URL**.
+
+3. **Side Act — [lounge.yml](file:///home/pryan/code/discord-bot/.github/workflows/lounge.yml)** (*5×/day, Local GGUF Only*)
+   - Keeps `Nora`, `Rohan`, `Zoe`, `Devon`, and `Sam` chatting in `#lounge` using local CPU `Qwen2.5-3B-Instruct` GGUF (`0` API quota used).
+
+## Quickstart & Testing
 
 ```bash
 cp .env.example .env
-# Fill in #ai-news and #lounge channel IDs and bot tokens inside .env
 
-# Verify all 5 bots and run a live reply/reaction check
-PYTHONPATH=src python3 -m bot.verify_discord --post-test
+# Preview today's multi-domain fetch + heuristic/API digest locally
+PYTHONPATH=src python3 -m bot.radar.cli
 
-# Dry-run the #ai-news digest + lounge
-PYTHONPATH=src python3 -m bot.run_all --dry-run --no-llm --ignore-schedule
-
-# Simulate all 4 daily persona time windows offline
-PYTHONPATH=src python3 -m bot.simulate_lounge --runs 4
+# Preview exam catch-up (/major 1w) locally
+PYTHONPATH=src python3 -m bot.ask_nora --mode major --window 1w --no-llm
 
 # Run unit tests
-pytest -v
+PYTHONPATH=src pytest -v
 ```
 
-## GitHub Actions Setup (Public Repo)
+## GitHub Actions Secrets
 
-Add these **7 Repository Secrets** under **Settings -> Secrets and variables -> Actions**:
+Add under **Settings -> Secrets and variables -> Actions**:
 
-| Secret Name | Value |
+| Secret Name | Purpose |
 | :--- | :--- |
 | `DISCORD_AI_NEWS_CHANNEL_ID` | Channel ID for `#ai-news` |
 | `DISCORD_LOUNGE_CHANNEL_ID` | Channel ID for `#lounge` |
@@ -48,7 +51,6 @@ Add these **7 Repository Secrets** under **Settings -> Secrets and variables -> 
 | `ZOE_BOT_TOKEN` | Bot token for `Zoe` |
 | `DEVON_BOT_TOKEN` | Bot token for `Devon` |
 | `SAM_BOT_TOKEN` | Bot token for `Sam` *(optional if running 4 bots)* |
-| `GEMINI_API_KEY` | *(Optional, free tier)* Sharper plain-English `#ai-news` summaries via `gemini-2.5-flash` |
-| `GROQ_API_KEY` | *(Optional, free tier)* Fallback plain-English `#ai-news` summaries via Groq Llama 3.3 70B |
-
-Make sure **Settings -> Actions -> General -> Workflow permissions** is set to **Read and write permissions** so both workflows can commit updated `state/*.json` files back to the repo.
+| `OPENROUTER_API_KEY` | Primary free API brain for `#ai-news` and `/major` `/ask` |
+| `GEMINI_API_KEY` | Automatic fallback API (`gemini-2.5-flash`) if OpenRouter hits limits |
+| `GROQ_API_KEY` | *(Optional)* 3rd fallback provider |

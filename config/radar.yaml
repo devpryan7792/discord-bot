@@ -7,78 +7,117 @@ dedup:
   hash_similarity_threshold: 0.65
 
 digest:
-  max_items_per_run: 5
-  max_per_category: 2
-  min_entry_score: 42
+  max_items_per_run: 12
+  max_per_category: 4
+  max_per_source: 3
+  min_entry_score: 36
   max_item_age_days: 4
+  max_candidates_for_triage: 65
+  max_selected_stories: 12
+  max_per_domain_bucket: 4
+  max_api_calls: 8
+  archive_retention_days: 14
 
 channels:
   ai_news:
-    max_posts_per_run: 5
-    daily_post_cap: 20
-    min_relevance_score: 0.12
+    max_posts_per_run: 14
+    daily_post_cap: 30
+    min_relevance_score: 0.08
     embed_color: 0x7CE89A
     interests:
-      - "major AI model release, open weights LLM, GPT Claude Gemini Qwen Llama DeepSeek Mistral, reasoning benchmarks"
-      - "AI coding agents, Model Context Protocol MCP, RAG architectures, local inference, GGUF, llama.cpp"
-      - "new programming language, major compiler release, systems runtime, Rust Zig Python TypeScript framework breakthrough"
-      - "viral new open source developer tools, major software engineering launch, AI video or multimodal breakthrough"
+      - "major AI model release, open weights LLM, GPT Claude Gemini Qwen DeepSeek Mistral reasoning benchmarks local inference"
+      - "AI coding agents, Model Context Protocol MCP, new engineering techniques, compiler runtime language Rust Zig TypeScript Python"
+      - "viral GitHub open source developer tools, crazy indie Show HN builds, Linux open source It's FOSS Phoronix"
+      - "GPU CPU PC hardware gaming Proton SteamOS release, NVIDIA AMD benchmark driver update"
+      - "critical cybersecurity CVE vulnerability data breach privacy scandal tech layoffs or industry blow-up"
     blocked_keywords:
       - "crypto airdrop"
       - "memecoin"
       - "presale"
       - "casino"
-      - "sponsored"
+      - "sponsored post"
+      - "coupon code"
+      - "best black friday deals"
     sources:
+      # --- AI, Models, X & Local Inference ---
       - kind: rss
         name: Smol AI News (X & Reddit)
+        domain: ai
         url: https://news.smol.ai/rss.xml
-        limit: 10
-      - kind: rss
-        name: TechCrunch AI
-        url: https://techcrunch.com/category/artificial-intelligence/feed/
-        limit: 10
+        limit: 12
       - kind: rss
         name: OpenAI News
+        domain: ai
         url: https://openai.com/news/rss.xml
         limit: 8
       - kind: rss
         name: Google DeepMind
+        domain: ai
         url: https://deepmind.google/blog/rss.xml
         limit: 8
       - kind: rss
         name: Hugging Face Blog
+        domain: ai
         url: https://huggingface.co/blog/feed.xml
         limit: 8
       - kind: hf_daily_papers
         name: Hugging Face Papers
+        domain: ai
         limit: 10
       - kind: rss
+        name: Ollama Releases
+        domain: ai
+        url: https://github.com/ollama/ollama/releases.atom
+        limit: 4
+      - kind: reddit_arctic
+        name: Reddit r/LocalLLaMA
+        domain: ai
+        subreddit: LocalLLaMA
+        limit: 20
+
+      # --- Coding, Techniques, Indie Builds & Repos ---
+      - kind: hn_algolia
+        name: Hacker News (Front Page)
+        domain: coding
+        tags: front_page
+        min_points: 50
+        limit: 20
+      - kind: hn_algolia
+        name: Hacker News (Show HN)
+        domain: coding
+        tags: show_hn
+        min_points: 25
+        limit: 20
+      - kind: hn_algolia
+        name: Hacker News (AI & Dev)
+        domain: coding
+        tags: story
+        query: "LLM OR RAG OR MCP OR agent OR model OR compiler OR language OR technique OR framework OR benchmark"
+        min_points: 25
+        limit: 20
+      - kind: rss
         name: Simon Willison
+        domain: coding
         url: https://simonwillison.net/atom/everything/
         limit: 8
       - kind: rss
         name: Lobsters
+        domain: coding
         url: https://lobste.rs/rss
         limit: 12
-      - kind: hn_algolia
-        name: Hacker News (AI & Dev)
-        tags: story
-        query: "LLM OR RAG OR MCP OR agent OR model OR compiler OR language OR release OR framework"
-        min_points: 25
-        limit: 20
-      - kind: hn_algolia
-        name: Hacker News (Front Page)
-        tags: front_page
-        min_points: 60
-        limit: 20
-      - kind: hn_algolia
-        name: Hacker News (Show HN)
-        tags: show_hn
-        min_points: 30
-        limit: 20
+      - kind: rss
+        name: Dev.to AI
+        domain: coding
+        url: https://dev.to/feed/tag/ai
+        limit: 8
+      - kind: rss
+        name: LWN.net
+        domain: coding
+        url: https://lwn.net/headlines/rss
+        limit: 10
       - kind: github_search
         name: GitHub Breakout Repos
+        domain: coding
         queries:
           - "topic:mcp-server stars:>80"
           - "agent skills OR coding agent stars:>120"
@@ -86,7 +125,129 @@ channels:
           - "local llm OR rag sqlite stars:>100"
         created_within_days: 14
         limit_per_query: 6
+      - kind: reddit_arctic
+        name: Reddit r/programming
+        domain: coding
+        subreddit: programming
+        limit: 15
+
+      # --- Hardware, Gaming, Linux & FOSS ---
       - kind: rss
-        name: Ollama Releases
-        url: https://github.com/ollama/ollama/releases.atom
+        name: It's FOSS News
+        domain: hardware_gaming
+        url: https://news.itsfoss.com/rss/
+        limit: 10
+      - kind: rss
+        name: It's FOSS
+        domain: hardware_gaming
+        url: https://itsfoss.com/rss/
+        limit: 8
+      - kind: rss
+        name: Phoronix
+        domain: hardware_gaming
+        url: https://www.phoronix.com/rss.php
+        limit: 12
+      - kind: rss
+        name: GamingOnLinux
+        domain: hardware_gaming
+        url: https://www.gamingonlinux.com/article_rss.php
+        limit: 10
+      - kind: rss
+        name: Tom's Hardware
+        domain: hardware_gaming
+        url: https://www.tomshardware.com/feeds/all
+        limit: 10
+      - kind: rss
+        name: Ars Technica Tech
+        domain: hardware_gaming
+        url: https://feeds.arstechnica.com/arstechnica/technology-lab
+        limit: 10
+      - kind: reddit_arctic
+        name: Reddit r/linux
+        domain: hardware_gaming
+        subreddit: linux
+        limit: 12
+      - kind: reddit_arctic
+        name: Reddit r/pcgaming
+        domain: hardware_gaming
+        subreddit: pcgaming
+        limit: 12
+      - kind: reddit_arctic
+        name: Reddit r/hardware
+        domain: hardware_gaming
+        subreddit: hardware
+        limit: 12
+
+      # --- Privacy, Security & Blow-Ups ---
+      - kind: rss
+        name: BleepingComputer
+        domain: privacy_security
+        url: https://www.bleepingcomputer.com/feed/
+        limit: 12
+      - kind: rss
+        name: 404 Media
+        domain: privacy_security
+        url: https://www.404media.co/rss/
+        limit: 10
+      - kind: rss
+        name: EFF Deeplinks
+        domain: privacy_security
+        url: https://www.eff.org/rss/updates.xml
+        limit: 8
+      - kind: rss
+        name: The Verge
+        domain: privacy_security
+        url: https://www.theverge.com/rss/index.xml
+        limit: 12
+      - kind: reddit_arctic
+        name: Reddit r/privacy
+        domain: privacy_security
+        subreddit: privacy
+        limit: 15
+
+      # --- YouTube Tech, AI & Hardware Channels (Atom + Captions) ---
+      - kind: rss
+        name: YouTube — Fireship
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA
+        limit: 4
+      - kind: rss
+        name: YouTube — AI Explained
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw
+        limit: 4
+      - kind: rss
+        name: YouTube — Two Minute Papers
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg
+        limit: 4
+      - kind: rss
+        name: YouTube — Matthew Berman
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UCawZsQWqfGSbCI5yjkdVkTA
+        limit: 4
+      - kind: rss
+        name: YouTube — bycloud
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UCgfe2ooZD3VJPB6aJAnuQng
+        limit: 4
+      - kind: rss
+        name: YouTube — Hardware Unboxed
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UCI8iQa1hv7oV_Z8D35vVuSg
+        limit: 4
+      - kind: rss
+        name: YouTube — Gamers Nexus
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UChIs72whgZI9w6d6FhwGGHA
+        limit: 4
+      - kind: rss
+        name: YouTube — Level1Techs
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UC4w1YQAJMWOz4qtxinq55LQ
+        limit: 4
+      - kind: rss
+        name: YouTube — Mental Outlaw
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UC7YOGHUfC1Tb6E4pudI9STA
         limit: 4

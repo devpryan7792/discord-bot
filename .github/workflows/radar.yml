@@ -1,12 +1,9 @@
-name: 1. AI & Skills Radar (Scheduled Core)
+name: 1. Daily AI & Tech Edition (Scheduled Core)
 
 on:
   schedule:
-    # 4x daily at off-peak UTC minutes (IST = UTC+05:30)
-    - cron: "17 3 * * *"   # ~08:47 IST (morning digest)
-    - cron: "41 7 * * *"   # ~13:11 IST (midday check)
-    - cron: "7 12 * * *"   # ~17:37 IST (evening check)
-    - cron: "23 16 * * *"  # ~21:53 IST (night wrap)
+    # Strictly 1x daily at off-peak evening IST (UTC+05:30): 14:43 UTC = 20:13 IST
+    - cron: "43 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -25,7 +22,7 @@ concurrency:
 jobs:
   radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -37,25 +34,26 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Cache ML models (fastembed + Qwen2.5-3B GGUF)
+      - name: Cache fastembed embeddings model (no local GGUF needed)
         uses: actions/cache@v4
         with:
-          path: models
-          key: ml-models-${{ hashFiles('config/llm.yaml', 'config/radar.yaml') }}-v1
+          path: models/fastembed
+          key: fastembed-models-${{ hashFiles('pyproject.toml') }}-v1
           restore-keys: |
-            ml-models-
+            fastembed-models-
 
-      - name: Install dependencies and prebuilt CPU llama-cpp-python
+      - name: Install package and fastembed
         run: |
           python -m pip install --upgrade pip
           pip install ".[ml]"
-          pip install --only-binary=llama-cpp-python llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 
-      - name: Run Nora #ai-news Casual Digest
+      - name: Run Nora Daily #ai-news Edition
         env:
           DISCORD_AI_NEWS_CHANNEL_ID: ${{ secrets.DISCORD_AI_NEWS_CHANNEL_ID }}
           DISCORD_LOUNGE_CHANNEL_ID: ${{ secrets.DISCORD_LOUNGE_CHANNEL_ID }}
           NORA_BOT_TOKEN: ${{ secrets.NORA_BOT_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -66,14 +64,14 @@ jobs:
           fi
           PYTHONPATH=src python -m bot.run_all $ARGS
 
-      - name: Commit updated radar dedup state
+      - name: Commit updated dedup state and rolling news archive
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
         run: |
           if [ -n "$(git status --porcelain state/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state/
-            git commit -m "chore(radar): update dedup state [skip ci]"
+            git commit -m "chore(radar): update daily edition state and archive [skip ci]"
             git pull --rebase origin "${{ github.ref_name }}"
             git push
           else

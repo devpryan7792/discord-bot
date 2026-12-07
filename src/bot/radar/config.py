@@ -19,21 +19,28 @@ class DedupConfig(BaseModel):
 
 
 class DigestConfig(BaseModel):
-    """Selection, diversity, and freshness rules for Nora's #ai-news digest."""
+    """Selection, diversity, API budget, and archive rules for Nora's daily #ai-news edition."""
 
-    max_items_per_run: int = Field(default=5, ge=1, le=15)
-    max_per_category: int = Field(default=2, ge=1, le=10)
-    max_per_source: int = Field(default=2, ge=1, le=10)
-    min_entry_score: int = Field(default=42, ge=0, le=100)
+    max_items_per_run: int = Field(default=12, ge=1, le=20)
+    max_per_category: int = Field(default=4, ge=1, le=10)
+    max_per_source: int = Field(default=3, ge=1, le=10)
+    min_entry_score: int = Field(default=36, ge=0, le=100)
     max_item_age_days: int = Field(default=4, ge=1, le=30)
+    max_candidates_for_triage: int = Field(default=65, ge=10, le=120)
+    max_selected_stories: int = Field(default=12, ge=1, le=20)
+    max_per_domain_bucket: int = Field(default=4, ge=1, le=10)
+    max_api_calls: int = Field(default=8, ge=2, le=15)
+    archive_retention_days: int = Field(default=14, ge=1, le=60)
 
 
 class SourceConfig(BaseModel):
     """Single external source feed definition."""
 
-    kind: Literal["hn_algolia", "hf_daily_papers", "rss", "github_search"]
+    kind: Literal["hn_algolia", "hf_daily_papers", "rss", "github_search", "reddit_arctic"]
     name: str
+    domain: str = "ai"
     url: str | None = None
+    subreddit: str | None = None
     query: str | None = None
     tags: str = "story"
     min_points: int = Field(default=30, ge=0)
