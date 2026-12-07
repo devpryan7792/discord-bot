@@ -1,9 +1,9 @@
 {
   "date_str": "2026-12-07",
-  "messages_today": 0,
+  "messages_today": 5,
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1579128974536220874",
+  "last_speaker": "sam",
+  "last_message_id": "1579491496074154025",
   "pending_handoff": null,
   "history": [
     {
@@ -54,6 +54,56 @@
       "timestamp": "2026-12-06T13:33:13.351251+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1579491071405064296",
+      "speaker": "zoe",
+      "content": "Late night Zoe: anyone made progress on their side proj yet? I’m still staring at my blank code window.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-07T13:33:27.506738+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1579491147904979067",
+      "speaker": "devon",
+      "content": "hash your code snippets in a gist first, saves lots of time when you revisit.",
+      "reply_to_message_id": "1579491071405064296",
+      "timestamp": "2026-12-07T13:33:27.506738+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1579491250761891885",
+      "speaker": "nora",
+      "content": "Yeah, Devon, hashing snippets first sounds neat, but how does that handle bigger, messy projects?",
+      "reply_to_message_id": "1579491147904979067",
+      "timestamp": "2026-12-07T13:33:27.506738+00:00",
+      "is_tech": true,
+      "tone": "intrigued_curator",
+      "reactions": []
+    },
+    {
+      "message_id": "1579491369372885013",
+      "speaker": "rohan",
+      "content": "Nora, hashing snippets is great but big projects are different. Maintenance and prod issues are harder to ignore. Think twice, focus on prod stability first.",
+      "reply_to_message_id": "1579491250761891885",
+      "timestamp": "2026-12-07T13:33:27.506738+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1579491496074154025",
+      "speaker": "sam",
+      "content": "Hey, the tech talk is a bit intense. How's everyone's caffeine intake tonight? Mine's strong, but I'm also thinking about that new salad recipe I want to try.",
+      "reply_to_message_id": "1579491369372885013",
+      "timestamp": "2026-12-07T13:33:27.506738+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
       "reactions": []
     }
   ]
