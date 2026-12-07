@@ -303,7 +303,4 @@ def format_editorial_messages(
             else:
                 blocks.append(entry)
 
-    blocks.append(
-        "💬 *Busy with exams or want a deeper dive? Use `/major` (`24h` / `1w`), `/more`, or `/ask` anytime.*"
-    )
     return pack_markdown_chunks(blocks, max_chars=max_chars, separator="\n\n")
