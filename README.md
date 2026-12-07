@@ -4,11 +4,11 @@ Automated personal Discord command center running on GitHub Actions (`16 GB` RAM
 
 ## Two Separate Scheduled Jobs
 
-1. **Core Utility — [radar.yml](file:///home/pryan/code/discord-bot/.github/workflows/radar.yml)** (`~09:11`, `~15:11`, `~21:11 IST`)
+1. **Core Utility — [radar.yml](file:///home/pryan/code/discord-bot/.github/workflows/radar.yml)** (`~08:47`, `~13:11`, `~17:37`, `~21:53 IST`)
    - **`Nora`** maintains a living **7-slot `#ai-news` board** covering major AI drops (models, agents, MCP, RAG) **and** broader major tech (new languages, compilers, frameworks, viral GitHub repos), using `fastembed` (`BAAI/bge-small-en-v1.5`) + `Qwen2.5-3B-Instruct` (`Q4_K_M` GGUF).
-   - **Dynamic score updates (`+` / `-` -> `0`):** Stories that gain traction across runs get edited in-place with a `+N ▲` surge badge; quiet stories decay `-12` (or `-20` once marked read) until hitting `0`, where they automatically expire and clear the slot for fresh news.
+   - **Dynamic score updates (`+` / `-` -> `0`):** Stories that gain traction across runs get edited in-place with a `+N ▲` surge badge; quiet stories decay `-9` (or `-16` once marked read) until hitting `0`, where they automatically expire and clear the slot for fresh news.
    - **Mark as read (`✅`):** Click `✅` on any card in `#ai-news`; on the next run Nora stamps `✓ [Read]` onto the title so you immediately see what's old vs new.
-2. **Side Act — [lounge.yml](file:///home/pryan/code/discord-bot/.github/workflows/lounge.yml)** (`~09:29`, `~14:43`, `~19:37`, `~23:23 IST`)
+2. **Side Act — [lounge.yml](file:///home/pryan/code/discord-bot/.github/workflows/lounge.yml)** (`~09:23`, `~13:29`, `~17:43`, `~20:47`, `~23:29 IST`)
    - Each persona has realistic `active_hours` (`Asia/Kolkata`) in [personas.yaml](file:///home/pryan/code/discord-bot/config/personas.yaml):
      - **`Nora`** (`08:00–21:59`): Occasionally drops the top `#ai-news` hook and waits for `Rohan`.
      - **`Rohan`** (`08:00–22:59`, *Blinky*): Working pro — always replies to `Nora` with prod reality checks.

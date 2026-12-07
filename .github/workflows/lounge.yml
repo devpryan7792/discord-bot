@@ -2,11 +2,12 @@ name: 2. Ghost Lounge (Persona Time Windows)
 
 on:
   schedule:
-    # 4 daily time windows where different personas are awake (IST = UTC+05:30):
-    - cron: "59 3 * * *"   # ~09:29 IST (Morning: Nora, Rohan, Sam)
-    - cron: "13 9 * * *"   # ~14:43 IST (Afternoon: Nora, Rohan, Zoe, Sam)
-    - cron: "7 14 * * *"   # ~19:37 IST (Evening: Everyone awake)
-    - cron: "53 17 * * *"  # ~23:23 IST (Late night: Zoe, Devon, Sam - Rohan asleep)
+    # 5 daily time windows at off-peak UTC minutes (IST = UTC+05:30):
+    - cron: "53 3 * * *"   # ~09:23 IST (Morning: Nora, Rohan, Sam)
+    - cron: "59 7 * * *"   # ~13:29 IST (Lunch: Nora, Rohan, Zoe, Sam)
+    - cron: "13 12 * * *"  # ~17:43 IST (Evening: Everyone awake)
+    - cron: "17 15 * * *"  # ~20:47 IST (Night: Everyone awake)
+    - cron: "59 17 * * *"  # ~23:29 IST (Late night: Zoe, Devon, Sam - Rohan asleep)
   workflow_dispatch:
     inputs:
       dry_run:

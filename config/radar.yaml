@@ -11,8 +11,8 @@ board:
   min_entry_score: 45
   max_per_source: 2
   max_item_age_days: 5
-  decay_per_run_unread: 12
-  decay_per_run_read: 20
+  decay_per_run_unread: 9
+  decay_per_run_read: 16
   max_age_days: 5
   replace_margin: 8
   delete_expired_messages: true

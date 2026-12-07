@@ -2,10 +2,11 @@ name: 1. AI & Skills Radar (Scheduled Core)
 
 on:
   schedule:
-    # 3x daily at off-peak UTC minutes (IST = UTC+05:30)
-    - cron: "41 3 * * *"   # ~09:11 IST (morning digest)
-    - cron: "41 9 * * *"   # ~15:11 IST (afternoon check)
-    - cron: "41 15 * * *"  # ~21:11 IST (evening wrap)
+    # 4x daily at off-peak UTC minutes (IST = UTC+05:30)
+    - cron: "17 3 * * *"   # ~08:47 IST (morning digest)
+    - cron: "41 7 * * *"   # ~13:11 IST (midday check)
+    - cron: "7 12 * * *"   # ~17:37 IST (evening check)
+    - cron: "23 16 * * *"  # ~21:53 IST (night wrap)
   workflow_dispatch:
     inputs:
       dry_run:

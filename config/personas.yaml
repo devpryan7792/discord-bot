@@ -1,8 +1,8 @@
 timezone: Asia/Kolkata
 
 rate_limits:
-  daily_message_cap: 18
-  per_run_max_messages: 5
+  daily_message_cap: 20
+  per_run_max_messages: 4
   per_run_max_reactions: 3
   pacing_min_seconds: 8.0
   pacing_max_seconds: 20.0
