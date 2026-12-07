@@ -232,7 +232,7 @@ def parse_rss_or_atom(
         summary = clean_html_text(raw_sum)
         pub = (_first_child_local(node, "updated") or _first_child_local(node, "published")).strip()
         if is_release_feed and title:
-            if _PRERELEASE_RE.search(title):
+            if _PRERELEASE_RE.search(title) or _PRERELEASE_RE.search(link):
                 continue
             if _VERSION_ONLY_RE.match(title):
                 project_prefix = re.sub(r"\s+releases$", "", source_name, flags=re.I).strip()

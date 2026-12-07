@@ -20,7 +20,7 @@ from bot.lounge_engine import (
     TurnAction,
 )
 from bot.personas import PersonaRule, RelationshipRule
-from bot.radar.formatter import HeuristicRadarSummarizer
+from bot.radar.formatter import HeuristicRadarSummarizer, clip_to_clean_sentences
 from bot.radar.models import RadarItem
 from bot.state import ChatMessage
 
@@ -377,12 +377,15 @@ class LlmRadarSummarizer:
         lowered = cleaned.lower()
         if (
             len(cleaned) < 16
-            or len(cleaned) > 340
             or _BULLET_OR_HEADING_RE.search(out)
             or any(p in lowered for p in _RADAR_SLOP_PHRASES)
         ):
             return self._fallback.summarize_item(item)
-        return cleaned
+
+        clipped = clip_to_clean_sentences(cleaned, max_len=300)
+        if len(clipped) < 16:
+            return self._fallback.summarize_item(item)
+        return clipped
 
 
 class LlmDialogueGenerator:

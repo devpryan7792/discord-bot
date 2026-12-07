@@ -15,7 +15,12 @@ from bot.radar.digest import (
 from bot.radar.embeddings import HashNgramEmbedder
 from bot.radar.enricher import enrich_item_context
 from bot.radar.fetchers import fetch_source_items, parse_rss_or_atom
-from bot.radar.formatter import CATEGORY_HEADERS, HeuristicRadarSummarizer, format_digest_messages
+from bot.radar.formatter import (
+    CATEGORY_HEADERS,
+    HeuristicRadarSummarizer,
+    clip_to_clean_sentences,
+    format_digest_messages,
+)
 from bot.radar.models import (
     ActiveBoardItem,
     RadarItem,
@@ -590,6 +595,12 @@ def test_release_atom_feed_skips_rc_prereleases_and_prefixes_bare_versions() -> 
         <summary>Pre-release candidate</summary>
       </entry>
       <entry>
+        <id>tag:gh,2026:rc-url-only</id>
+        <title>v0.40.22</title>
+        <link rel="alternate" href="https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0"/>
+        <summary>Hidden RC in release tag URL</summary>
+      </entry>
+      <entry>
         <id>tag:gh,2026:stable</id>
         <title>v0.40.21</title>
         <link rel="alternate" href="https://github.com/ollama/ollama/releases/tag/v0.40.21"/>
@@ -598,3 +609,13 @@ def test_release_atom_feed_skips_rc_prereleases_and_prefixes_bare_versions() -> 
     </feed>"""
     items = parse_rss_or_atom(atom, "Ollama Releases", "ai_news", is_release_feed=True)
     assert [i.title for i in items] == ["Ollama v0.40.21"]
+
+
+def test_clip_to_clean_sentences_avoids_mid_word_cutoffs() -> None:
+    text = (
+        "Materia-UI is a React UI library inspired by Final Fantasy VII components. "
+        "It helps devs drop nostalgic interfaces into React apps without recreating styles from scratch overnight."
+    )
+    clipped = clip_to_clean_sentences(text, max_len=120)
+    assert clipped == "Materia-UI is a React UI library inspired by Final Fantasy VII components."
+

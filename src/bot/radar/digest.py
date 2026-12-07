@@ -438,6 +438,8 @@ def _source_family(source_name: str) -> str:
     low = source_name.lower()
     if "github" in low:
         return "github"
+    if "show hn" in low:
+        return "hn_show"
     if "hacker news" in low:
         return "hn"
     return low

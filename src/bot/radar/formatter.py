@@ -57,6 +57,33 @@ def clean_context_for_heuristic(raw_summary: str) -> str:
     return text
 
 
+def clip_to_clean_sentences(text: str, *, max_len: int = 300) -> str:
+    """Keep whole sentences within max_len; snap oversized single sentence to word boundary."""
+    cleaned = _WHITESPACE_RE.sub(" ", text).strip()
+    if not cleaned:
+        return ""
+    if len(cleaned) <= max_len:
+        return cleaned if cleaned[-1] in ".!?" else f"{cleaned}."
+
+    sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(cleaned) if s.strip()]
+    kept: list[str] = []
+    total = 0
+    for sent in sentences:
+        sep = 1 if kept else 0
+        if total + sep + len(sent) <= max_len:
+            kept.append(sent)
+            total += sep + len(sent)
+        else:
+            break
+
+    if kept:
+        joined = " ".join(kept)
+        return joined if joined[-1] in ".!?" else f"{joined}."
+
+    cut = cleaned[: max_len - 3].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return f"{cut}..." if cut else cleaned[: max_len - 3].rstrip() + "..."
+
+
 class HeuristicRadarSummarizer:
     """Clean zero-LLM summary formatter used when no API/local LLM runs or on fallback."""
 
@@ -80,11 +107,7 @@ class HeuristicRadarSummarizer:
                 break
 
         summary = " ".join(kept) if kept else cleaned
-        if len(summary) > 280:
-            summary = summary[:277].rstrip() + "..."
-        if summary and summary[-1] not in ".!?":
-            summary += "."
-        return summary
+        return clip_to_clean_sentences(summary, max_len=280)
 
 
 def get_digest_time_phase(now: datetime, timezone_name: str = "Asia/Kolkata") -> str:
@@ -129,9 +152,8 @@ def format_digest_messages(
         for r in cat_items:
             title = _clean_item_title(r.item.title)
             url = r.item.url.strip()
-            summary = (r.summary_text or f"Spotted via {r.item.source_name}.").strip()
-            if len(summary) > 320:
-                summary = summary[:317].rstrip() + "..."
+            raw_sum = (r.summary_text or f"Spotted via {r.item.source_name}.").strip()
+            summary = clip_to_clean_sentences(raw_sum, max_len=320)
             lines.append(f"• **[{title}](<{url}>)** — {summary}")
         blocks.append("\n".join(lines))
 
