@@ -549,6 +549,14 @@ def test_enrich_item_context_handles_github_hn_and_errors() -> None:
                 )
             if "example.com/paper.pdf" in url:
                 return FakeResp(200, text="%PDF-1.5...", ctype="application/pdf")
+            if "example.com/css-page" in url:
+                return FakeResp(
+                    200,
+                    text="<html><head><style>@layer properties{@supports (-webkit-hyphens:none){}}"
+                    + ("a" * 90000)
+                    + "</style></head><body><p>Actual security bulletin fix note.</p></body></html>",
+                    ctype="text/html",
+                )
             raise TimeoutError("network timeout")
 
     sess = FakeSession()
@@ -592,6 +600,19 @@ def test_enrich_item_context_handles_github_hn_and_errors() -> None:
     )
     enriched_pdf = enrich_item_context(pdf_item, session=sess)  # type: ignore[arg-type]
     assert enriched_pdf.summary == ""
+
+    css_item = RadarItem(
+        item_id="rss:css",
+        canonical_url="https://example.com/css-page",
+        url="https://example.com/css-page",
+        title="Security Bulletin",
+        summary="",
+        source_name="Test",
+        channel="ai_news",
+    )
+    enriched_css = enrich_item_context(css_item, session=sess)  # type: ignore[arg-type]
+    assert "@layer" not in enriched_css.summary
+    assert "Actual security bulletin fix note." in enriched_css.summary
 
 
 def test_release_atom_feed_skips_rc_prereleases_and_prefixes_bare_versions() -> None:

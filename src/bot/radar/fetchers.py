@@ -6,6 +6,7 @@ import html
 import logging
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -185,12 +186,15 @@ def _fetch_reddit_arctic(
     subreddit = (source.subreddit or "").strip().lstrip("r/")
     if not subreddit:
         return []
-    resp = session.get(
-        "https://arctic-shift.photon-reddit.com/api/posts/search",
-        params={"subreddit": subreddit, "limit": min(max(source.limit, 10), 50), "sort": "desc"},
-        headers={"User-Agent": _USER_AGENT},
-        timeout=timeout,
-    )
+    params = {"subreddit": subreddit, "limit": min(max(source.limit, 10), 50), "sort": "desc"}
+    url = "https://arctic-shift.photon-reddit.com/api/posts/search"
+    # Polite pause & single retry prevents burst 422 "slow down" across consecutive subreddits
+    if isinstance(session, requests.Session):
+        time.sleep(0.5)
+    resp = session.get(url, params=params, headers={"User-Agent": _USER_AGENT}, timeout=timeout)
+    if getattr(resp, "status_code", 200) == 422:
+        time.sleep(1.5)
+        resp = session.get(url, params=params, headers={"User-Agent": _USER_AGENT}, timeout=timeout)
     resp.raise_for_status()
     posts = (resp.json() or {}).get("data") or []
     items: list[RadarItem] = []

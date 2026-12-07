@@ -20,9 +20,11 @@ logger = logging.getLogger(__name__)
 _USER_AGENT = "Mozilla/5.0 (compatible; PersonalRadarBot/1.0; +https://github.com)"
 _YT_CAPTION_TRACKS_RE = re.compile(r'"captionTracks"\s*:\s*(\[.*?\])')
 _NOISE_BLOCK_RE = re.compile(
-    r"<(script|style|noscript|nav|header|footer|aside)\b[^>]*>.*?</\1>",
+    r"<(script|style|noscript|nav|header|footer|aside|svg)\b[^>]*>.*?</\1>",
     re.IGNORECASE | re.DOTALL,
 )
+_BODY_EXTRACT_RE = re.compile(r"<body\b[^>]*>(.*?)</body>", re.IGNORECASE | re.DOTALL)
+_CSS_JUNK_RE = re.compile(r"(?:@layer\b|@supports\b|@media\b|:root\s*\{|--tw-)", re.I)
 _MD_BADGE_RE = re.compile(r"\[?!\[[^\]]*\]\([^)]*\)(?:\]\([^)]*\))?")
 _MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 _MD_CODE_BLOCK_RE = re.compile(r"```.*?```", re.DOTALL)
@@ -42,8 +44,12 @@ def enrich_item_context(
     parts: list[str] = []
 
     base_summary = item.summary.strip()
-    is_generic_hn = base_summary.startswith("HN discussion:")
-    if base_summary and not is_generic_hn and not base_summary.startswith(("http://", "https://")):
+    is_placeholder = (
+        base_summary.startswith("HN discussion:")
+        or base_summary.startswith(("http://", "https://"))
+        or "Discussion on r/" in base_summary
+    )
+    if base_summary and not is_placeholder:
         parts.append(base_summary)
 
     gh_repo = _extract_github_repo(item)
@@ -260,8 +266,14 @@ def _fetch_article_excerpt(
         ctype = str(resp.headers.get("Content-Type", "")).lower()
         if ctype and "html" not in ctype and "text/plain" not in ctype and "xml" not in ctype:
             return ""
-        stripped = _NOISE_BLOCK_RE.sub(" ", resp.text[:80_000])
-        return clean_html_text(stripped, max_len=max_chars)
+        raw_html = resp.text[:350_000]
+        body_match = _BODY_EXTRACT_RE.search(raw_html)
+        target_html = body_match.group(1) if body_match else raw_html
+        stripped = _NOISE_BLOCK_RE.sub(" ", target_html)
+        cleaned = clean_html_text(stripped, max_len=max_chars)
+        if _CSS_JUNK_RE.search(cleaned[:250]):
+            return ""
+        return cleaned
     except Exception as exc:  # noqa: BLE001
         logger.debug("Article fetch skipped for %s: %s", url, exc)
         return ""

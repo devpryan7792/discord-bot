@@ -19,6 +19,7 @@ from bot.radar.embeddings import Embedder
 from bot.radar.formatter import (
     HeuristicRadarSummarizer,
     RadarSummarizer,
+    clip_to_clean_sentences,
     format_digest_messages,
     get_digest_time_phase,
 )
@@ -112,6 +113,10 @@ def classify_item_category(item: RadarItem) -> DigestCategory:
         scores["tools"] += 4
     if "lobsters" in src_low:
         scores["shifts"] += 2
+    if item.domain == "privacy_security" or any(kw in title_low for kw in ("cve", "breach", "vulnerability", "exploit", "privacy")):
+        scores["shifts"] += 5
+    if item.domain == "hardware_gaming":
+        scores["shifts"] += 3
 
     # Weighted regex matches (title weight 3, body weight 1)
     scores["models"] += 3 * len(_MODELS_RE.findall(title_low)) + len(_MODELS_RE.findall(body_low))
@@ -398,7 +403,7 @@ def select_and_summarize_digest(
     report.messages = messages
 
     top_item = enriched_selected[0]
-    short_hint = top_item.summary_text[:110].rstrip()
+    short_hint = clip_to_clean_sentences(top_item.summary_text, max_len=120)
     report.top_lounge_topic = (
         f"{top_item.item.title} — {short_hint}" if short_hint else top_item.item.title
     )
