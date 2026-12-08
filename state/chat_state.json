@@ -1,9 +1,9 @@
 {
-  "date_str": "2026-12-07",
-  "messages_today": 10,
+  "date_str": "2026-12-08",
+  "messages_today": 4,
   "tech_streak": 0,
   "last_speaker": "rohan",
-  "last_message_id": "1579504840059658301",
+  "last_message_id": "1579737410055700511",
   "pending_handoff": null,
   "history": [
     {
@@ -152,6 +152,46 @@
       "content": "Evens folks! Coffee's kicking in, meetings are always fuzzy. Same here, gotta munch on some chips and salsa. What's your go-to comfort snack?",
       "reply_to_message_id": "1579504709423861782",
       "timestamp": "2026-12-07T14:26:06.946339+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1579737039035826267",
+      "speaker": "sam",
+      "content": "Morning! Had a big bowl of oatmeal this mornin'. Thought I'd start the day right. What's your go-to comfort food first thing?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-08T05:50:44.770391+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1579737151745032193",
+      "speaker": "zoe",
+      "content": "cool oatmeal! mine's usually some peanut butter on toast.",
+      "reply_to_message_id": "1579737039035826267",
+      "timestamp": "2026-12-08T05:50:44.770391+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1579737288261242913",
+      "speaker": "sam",
+      "content": "Morning Zoe! I gotta agree, toast with peanut butter is a great way to start the day. How about you?",
+      "reply_to_message_id": "1579737151745032193",
+      "timestamp": "2026-12-08T05:50:44.770391+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1579737410055700511",
+      "speaker": "rohan",
+      "content": "Morning Sam! Coffee's on me this mornin'. Agree with you on the toast with pb, love that combo. Meetings are the worst.",
+      "reply_to_message_id": "1579737288261242913",
+      "timestamp": "2026-12-08T05:50:44.770391+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
       "reactions": []
