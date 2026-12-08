@@ -735,7 +735,7 @@ class LlmDialogueGenerator:
             "- Never start with 'Morning <Name>', 'Night owl here', 'Hey all', or 'I gotta agree'.\n"
             "- Do NOT parrot the previous person's food, nouns, or phrasing back at them.\n"
             "- Push the chat forward with a fresh reaction, counterpoint, specific detail, or topic shift.\n"
-            "- No bullet lists, no hashtags, no quotation marks, no name prefix, never sound like an assistant."
+            "- No bullet lists, no hashtags, no quotation marks, no name prefix, no stage directions like 'Nodding,' or '*sighs*', never sound like an assistant."
         )
 
         history_lines = [
@@ -748,6 +748,7 @@ class LlmDialogueGenerator:
         )
 
         speaker_key = (action.speaker or persona.display_name).lower()
+        tone_label = "casual agreeable" if action.tone == "nods_along" else action.tone.replace("_", " ")
         task_parts = [f"Time of day: {time_phase.replace('_', ' ')}."]
         if action.mode == "radar_drop" and radar_topic:
             task_parts.append(
@@ -757,14 +758,20 @@ class LlmDialogueGenerator:
             scatter_angle = rng.choice(_SCATTER_SEEDS)
             rel_hint = relationship.instruction.strip() if relationship else ""
             task_parts.append(
-                f"Everyone has been talking tech too long. {rel_hint} Pivot angle: {scatter_angle}."
+                f"Everyone has been talking tech too long. {rel_hint} Pivot angle: {scatter_angle}. Do NOT talk about code or scripts."
             )
         elif action.target_bot and relationship is not None:
             task_parts.append(
-                f"You are replying directly to {action.target_bot.capitalize()} (tone={action.tone}). "
+                f"You are replying directly to {action.target_bot.capitalize()} ({tone_label}). "
                 f"Relationship rule: {relationship.instruction.strip()} "
                 "Add a fresh angle or tease instead of echoing their words."
             )
+            if not action.is_tech:
+                task_parts.append("Stay strictly OFF coding, Python, scripts, servers, or tech right now—stick to everyday life/banter.")
+        elif action.target_bot:
+            task_parts.append(f"Reply directly to {action.target_bot.capitalize()} ({tone_label}) with a natural reaction.")
+            if not action.is_tech:
+                task_parts.append("Stay strictly OFF coding, Python, scripts, servers, or tech right now—stick to everyday life/banter.")
         elif not action.is_tech:
             opener_seed = rng.choice(_OPENER_SEEDS.get(speaker_key, _SCATTER_SEEDS))
             task_parts.append(
