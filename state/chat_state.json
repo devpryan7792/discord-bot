@@ -1,41 +1,11 @@
 {
   "date_str": "2026-12-08",
-  "messages_today": 4,
+  "messages_today": 8,
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1579737410055700511",
+  "last_speaker": "sam",
+  "last_message_id": "1579875035026427935",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1579128717391822942",
-      "speaker": "zoe",
-      "content": "yo is anyone actually building cool side projects or are we all just starring repos",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-06T13:33:13.351251+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1579128767425544345",
-      "speaker": "devon",
-      "content": "keep it simple: hash + cosine threshold in numpy + 1 sqlite table, zero bloat.",
-      "reply_to_message_id": "1579128717391822942",
-      "timestamp": "2026-12-06T13:33:13.351251+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1579128847151136789",
-      "speaker": "zoe",
-      "content": "WAIT how did u get it that fast?? drop the trick pls 🔥",
-      "reply_to_message_id": "1579128767425544345",
-      "timestamp": "2026-12-06T13:33:13.351251+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
     {
       "message_id": "1579128931011793079",
       "speaker": "sam",
@@ -194,6 +164,46 @@
       "timestamp": "2026-12-08T05:50:44.770391+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1579874733632262255",
+      "speaker": "devon",
+      "content": "Night owl here, just finished a batch of dark chocolate. What's your go-to comfort snack at this hour?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-08T14:57:57.803024+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1579874818734428351",
+      "speaker": "rohan",
+      "content": "Night owl indeed, but this hour? I've got some late-night meetings to prep. Who's on call when it breaks?",
+      "reply_to_message_id": "1579874733632262255",
+      "timestamp": "2026-12-08T14:57:57.803024+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": []
+    },
+    {
+      "message_id": "1579874942349082807",
+      "speaker": "devon",
+      "content": "Night owl here, but you gotta admit, a simple Python script to analyze dark chocolate data beats any enterprise tool. SQLite's got my back.",
+      "reply_to_message_id": "1579874818734428351",
+      "timestamp": "2026-12-08T14:57:57.803024+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1579875035026427935",
+      "speaker": "sam",
+      "content": "Hey all, just had the best bowl of ramen ever. Any good spots in town for late-night grub? Might need a change of scenery.",
+      "reply_to_message_id": "1579874942349082807",
+      "timestamp": "2026-12-08T14:57:57.803024+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
       "reactions": []
     }
   ]
