@@ -14,9 +14,11 @@ GhostRole = Literal["herald", "blinky", "pinky", "inky", "clyde"]
 class RateLimitRules(BaseModel):
     """Hard caps and human-like pacing controls for the lounge."""
 
-    daily_message_cap: int = Field(default=18, ge=1, le=200)
-    per_run_max_messages: int = Field(default=5, ge=1, le=20)
+    daily_message_cap: int = Field(default=32, ge=1, le=200)
+    per_run_max_messages: int = Field(default=6, ge=1, le=20)
     per_run_max_reactions: int = Field(default=3, ge=0, le=20)
+    max_bursts_per_day: int = Field(default=5, ge=1, le=24)
+    min_hours_between_bursts: float = Field(default=2.8, ge=0.0, le=24.0)
     pacing_min_seconds: float = Field(default=8.0, ge=0.0)
     pacing_max_seconds: float = Field(default=20.0, ge=0.0)
     scatter_tech_streak: int = Field(default=3, ge=1, le=20)

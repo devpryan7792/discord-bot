@@ -40,6 +40,8 @@ class LoungeState(BaseModel):
 
     date_str: str = ""
     messages_today: int = 0
+    bursts_today: int = 0
+    last_burst_at: str = ""
     tech_streak: int = 0
     last_speaker: str | None = None
     last_message_id: str | None = None
@@ -47,12 +49,19 @@ class LoungeState(BaseModel):
     history: list[ChatMessage] = Field(default_factory=list)
 
     def sync_date(self, now: datetime, timezone_name: str) -> None:
-        """Reset daily message counter when local date rolls over."""
+        """Reset daily counters when local date rolls over."""
         local_dt = now.astimezone(ZoneInfo(timezone_name))
         today = local_dt.date().isoformat()
         if self.date_str != today:
             self.date_str = today
             self.messages_today = 0
+            self.bursts_today = 0
+
+    def record_burst_completed(self, now: datetime, timezone_name: str) -> None:
+        """Record a completed live lounge burst for daily shift pacing."""
+        self.sync_date(now, timezone_name)
+        self.bursts_today += 1
+        self.last_burst_at = now.astimezone(ZoneInfo(timezone_name)).isoformat()
 
     def append_message(self, msg: ChatMessage) -> None:
         """Append a message and trim rolling history to keep state compact."""

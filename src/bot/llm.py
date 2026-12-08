@@ -53,6 +53,102 @@ _RADAR_SLOP_PHRASES = _SLOP_PHRASES + (
 )
 _BULLET_OR_HEADING_RE = re.compile(r"(^|\n)\s*([-*•]|\d+\.|#)\s+")
 _SPEAKER_PREFIX_RE = re.compile(r"^[a-z0-9_.-]{2,20}:\s+", re.IGNORECASE)
+_BANNED_REPLY_PREFIX_RE = re.compile(
+    r"^(?:(?:good\s+)?morning\b|(?:good\s+)?even(?:s|ing)\s+folks\b|night\s+owl\s+(?:here|indeed)\b|hey\s+all\b|i\s+(?:gotta|have\s+to)\s+agree\b|agree\s+with\s+you\b)",
+    re.IGNORECASE,
+)
+_CLICHE_LOOP_PHRASES = (
+    "go-to comfort food",
+    "go-to comfort snack",
+    "what's your go-to",
+    "whats your go-to",
+    "comfort food first thing",
+)
+_ECHO_STOPWORDS = frozenset(
+    {
+        "the",
+        "and",
+        "you",
+        "that",
+        "this",
+        "with",
+        "for",
+        "your",
+        "just",
+        "like",
+        "about",
+        "what",
+        "have",
+        "are",
+        "not",
+        "but",
+        "all",
+        "get",
+        "got",
+        "how",
+        "too",
+        "out",
+        "really",
+        "gonna",
+        "actually",
+        "honestly",
+        "mean",
+        "some",
+        "here",
+        "there",
+        "when",
+        "they",
+        "them",
+        "from",
+        "into",
+        "still",
+        "always",
+        "never",
+        "pretty",
+        "thing",
+    }
+)
+_OPENER_SEEDS: dict[str, list[str]] = {
+    "zoe": [
+        "ask if anyone actually finishes side projects or just tweaks editor/config settings for hours",
+        "rant casually about a lecture or tutorial overcomplicating a tiny concept",
+        "bring up GPU/VRAM prices vs trying to squeeze bigger models onto normal hardware",
+        "mention queueing one game instead of finishing an assignment/code cleanup",
+        "ask a blunt beginner question about whether Docker/Kubernetes is overkill for tiny apps",
+        "laugh about having 40+ tabs open while chasing one weird async/CSS bug",
+    ],
+    "rohan": [
+        "mention someone wanting to jam an AI wrapper onto a simple cron job by Friday",
+        "complain dryly about a test that passes locally and blows up only in staging",
+        "wonder why green dashboards on a quiet afternoon feel more suspicious than red alerts",
+        "mention meeting bloat eating the only deep-work window of the day",
+        "ask a practical question about laptop SSD/battery upgrades vs overpriced new hardware",
+    ],
+    "devon": [
+        "share a crisp win from ripping out heavyweight dependencies for one clean local script",
+        "drop a wry comment about simple desktop utilities eating 2GB RAM just to draw text",
+        "mention testing a lightweight terminal tool, Linux tweak, or offline utility",
+        "wonder why every tiny app demands an account and cloud sync now",
+        "mention getting nerd-sniped tweaking shell scripts or keyboard bindings too late",
+    ],
+    "nora": [
+        "bring up a new wave of tiny fast local models trying to replace cloud API calls",
+        "note an interesting split in dev releases between lean local tools and bloated agents",
+        "ask casually whether anyone actually switches browsers or editors when a shiny one trends",
+    ],
+    "sam": [
+        "mention stepping outside without a phone and noticing how fried everyone's attention span is",
+        "ask what game, album, or low-effort show people are using to decompress this week",
+        "bring up chaotic sleep schedules vs actually turning off monitors before midnight",
+        "joke about resetting a messy desk taking 5 minutes after ignoring it all week",
+    ],
+}
+_SCATTER_SEEDS: list[str] = [
+    "step away from screens/terminals and ask if people actually went outside or slept properly",
+    "tease everyone for turning chill chat into a Monday tech standup and mention a game/music/show tangent",
+    "pivot cleanly to late-night errands, chaotic sleep habits, weather, or touching grass",
+    "bring up a non-tech everyday observation (tea/coffee jitter, crowded commute, gym soreness, cooking dinner)",
+]
 
 
 class LlmConfig(BaseModel):
@@ -477,14 +573,39 @@ def try_create_news_backend(
     return None
 
 
+def _content_tokens(text: str) -> list[str]:
+    return [
+        tok
+        for tok in re.findall(r"[a-z0-9]{3,}", text.lower())
+        if tok not in _ECHO_STOPWORDS
+    ]
+
+
+def _is_parrot_echo(candidate: str, target_text: str) -> bool:
+    cand_tokens = _content_tokens(candidate)
+    targ_tokens = _content_tokens(target_text)
+    if len(cand_tokens) < 3 or len(targ_tokens) < 3:
+        return False
+    cand_set = set(cand_tokens)
+    targ_set = set(targ_tokens)
+    overlap_ratio = len(cand_set & targ_set) / min(len(cand_set), len(targ_set))
+    if overlap_ratio >= 0.50:
+        return True
+    cand_bigrams = set(zip(cand_tokens, cand_tokens[1:]))
+    targ_bigrams = set(zip(targ_tokens, targ_tokens[1:]))
+    return len(cand_bigrams & targ_bigrams) >= 2
+
+
 def validate_and_clean_lounge_line(
     raw_text: str,
     *,
     speaker_display_name: str,
     recent_contents: list[str],
-    max_len: int = 280,
+    reply_to_text: str | None = None,
+    is_reply: bool = False,
+    max_len: int = 260,
 ) -> str | None:
-    """Enforce short casual Discord phrasing and reject AI slop, lists, or repeats."""
+    """Enforce crisp casual Discord phrasing and reject AI slop, greeting loops, echoes, or repeats."""
     text = " ".join(raw_text.strip().splitlines()).strip()
     if len(text) >= 2 and text[0] == text[-1] and text[0] in ('"', "'"):
         text = text[1:-1].strip()
@@ -500,11 +621,17 @@ def validate_and_clean_lounge_line(
     lowered = text.lower()
     if any(phrase in lowered for phrase in _SLOP_PHRASES):
         return None
+    if any(phrase in lowered for phrase in _CLICHE_LOOP_PHRASES):
+        return None
     if _BULLET_OR_HEADING_RE.search(raw_text):
+        return None
+    if is_reply and _BANNED_REPLY_PREFIX_RE.match(text):
+        return None
+    if reply_to_text and _is_parrot_echo(text, reply_to_text):
         return None
 
     normalized = _normalize_for_dup(text)
-    recent_norm = {_normalize_for_dup(prev) for prev in recent_contents[-8:]}
+    recent_norm = {_normalize_for_dup(prev) for prev in recent_contents[-10:]}
     if normalized in recent_norm:
         return None
 
@@ -601,50 +728,81 @@ class LlmDialogueGenerator:
         rng: random.Random,
     ) -> str:
         system_prompt = (
-            f"You roleplay '{persona.display_name}' in a small casual Discord chat.\n"
+            f"You roleplay '{persona.display_name}' hanging out with friends in a casual Discord #lounge.\n"
             f"Personality: {persona.style_hint.strip()}\n"
             "Rules:\n"
-            "- Write ONLY 1 or 2 short Discord-style sentences (under 220 characters).\n"
-            "- No bullet lists, no hashtags, no quotation marks, no name prefix.\n"
-            "- Sound like a normal human friend/coworker on Discord, never an AI assistant."
+            "- Write ONLY 1 or 2 short, punchy Discord lines (under 200 characters).\n"
+            "- Never start with 'Morning <Name>', 'Night owl here', 'Hey all', or 'I gotta agree'.\n"
+            "- Do NOT parrot the previous person's food, nouns, or phrasing back at them.\n"
+            "- Push the chat forward with a fresh reaction, counterpoint, specific detail, or topic shift.\n"
+            "- No bullet lists, no hashtags, no quotation marks, no name prefix, never sound like an assistant."
         )
 
         history_lines = [
             f"{m.speaker.capitalize()}: {m.content}" for m in recent_history[-5:]
         ]
-        history_block = "\n".join(history_lines) if history_lines else "(chat is quiet)"
+        history_block = (
+            "\n".join(history_lines)
+            if history_lines
+            else "(fresh conversation — open with something specific and new)"
+        )
 
+        speaker_key = (action.speaker or persona.display_name).lower()
         task_parts = [f"Time of day: {time_phase.replace('_', ' ')}."]
         if action.mode == "radar_drop" and radar_topic:
             task_parts.append(
-                f"Casually mention this new thing '{radar_topic}' in 1 short line and ask Rohan what he thinks."
+                f"Casually mention this new thing '{radar_topic}' in 1 short line and ask Rohan if it's hype or useful."
             )
         elif action.mode == "scatter_offtopic":
+            scatter_angle = rng.choice(_SCATTER_SEEDS)
+            rel_hint = relationship.instruction.strip() if relationship else ""
             task_parts.append(
-                "Everyone has been talking tech too long. Steer the vibe off-topic to food, sleep, coffee, or normal life."
+                f"Everyone has been talking tech too long. {rel_hint} Pivot angle: {scatter_angle}."
             )
         elif action.target_bot and relationship is not None:
             task_parts.append(
                 f"You are replying directly to {action.target_bot.capitalize()} (tone={action.tone}). "
-                f"Relationship rule: {relationship.instruction.strip()}"
+                f"Relationship rule: {relationship.instruction.strip()} "
+                "Add a fresh angle or tease instead of echoing their words."
             )
         elif not action.is_tech:
-            task_parts.append("Keep the vibe casual and non-technical (no coding/AI jargon).")
+            opener_seed = rng.choice(_OPENER_SEEDS.get(speaker_key, _SCATTER_SEEDS))
+            task_parts.append(
+                f"Start a casual non-tech conversation right now (do NOT ask about comfort snacks). Angle: {opener_seed}."
+            )
         else:
-            task_parts.append("Start a short, natural message fitting your personality and the time of day.")
+            opener_seed = rng.choice(
+                _OPENER_SEEDS.get(
+                    speaker_key,
+                    ["drop a specific casual observation or debate starter about tech/coding/life"],
+                )
+            )
+            task_parts.append(f"Start a short, lively conversation right now. Angle: {opener_seed}.")
 
         user_prompt = (
             f"Recent chat:\n{history_block}\n\n"
             f"Your move:\n{' '.join(task_parts)}"
         )
         recent_texts = [m.content for m in recent_history]
+        reply_to_text: str | None = None
+        if action.target_message_id:
+            for m in reversed(recent_history):
+                if m.message_id == action.target_message_id:
+                    reply_to_text = m.content
+                    break
+        if reply_to_text is None and action.target_bot and recent_history:
+            reply_to_text = recent_history[-1].content
+        is_reply = bool(action.target_bot or (action.kind == "reply" and recent_history))
 
-        for attempt in range(2):
-            temp = min(1.0, self._cfg.temperature_lounge + 0.1 * attempt)
+        for attempt in range(3):
+            temp = min(1.05, self._cfg.temperature_lounge + 0.08 * attempt)
+            prompt = user_prompt
+            if attempt > 0:
+                prompt += "\nRETRY NOTE: Your previous draft echoed the prior message or used a cliché greeting. Write a genuinely fresh, natural reply without repeating their words."
             try:
                 raw = self._backend.chat(
                     system_prompt=system_prompt,
-                    user_prompt=user_prompt,
+                    user_prompt=prompt,
                     max_tokens=self._cfg.max_tokens_lounge,
                     temperature=temp,
                 )
@@ -656,6 +814,8 @@ class LlmDialogueGenerator:
                 raw,
                 speaker_display_name=persona.display_name,
                 recent_contents=recent_texts,
+                reply_to_text=reply_to_text,
+                is_reply=is_reply,
             )
             if cleaned is not None:
                 return cleaned

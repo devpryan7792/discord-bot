@@ -25,6 +25,8 @@ from bot.lounge_engine import (
     get_time_phase,
     is_persona_active,
     run_lounge_burst,
+    select_prompt_history,
+    should_run_lounge_burst,
 )
 from bot.personas import load_personas_config
 from bot.radar.config import load_radar_config
@@ -48,6 +50,7 @@ def run_all(
     forced_speaker: str | None = None,
     max_messages: int | None = None,
     ignore_schedule: bool = False,
+    force: bool = False,
     radar_state_path: str = "state/radar_state.json",
     archive_state_path: str = "state/news_archive.json",
     chat_state_path: str = "state/chat_state.json",
@@ -66,7 +69,12 @@ def run_all(
     clients: dict[str, DiscordBotClient] = {}
     channel_ids: dict[str, str] = {}
 
-    if not dry_run:
+    def _ensure_live_clients(*, require_nora_radar: bool = False) -> None:
+        nonlocal clients, channel_ids
+        if clients:
+            if require_nora_radar and ("nora" not in clients or not channel_ids.get("ai_news")):
+                raise ValueError("NORA_BOT_TOKEN and DISCORD_AI_NEWS_CHANNEL_ID are required when running Radar")
+            return
         runtime_cfg = RuntimeConfig.from_env(require_all_core=(not skip_lounge))
         shared_limiter = RateLimiter()
         clients = {
@@ -77,8 +85,11 @@ def run_all(
             "ai_news": runtime_cfg.channels.ai_news_id,
             "lounge": runtime_cfg.channels.lounge_id,
         }
-        if not skip_radar and ("nora" not in clients or not channel_ids["ai_news"]):
+        if require_nora_radar and ("nora" not in clients or not channel_ids.get("ai_news")):
             raise ValueError("NORA_BOT_TOKEN and DISCORD_AI_NEWS_CHANNEL_ID are required when running Radar")
+
+    if not dry_run and not skip_radar:
+        _ensure_live_clients(require_nora_radar=True)
 
     news_backend = (
         None
@@ -88,12 +99,6 @@ def run_all(
             allow_local_fallback=False,
             max_calls=radar_cfg.digest.max_api_calls,
         )
-    )
-    lounge_backend = None if (no_llm or skip_lounge) else try_create_llm_backend(llm_cfg)
-    dialogue_gen: DialogueGenerator = (
-        LlmDialogueGenerator(lounge_backend, llm_cfg)
-        if lounge_backend is not None
-        else RuleTemplateDialogueGenerator()
     )
 
     top_radar_topic: str | None = None
@@ -165,6 +170,23 @@ def run_all(
     if not skip_lounge:
         chat_state = LoungeState.load(chat_state_path)
         engine = LoungeEngine(personas_cfg)
+        bypass_cooldown = (
+            dry_run
+            or force
+            or ignore_schedule
+            or (forced_speaker is not None and forced_speaker != "auto")
+        )
+        gate = should_run_lounge_burst(chat_state, personas_cfg, now)
+        if not bypass_cooldown and not gate.should_run:
+            print(f"[Lounge] skipped ({gate.reason})")
+            return 0
+
+        lounge_backend = None if no_llm else try_create_llm_backend(llm_cfg)
+        dialogue_gen: DialogueGenerator = (
+            LlmDialogueGenerator(lounge_backend, llm_cfg)
+            if lounge_backend is not None
+            else RuleTemplateDialogueGenerator()
+        )
 
         if top_radar_topic is None:
             saved_hook = LatestRadarHook.load(hook_path)
@@ -190,6 +212,7 @@ def run_all(
                 rng=rng,
             )
         else:
+            _ensure_live_clients()
             executed = run_lounge_burst(
                 engine=engine,
                 state=chat_state,
@@ -203,11 +226,14 @@ def run_all(
                 max_messages_override=max_messages,
                 rng=rng,
             )
+            if any(a.kind in ("message", "reply") for a in executed):
+                chat_state.record_burst_completed(now, personas_cfg.timezone)
             if any(a.mode == "radar_drop" for a in executed):
                 LatestRadarHook.clear(hook_path)
             print(
                 f"[Lounge] executed={len(executed)} actions | "
                 f"today={chat_state.messages_today}/{personas_cfg.rate_limits.daily_message_cap} | "
+                f"bursts={chat_state.bursts_today}/{personas_cfg.rate_limits.max_bursts_per_day} | "
                 f"tech_streak={chat_state.tech_streak}"
             )
             chat_state.save(chat_state_path)
@@ -263,7 +289,7 @@ def _preview_lounge_dry_run(
             action=action,
             persona=persona,
             relationship=rel,
-            recent_history=state.history[-5:],
+            recent_history=select_prompt_history(state.history, action, now),
             time_phase=phase,
             radar_topic=radar_topic,
             rng=rng,
@@ -298,6 +324,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--max-messages", type=int, default=None, help="Override max messages for this run.")
     parser.add_argument("--ignore-schedule", action="store_true", help="Ignore persona active_hours windows.")
+    parser.add_argument("--force", action="store_true", help="Bypass burst cooldown gate for manual runs.")
     parser.add_argument("--seed", type=int, default=None)
     args = parser.parse_args(argv)
 
@@ -311,6 +338,7 @@ def main(argv: list[str] | None = None) -> int:
             forced_speaker=args.speaker,
             max_messages=args.max_messages,
             ignore_schedule=args.ignore_schedule,
+            force=args.force,
             seed=args.seed,
         )
     except (ValueError, DiscordAPIError) as exc:

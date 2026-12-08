@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +22,7 @@ from bot.lounge_engine import TurnAction
 from bot.personas import load_personas_config
 from bot.radar.models import RadarItem
 from bot.run_all import run_all
-from bot.state import ChatMessage, LatestRadarHook
+from bot.state import ChatMessage, LatestRadarHook, LoungeState
 
 
 class StubChatBackend:
@@ -321,4 +322,123 @@ def test_latest_radar_hook_roundtrip_and_clear(tmp_path: Path) -> None:
 
     LatestRadarHook.clear(hook_file)
     assert LatestRadarHook.load(hook_file) is None
+
+
+def test_validate_and_clean_lounge_line_rejects_greeting_loops_and_parrot_echoes() -> None:
+    target = "cool oatmeal! mine's usually some peanut butter on toast."
+
+    assert (
+        validate_and_clean_lounge_line(
+            "Morning Zoe! I gotta agree, toast with peanut butter is great.",
+            speaker_display_name="Sam",
+            recent_contents=[target],
+            reply_to_text=target,
+            is_reply=True,
+        )
+        is None
+    )
+
+    assert (
+        validate_and_clean_lounge_line(
+            "peanut butter oatmeal on toast sounds awesome first thing",
+            speaker_display_name="Rohan",
+            recent_contents=[target],
+            reply_to_text=target,
+            is_reply=True,
+        )
+        is None
+    )
+
+    assert (
+        validate_and_clean_lounge_line(
+            "What's your go-to comfort snack at this hour?",
+            speaker_display_name="Devon",
+            recent_contents=[],
+            is_reply=False,
+        )
+        is None
+    )
+
+    fresh = validate_and_clean_lounge_line(
+        "skip the toast, cold brew and leftover noodles clears every slow workday",
+        speaker_display_name="Rohan",
+        recent_contents=[target],
+        reply_to_text=target,
+        is_reply=True,
+    )
+    assert fresh == "skip the toast, cold brew and leftover noodles clears every slow workday"
+
+
+def test_llm_dialogue_generator_retries_parrot_echo_and_accepts_fresh_reply() -> None:
+    rules = load_personas_config("config/personas.yaml")
+    rohan = rules.personas["rohan"]
+    rel = rohan.attitude_toward["sam"]
+    sam_msg = "stepped outside with iced tea after fixing weird docker port bugs"
+    backend = StubChatBackend(
+        [
+            "Morning Sam! iced tea and weird docker bugs sound chill",
+            "honestly docker networking bugs always hit right before logging off too",
+        ]
+    )
+    gen = LlmDialogueGenerator(backend, LlmConfig())
+    action = TurnAction(
+        kind="reply",
+        speaker="rohan",
+        target_bot="sam",
+        target_message_id="m-sam-1",
+        mode="banter_reply",
+        tone=rel.tone,
+    )
+
+    line = gen.generate_line(
+        action=action,
+        persona=rohan,
+        relationship=rel,
+        recent_history=[ChatMessage(message_id="m-sam-1", speaker="sam", content=sam_msg, timestamp="t")],
+        time_phase="evening",
+        radar_topic=None,
+        rng=random.Random(3),
+    )
+    assert line == "honestly docker networking bugs always hit right before logging off too"
+    assert len(backend.calls) == 2
+    assert "RETRY NOTE:" in backend.calls[1]["user_prompt"]
+
+
+def test_run_all_respects_burst_cooldown_when_not_forced(tmp_path: Path, capsys: Any) -> None:
+    chat_state_file = tmp_path / "chat_state.json"
+    now = datetime.now(timezone.utc)
+    recent_state = LoungeState(
+        date_str=now.date().isoformat(),
+        messages_today=5,
+        bursts_today=1,
+        last_burst_at=(now - timedelta(minutes=30)).isoformat(),
+    )
+    recent_state.save(chat_state_file)
+
+    class FailingRuntimeEnv:
+        @staticmethod
+        def from_env(**kwargs: Any) -> Any:
+            raise AssertionError("Should skip on cooldown before needing live Discord send loop")
+
+    # Pass empty monkeypatched bot tokens safely via env check? Instead check skipped state directly:
+    import bot.run_all as runner_mod
+
+    orig_runtime = runner_mod.RuntimeConfig
+    try:
+        runner_mod.RuntimeConfig = FailingRuntimeEnv  # type: ignore[assignment]
+        rc = run_all(
+            dry_run=False,
+            skip_radar=True,
+            skip_lounge=False,
+            no_llm=True,
+            chat_state_path=str(chat_state_file),
+        )
+    finally:
+        runner_mod.RuntimeConfig = orig_runtime  # type: ignore[assignment]
+
+    assert rc == 0
+    captured = capsys.readouterr().out
+    assert "[Lounge] skipped (cooldown_active:" in captured
+    assert LoungeState.load(chat_state_file).messages_today == 5
+
 

@@ -16,8 +16,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: radar-job
-  cancel-in-progress: false
+  group: radar-daily-v2
+  cancel-in-progress: true
 
 jobs:
   radar:

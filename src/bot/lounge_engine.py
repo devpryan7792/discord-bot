@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -10,6 +11,7 @@ from typing import Callable, Literal, Protocol
 from zoneinfo import ZoneInfo
 
 from bot.discord_client import DiscordBotClient
+from bot.lounge_cooldown import CooldownDecision, evaluate_burst_cooldown
 from bot.personas import LoungeRulesConfig, PersonaRule, RelationshipRule
 from bot.state import ChatMessage, LoungeState, PendingHandoff
 
@@ -83,6 +85,56 @@ def is_persona_active(persona: PersonaRule, now: datetime, timezone_name: str) -
     if start <= end:
         return start <= hour <= end
     return hour >= start or hour <= end
+
+
+def should_run_lounge_burst(
+    state: LoungeState,
+    rules: LoungeRulesConfig,
+    now: datetime,
+) -> CooldownDecision:
+    """Check whether enough time has elapsed and daily burst cap allows a live burst."""
+    limits = rules.rate_limits
+    return evaluate_burst_cooldown(
+        date_str=state.date_str,
+        bursts_today=state.bursts_today,
+        last_burst_at=state.last_burst_at,
+        max_bursts_per_day=limits.max_bursts_per_day,
+        min_hours_between_bursts=limits.min_hours_between_bursts,
+        timezone_name=rules.timezone,
+        now=now,
+    )
+
+
+def select_prompt_history(
+    history: list[ChatMessage],
+    action: TurnAction,
+    now: datetime,
+    *,
+    max_age_minutes: int = 45,
+) -> list[ChatMessage]:
+    """Keep active-burst context so old bursts never anchor or echo into fresh threads."""
+    recent: list[ChatMessage] = []
+    for msg in history[-8:]:
+        if not msg.timestamp:
+            recent.append(msg)
+            continue
+        try:
+            msg_dt = datetime.fromisoformat(msg.timestamp)
+            if msg_dt.tzinfo is None and now.tzinfo is not None:
+                msg_dt = msg_dt.replace(tzinfo=now.tzinfo)
+            age_seconds = abs((now - msg_dt).total_seconds())
+            if age_seconds <= max_age_minutes * 60:
+                recent.append(msg)
+        except ValueError:
+            recent.append(msg)
+
+    if action.target_message_id and all(m.message_id != action.target_message_id for m in recent):
+        for msg in reversed(history):
+            if msg.message_id == action.target_message_id:
+                recent.insert(0, msg)
+                break
+
+    return recent[-6:]
 
 
 class LoungeEngine:
@@ -444,26 +496,86 @@ class RuleTemplateDialogueGenerator:
     """Deterministic lightweight dialogue generator for Phase 2 offline simulation."""
 
     _OPENERS: dict[tuple[str, TimePhase], list[str]] = {
-        ("nora", "morning"): ["saw a new local rag + mcp setup trending overnight, curious if anyone actually needs it."],
-        ("nora", "afternoon"): ["another tiny quantized model dropped today claiming 3B beats 70B on tool calling lol."],
-        ("nora", "evening"): ["a bunch of new agent skill repos popped up today, mostly cli wrappers."],
-        ("nora", "late_night"): ["late night release dump: someone wrapped mcp around sqlite again."],
-        ("rohan", "morning"): ["morning. 3 standups before noon and prod logs already look weird."],
-        ("rohan", "afternoon"): ["boss just asked if we can 'add an ai agent' to an internal cron job by friday."],
-        ("rohan", "evening"): ["finally closing jira tabs, somehow today felt like 3 mondays."],
-        ("rohan", "late_night"): ["why do prod alerts only ever fire right when you shut your laptop."],
-        ("zoe", "morning"): ["wait dumb question: what's even the difference between rag and just pasting docs into context"],
-        ("zoe", "afternoon"): ["my prof spent 40 mins explaining something a 10 line script does 💀"],
-        ("zoe", "evening"): ["yo is anyone actually building cool side projects or are we all just starring repos"],
-        ("zoe", "late_night"): ["2am brain check: should i fix my code or pretend the edge case doesn't exist"],
-        ("devon", "morning"): ["trimmed my whole local setup down to one python file + sqlite and it feels illegal how fast it is."],
-        ("devon", "afternoon"): ["half these new frameworks are just 6 abstractions over an http post."],
-        ("devon", "evening"): ["accidentally broke my shell config right before dinner, classic."],
-        ("devon", "late_night"): ["late night tinkering: quantized 3b models on cpu are weirdly usable now."],
-        ("sam", "morning"): ["did anyone else wake up and immediately forget what day it is"],
-        ("sam", "afternoon"): ["debating iced coffee vs a nap right now"],
-        ("sam", "evening"): ["making noodles instead of touching my side project again, undefeated streak"],
-        ("sam", "late_night"): ["friendly reminder to drink water instead of staring at a terminal at 1am"],
+        ("nora", "morning"): [
+            "saw a new local rag + mcp setup trending overnight, curious if anyone actually needs it.",
+            "noticed three new open-weights speech models drop overnight claiming edge-device speeds.",
+        ],
+        ("nora", "afternoon"): [
+            "another tiny quantized model dropped today claiming 3B beats 70B on tool calling lol.",
+            "half of GitHub trending right now is agents auditing other agents.",
+        ],
+        ("nora", "evening"): [
+            "a bunch of new agent skill repos popped up today, mostly cli wrappers.",
+            "someone shrunk a code indexer down into a single binary with zero cloud dependencies.",
+        ],
+        ("nora", "late_night"): [
+            "late night release dump: someone wrapped mcp around sqlite again.",
+            "open-source maintainers arguing in release notes is my late-night reading tonight.",
+        ],
+        ("rohan", "morning"): [
+            "3 standups before noon and staging logs already look suspicious.",
+            "anyone else spending the first hour of the day debugging a flaky CI cache?",
+        ],
+        ("rohan", "afternoon"): [
+            "boss just asked if we can 'add an ai agent' to an internal cron job by friday.",
+            "migrating one config flag somehow broke three dashboards nobody admitted owning.",
+        ],
+        ("rohan", "evening"): [
+            "finally closing jira tabs, somehow today felt like 3 mondays.",
+            "turned down two vendor pitches today that could have been a cron job and a postgres view.",
+        ],
+        ("rohan", "late_night"): [
+            "why do prod alerts only ever fire right when you shut your laptop.",
+            "telling myself one more PR review and then logging off for real this time.",
+        ],
+        ("zoe", "morning"): [
+            "wait dumb question: what's even the difference between rag and just pasting docs into context",
+            "opened 35 browser tabs for one async bug and somehow forgot what the original error was",
+        ],
+        ("zoe", "afternoon"): [
+            "my prof spent 40 mins explaining something a 10 line script does 💀",
+            "gpu/vram prices making me stare at my laptop fans like they're fighting for their life",
+        ],
+        ("zoe", "evening"): [
+            "yo is anyone actually building cool side projects or are we all just starring repos",
+            "meant to grind leetcode tonight and accidentally spent 2 hours tuning my editor font",
+        ],
+        ("zoe", "late_night"): [
+            "2am brain check: should i fix my code or pretend the edge case doesn't exist",
+            "queued one ranked match to unwind and now my whole sleep schedule is cooked",
+        ],
+        ("devon", "morning"): [
+            "trimmed my whole local setup down to one python file + sqlite and it feels illegal how fast it is.",
+            "wild how deleting 600 lines of config feels better than shipping a new feature.",
+        ],
+        ("devon", "afternoon"): [
+            "half these new frameworks are just 6 abstractions over an http post.",
+            "checked RAM usage on an electron app today and immediately went back to neovim + cli.",
+        ],
+        ("devon", "evening"): [
+            "accidentally broke my shell config right before dinner, classic.",
+            "why does every tiny desktop utility ask for a login account now.",
+        ],
+        ("devon", "late_night"): [
+            "late night tinkering: quantized 3b models on cpu are weirdly usable now.",
+            "flashed custom keyboard layers at midnight instead of going to sleep like a normal person.",
+        ],
+        ("sam", "morning"): [
+            "stepped outside for 10 mins without my phone and remembered real sunlight exists",
+            "forgot what day it was until the trash truck rolled past my window",
+        ],
+        ("sam", "afternoon"): [
+            "debating iced tea vs an actual walk before afternoon brain fog wins",
+            "washed three mugs off my desk and suddenly feel like I got my whole life together",
+        ],
+        ("sam", "evening"): [
+            "making street-style noodles instead of opening Steam backlog again, tiny win",
+            "sun set at 5pm and my energy immediately dropped to battery-saver mode",
+        ],
+        ("sam", "late_night"): [
+            "friendly reminder to drink water instead of staring at a terminal at 1am",
+            "putting on a chill album and refusing to check Discord pings after this",
+        ],
     }
 
     _REPLIES: dict[tuple[str, str], list[str]] = {
@@ -486,18 +598,18 @@ class RuleTemplateDialogueGenerator:
             "ok boomer dev, not everything needs a 12-page architecture doc",
         ],
         ("zoe", "super_enthusiastic"): [
-            "WAIT how did u get it that fast?? drop the trick pls 🔥",
-            "okay that's actually sick, way cooler than whatever rohan's talking about",
+            "WAIT how did u pull that off?? drop the trick pls 🔥",
+            "okay wait that's actually kind of clean lol, did it break anything else?",
         ],
         ("zoe", "curious_beginner"): [
             "wait dumb question—is that actually useful or just twitter hype again",
         ],
         ("zoe", "chill_friendly"): [
-            "honestly valid, noodles clear debugging every time",
+            "honestly valid, stepping away clears brain fog way faster than staring at logs",
         ],
         ("devon", "casual_mentor"): [
-            "keep it simple: hash + cosine threshold in numpy + 1 sqlite table, zero bloat.",
-            "skip the wrapper libs, raw http + a tiny cache gets you 95% there.",
+            "keep it small: one clean script + plain text state beats five bloated wrapper packages.",
+            "skip the wrapper libs, a tiny local script gets you 95% of the way there.",
         ],
         ("devon", "anti_bloat_tease"): [
             "40 lines of python + sqlite clears whatever 4-container SaaS stack you're maintaining.",
@@ -547,19 +659,24 @@ class RuleTemplateDialogueGenerator:
         radar_topic: str | None,
         rng: random.Random,
     ) -> str:
+        def _pick_non_recent(options: list[str]) -> str:
+            recent_norm = {re.sub(r"[^a-z0-9]+", "", m.content.lower()) for m in recent_history}
+            fresh = [opt for opt in options if re.sub(r"[^a-z0-9]+", "", opt.lower()) not in recent_norm]
+            return rng.choice(fresh or options)
+
         if action.mode == "radar_drop" and action.speaker == "nora" and radar_topic:
             return f"just saw '{radar_topic}' pop up today — rohan, hype or actually useful?"
         if action.mode == "scatter_offtopic" and action.speaker:
             options = self._REPLIES.get((action.speaker, action.tone)) or self._REPLIES[("sam", "gentle_defuser")]
-            return rng.choice(options)
+            return _pick_non_recent(options)
         if action.kind == "message" and action.speaker:
             options = self._OPENERS.get((action.speaker, time_phase))
             if options:
-                return rng.choice(options)
+                return _pick_non_recent(options)
         if action.speaker:
             options = self._REPLIES.get((action.speaker, action.tone))
             if options:
-                return rng.choice(options)
+                return _pick_non_recent(options)
         return "lol fair enough"
 
 
@@ -620,7 +737,7 @@ def run_lounge_burst(
             action=action,
             persona=persona,
             relationship=rel,
-            recent_history=state.history[-5:],
+            recent_history=select_prompt_history(state.history, action, now),
             time_phase=time_phase,
             radar_topic=radar_topic,
             rng=rng,

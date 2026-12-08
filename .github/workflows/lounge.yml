@@ -2,12 +2,17 @@ name: 2. Ghost Lounge (Persona Time Windows)
 
 on:
   schedule:
-    # 5 daily time windows at off-peak UTC minutes (IST = UTC+05:30):
-    - cron: "53 3 * * *"   # ~09:23 IST (Morning: Nora, Rohan, Sam)
-    - cron: "59 7 * * *"   # ~13:29 IST (Lunch: Nora, Rohan, Zoe, Sam)
-    - cron: "13 12 * * *"  # ~17:43 IST (Evening: Everyone awake)
-    - cron: "17 15 * * *"  # ~20:47 IST (Night: Everyone awake)
-    - cron: "59 17 * * *"  # ~23:29 IST (Late night: Zoe, Devon, Sam - Rohan asleep)
+    # 9 staggered off-peak UTC ticks targeting 4-5 shifts/day across IST active hours (UTC+05:30).
+    # Shared cooldown gate enforces >= 2.8h spacing & max 5 bursts/day even when GitHub delays/drops crons.
+    - cron: "17 2 * * *"   # ~07:47 IST (Morning early shift)
+    - cron: "29 4 * * *"   # ~09:59 IST (Morning coffee shift)
+    - cron: "19 6 * * *"   # ~11:49 IST (Midday shift)
+    - cron: "37 8 * * *"   # ~14:07 IST (Afternoon shift)
+    - cron: "23 10 * * *"  # ~15:53 IST (Mid-afternoon shift)
+    - cron: "19 12 * * *"  # ~17:49 IST (Early evening shift)
+    - cron: "37 14 * * *"  # ~20:07 IST (Prime evening shift)
+    - cron: "23 16 * * *"  # ~21:53 IST (Night shift)
+    - cron: "41 18 * * *"  # ~00:11 IST (Late-night owl shift)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -28,7 +33,7 @@ on:
           - devon
           - sam
       max_messages:
-        description: "Max messages to send in this run (1-5)"
+        description: "Max messages to send in this run (1-6)"
         type: string
         required: false
         default: ""
@@ -42,7 +47,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: lounge-job
+  group: lounge-v2
   cancel-in-progress: false
 
 jobs:
@@ -60,7 +65,18 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
+      - name: Check burst cooldown gate
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "Manual dispatch: bypassing burst cooldown gate."
+          else
+            PYTHONPATH=src python -m bot.lounge_cooldown --github-output "$GITHUB_OUTPUT"
+          fi
+
       - name: Cache ML models (fastembed + Qwen2.5-3B GGUF)
+        if: ${{ steps.gate.outputs.should_run == 'true' }}
         uses: actions/cache@v4
         with:
           path: models
@@ -69,12 +85,14 @@ jobs:
             ml-models-
 
       - name: Install dependencies and prebuilt CPU llama-cpp-python
+        if: ${{ steps.gate.outputs.should_run == 'true' }}
         run: |
           python -m pip install --upgrade pip
           pip install ".[ml]"
           pip install --only-binary=llama-cpp-python llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 
       - name: Run Pac-Man Ghost Lounge
+        if: ${{ steps.gate.outputs.should_run == 'true' }}
         env:
           DISCORD_AI_NEWS_CHANNEL_ID: ${{ secrets.DISCORD_AI_NEWS_CHANNEL_ID }}
           DISCORD_LOUNGE_CHANNEL_ID: ${{ secrets.DISCORD_LOUNGE_CHANNEL_ID }}
@@ -85,6 +103,9 @@ jobs:
           SAM_BOT_TOKEN: ${{ secrets.SAM_BOT_TOKEN }}
         run: |
           ARGS="--skip-radar"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            ARGS="$ARGS --force"
+          fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
@@ -100,7 +121,7 @@ jobs:
           PYTHONPATH=src python -m bot.run_all $ARGS
 
       - name: Commit updated lounge memory & hook state
-        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+        if: ${{ steps.gate.outputs.should_run == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.dry_run) }}
         run: |
           if [ -n "$(git status --porcelain state/)" ]; then
             git config user.name "github-actions[bot]"

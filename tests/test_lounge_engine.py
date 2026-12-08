@@ -3,16 +3,21 @@
 from __future__ import annotations
 
 import random
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from bot.lounge_cooldown import evaluate_burst_cooldown, load_cooldown_settings_from_yaml
 from bot.lounge_engine import (
     LoungeEngine,
     RuleTemplateDialogueGenerator,
     RunStats,
+    TurnAction,
     is_persona_active,
     run_lounge_burst,
+    select_prompt_history,
+    should_run_lounge_burst,
 )
 from bot.personas import load_personas_config
 from bot.state import ChatMessage, LoungeState, PendingHandoff
@@ -340,6 +345,109 @@ def test_delayed_cron_in_dead_hour_falls_back_instead_of_zero_actions() -> None:
     action = engine.plan_next_action(state, RunStats(), ALL_FIVE, dead_hour, rng=random.Random(3))
     assert action.kind != "stop"
     assert action.speaker in ALL_FIVE
+
+
+def test_burst_cooldown_enforces_spacing_daily_cap_and_midnight_reset() -> None:
+    rules = load_personas_config("config/personas.yaml")
+    state = LoungeState()
+    t1 = datetime(2026, 12, 8, 22, 30, tzinfo=IST)
+
+    assert should_run_lounge_burst(state, rules, t1).should_run is True
+    state.record_burst_completed(t1, rules.timezone)
+    assert state.bursts_today == 1
+
+    # 1.75h later crosses midnight (00:15 IST) -> STILL blocked because < min_hours_between_bursts (2.8h)
+    after_midnight = t1 + timedelta(hours=1, minutes=45)
+    cross_midnight = should_run_lounge_burst(state, rules, after_midnight)
+    assert cross_midnight.should_run is False
+    assert cross_midnight.reason.startswith("cooldown_active:")
+
+    # 3.0h later same day with daily bursts < max_bursts_per_day -> allowed
+    t2 = datetime(2026, 12, 8, 12, 0, tzinfo=IST)
+    state_midday = LoungeState(
+        date_str="2026-12-08",
+        bursts_today=2,
+        last_burst_at=(t2 - timedelta(hours=3)).isoformat(),
+    )
+    assert should_run_lounge_burst(state_midday, rules, t2).should_run is True
+
+    # Max bursts/day reached even after 4 hours -> blocked until midnight rolls over
+    state_capped = LoungeState(
+        date_str="2026-12-08",
+        bursts_today=rules.rate_limits.max_bursts_per_day,
+        last_burst_at=(t2 - timedelta(hours=4)).isoformat(),
+    )
+    capped = should_run_lounge_burst(state_capped, rules, t2)
+    assert capped.should_run is False
+    assert capped.reason.startswith("max_bursts_per_day_reached:")
+
+    next_morning = datetime(2026, 12, 9, 8, 0, tzinfo=IST)
+    reset_gate = should_run_lounge_burst(state_capped, rules, next_morning)
+    assert reset_gate.should_run is True
+    assert reset_gate.bursts_today == 0
+
+
+def test_select_prompt_history_isolates_stale_bursts_and_keeps_handoff() -> None:
+    now = datetime(2026, 12, 8, 18, 0, tzinfo=IST)
+    stale_food = ChatMessage(
+        message_id="m-old",
+        speaker="sam",
+        content="had oatmeal and toast this morning",
+        timestamp=(now - timedelta(hours=4)).isoformat(),
+    )
+    stale_nora = ChatMessage(
+        message_id="m-nora",
+        speaker="nora",
+        content="saw new sqlite agent repo",
+        timestamp=(now - timedelta(hours=10)).isoformat(),
+    )
+    fresh = ChatMessage(
+        message_id="m-cur",
+        speaker="zoe",
+        content="why does docker need 4gb just to print hello world",
+        timestamp=(now - timedelta(minutes=2)).isoformat(),
+    )
+
+    opener_ctx = select_prompt_history([stale_food, fresh], TurnAction(kind="message", speaker="devon"), now)
+    assert [m.message_id for m in opener_ctx] == ["m-cur"]
+
+    handoff_ctx = select_prompt_history(
+        [stale_food, stale_nora],
+        TurnAction(kind="reply", speaker="rohan", target_bot="nora", target_message_id="m-nora", mode="handoff_reply"),
+        now,
+    )
+    assert [m.message_id for m in handoff_ctx] == ["m-nora"]
+
+
+def test_cooldown_yaml_stdlib_loader_matches_pydantic_config(monkeypatch: object) -> None:
+    rules = load_personas_config("config/personas.yaml")
+    assert load_cooldown_settings_from_yaml("config/personas.yaml") == (
+        rules.timezone,
+        rules.rate_limits.max_bursts_per_day,
+        rules.rate_limits.min_hours_between_bursts,
+    )
+    # Exercise stdlib regex fallback with yaml module hidden
+    monkeypatch.setitem(sys.modules, "yaml", None)  # type: ignore[attr-defined]
+    assert load_cooldown_settings_from_yaml("config/personas.yaml") == (
+        rules.timezone,
+        rules.rate_limits.max_bursts_per_day,
+        rules.rate_limits.min_hours_between_bursts,
+    )
+
+
+def test_evaluate_burst_cooldown_handles_invalid_timestamp_gracefully() -> None:
+    now = datetime(2026, 12, 8, 15, 0, tzinfo=IST)
+    decision = evaluate_burst_cooldown(
+        date_str="2026-12-08",
+        bursts_today=1,
+        last_burst_at="not-an-iso-timestamp",
+        max_bursts_per_day=5,
+        min_hours_between_bursts=2.8,
+        timezone_name="Asia/Kolkata",
+        now=now,
+    )
+    assert decision.should_run is True
+
 
 
 
