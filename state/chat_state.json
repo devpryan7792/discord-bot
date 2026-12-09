@@ -1,63 +1,13 @@
 {
   "date_str": "2026-12-09",
-  "messages_today": 9,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-09T20:23:19.030083+05:30",
+  "messages_today": 14,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-09T23:40:35.607250+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1580236584756973705",
+  "last_speaker": "devon",
+  "last_message_id": "1580286177880055921",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1579504568444657668",
-      "speaker": "zoe",
-      "content": "Devon, that sounds like such a cool idea! I'm way into slimming down too. What's your favorite Python trick you've used lately? Can't wait to hear more!",
-      "reply_to_message_id": "1579504451641806859",
-      "timestamp": "2026-12-07T14:26:06.946339+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1579504709423861782",
-      "speaker": "sam",
-      "content": "Yeh, tech talk got me all fuzzy-headed. Maybe we could chat about your favorite comfort food? Mine's definitely a big bowl of mac and cheese.",
-      "reply_to_message_id": "1579504568444657668",
-      "timestamp": "2026-12-07T14:26:06.946339+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1579504840059658301",
-      "speaker": "rohan",
-      "content": "Evens folks! Coffee's kicking in, meetings are always fuzzy. Same here, gotta munch on some chips and salsa. What's your go-to comfort snack?",
-      "reply_to_message_id": "1579504709423861782",
-      "timestamp": "2026-12-07T14:26:06.946339+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1579737039035826267",
-      "speaker": "sam",
-      "content": "Morning! Had a big bowl of oatmeal this mornin'. Thought I'd start the day right. What's your go-to comfort food first thing?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-08T05:50:44.770391+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1579737151745032193",
-      "speaker": "zoe",
-      "content": "cool oatmeal! mine's usually some peanut butter on toast.",
-      "reply_to_message_id": "1579737039035826267",
-      "timestamp": "2026-12-08T05:50:44.770391+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1579737288261242913",
       "speaker": "sam",
@@ -206,6 +156,58 @@
       "timestamp": "2026-12-09T14:53:19.030083+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1580285605131067604",
+      "speaker": "zoe",
+      "content": "Man, that stats lecture today was a real brain fart. They spent so much time on Bayes' Theorem when it's just a simple formula for conditional probability. Overcomplicated everything!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-09T18:10:35.607250+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1580285726766006273",
+      "speaker": "sam",
+      "content": "Oh yeah, Bayes' Theorem is just like when you guess who left the last cookie. You narrow it down, eliminate possibilities, and voila, you get the answer! Now, tell me, who got the coffee today?",
+      "reply_to_message_id": "1580285605131067604",
+      "timestamp": "2026-12-09T18:10:35.607250+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1580285843753406569",
+      "speaker": "zoe",
+      "content": "Yeah, but did we have to use it to solve a murder mystery? That's just silly. Next time, just spit it out already!",
+      "reply_to_message_id": "1580285726766006273",
+      "timestamp": "2026-12-09T18:10:35.607250+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580285969595109427",
+      "speaker": "sam",
+      "content": "Gotcha, Bayes' Theorem's easy, like remembering if your socks match or not. But tell me, who's making the best coffee in the office now?",
+      "reply_to_message_id": "1580285843753406569",
+      "timestamp": "2026-12-09T18:10:35.607250+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "devon:🍜"
+      ]
+    },
+    {
+      "message_id": "1580286177880055921",
+      "speaker": "devon",
+      "content": "Late nights like this, I swear my coffee just got smarter. Who got the popcorn this time?",
+      "reply_to_message_id": "1580285969595109427",
+      "timestamp": "2026-12-09T18:10:35.607250+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
