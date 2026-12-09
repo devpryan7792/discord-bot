@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -39,6 +40,7 @@ _IMPORTANCE_RANK: dict[ImportanceLevel, int] = {
 }
 _VALID_BUCKETS: set[str] = set(EDITORIAL_ORDER)
 _VALID_IMPORTANCE: set[str] = set(_IMPORTANCE_RANK)
+_WATCH_ID_RE = re.compile(r"\s*\(\s*IDs?\s*\d+(?:\s*,\s*\d+)*\)", re.IGNORECASE)
 
 
 @dataclass
@@ -86,6 +88,13 @@ def _candidate_to_story(cand: CandidateSnapshot) -> ArchivedStory:
     importance: ImportanceLevel = "cool_build" if bucket == "crazy_builds" else "good_to_know"
     cleaned_snip = clean_context_for_heuristic(cand.snippet or "")
     explanation = clip_to_clean_sentences(cleaned_snip or cand.title, max_len=260)
+    domain_remarks = {
+        "ai": "Notable AI drop this week",
+        "coding": "Notable dev release or repo",
+        "hardware_gaming": "Notable hardware/Linux update",
+        "privacy_security": "Worth tracking for security/privacy",
+        "youtube": "Standout video breakdown",
+    }
     return ArchivedStory(
         story_id=cand.cluster_id,
         title=cand.title,
@@ -93,7 +102,7 @@ def _candidate_to_story(cand: CandidateSnapshot) -> ArchivedStory:
         domain=cand.domain,
         bucket=bucket,
         importance=importance,
-        remark=f"High-signal {cand.domain.replace('_', '/')} pick",
+        remark=domain_remarks.get(cand.domain.lower(), "Notable pick from earlier this week"),
         explanation=explanation,
         sources=list(cand.sources),
         impact_score=cand.impact_score,
@@ -230,11 +239,13 @@ def _plan_weekly_edition(
     system_prompt = (
         "You are Nora, preparing ONE crisp Sunday/Monday 'Week-in-Review' recap across the entire past week.\n"
         "You receive every notable AI, coding, indie build, hardware/gaming/Linux, security, and industry story captured this week.\n"
-        f"Pick up to {max_stories} standout stories across ALL active domains (never let one domain crowd out security, gaming/Linux, or cool builds).\n"
-        "Strict rule: avoid redundant near-duplicates from different days; pick the definitive version of each story.\n"
+        f"Pick 10 to {max_stories} standout stories balanced across ALL active domains (never let one domain crowd out security, gaming/Linux, or cool builds).\n"
+        "Strict rules:\n"
+        "- Avoid redundant near-duplicates from different days; pick the definitive version of each story.\n"
+        "- In `watch_next_week`, write natural plain English ONLY — NEVER cite index numbers or '(ID X)'!\n"
         "Return strict JSON ONLY matching:\n"
         '{"big_picture":"3-4 clear sentences connecting the biggest themes of the week",'
-        '"selected_ids":[0,1,2],"watch_next_week":["2-3 short practical bullets on what to try/patch/watch next week"]}'
+        '"selected_ids":[0,1,2],"watch_next_week":["2-3 short practical bullets naming the actual tools, updates, or stories"]}'
     )
     user_prompt = (
         f"Week window: {date_range_label} ({len(pool)} total archived picks)\n"
@@ -263,9 +274,13 @@ def _plan_weekly_edition(
         if not chosen:
             raise ValueError("Weekly triage returned zero valid selected_ids")
 
-        big_picture = str(data.get("big_picture") or "").strip()
+        big_picture = _WATCH_ID_RE.sub("", str(data.get("big_picture") or "")).strip()
         watch_raw = data.get("watch_next_week") or []
-        watch = [str(x).strip() for x in watch_raw if isinstance(x, str) and len(x.strip()) >= 6][:4]
+        watch = [
+            _WATCH_ID_RE.sub("", x).strip()
+            for x in watch_raw
+            if isinstance(x, str) and len(x.strip()) >= 6
+        ][:4]
         if len(big_picture) < 30:
             big_picture, _, fallback_watch = _heuristic_select_weekly(chosen, max_stories=max_stories)
             if not watch:
@@ -299,8 +314,12 @@ def _synthesize_weekly_group(
     system_prompt = (
         f"You are Nora writing the '{group_label}' section of your Weekly Recap ({date_range_label}).\n"
         "For EACH story ID, write a crisp Week-in-Review summary in plain English explaining WHAT happened and WHY it still matters at the end of the week.\n"
+        "Verify and fix `bucket` if a story was misfiled (e.g. Firefox -> coding_tech, NVIDIA hardware/testimony -> hardware_gaming or tech_tea; never leave unrelated stories inside ai_models).\n"
         "Keep `remark` sharp (under 90 chars) and `explanation` punchy (1-2 clear sentences, ~140-260 chars total) without inventing facts.\n"
-        'Return strict JSON ONLY: {"stories":[{"id":0,"bucket":"...","importance":"...","remark":"...","explanation":"..."}]}'
+        'Return strict JSON ONLY: {"stories":[{"id":0,'
+        '"bucket":"ai_models|coding_tech|crazy_builds|hardware_gaming|privacy_security|tech_tea",'
+        '"importance":"big_news|good_to_know|cool_build|nice_to_know",'
+        '"remark":"...","explanation":"..."}]}'
     )
     user_prompt = "Refine these weekly stories:\n\n" + "\n---\n".join(blocks) + "\n\nReturn JSON only:"
 

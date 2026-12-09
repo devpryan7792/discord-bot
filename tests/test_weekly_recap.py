@@ -271,8 +271,8 @@ def test_build_weekly_recap_llm_editorial_and_chunking() -> None:
             "big_picture": "Open-weight reasoning models pushed ahead this week alongside critical OpenSSL patches and handheld Linux gaming wins.",
             "selected_ids": [0, 1, 2, 3, 4, 5, 6],
             "watch_next_week": [
-                "Update OpenSSL packages across Linux hosts before Monday.",
-                "Benchmark sqlite-vec if you want local hybrid search in one file.",
+                "Update OpenSSL packages across Linux hosts before Monday (ID 1).",
+                "Benchmark sqlite-vec if you want local hybrid search in one file (ID 6).",
             ],
         }
     )
@@ -325,6 +325,8 @@ def test_build_weekly_recap_llm_editorial_and_chunking() -> None:
     assert "What to Try or Watch Next Week" in full
     assert "<https://example.com/deepseek-r2>" in full
     assert "Ancient 3-Week Old Story" not in full
+    assert "(ID 1)" not in full
+    assert "(ID 6)" not in full
 
 
 def test_build_weekly_recap_fallback_and_empty_archive() -> None:
