@@ -1,73 +1,13 @@
 {
-  "date_str": "2026-12-09",
-  "messages_today": 14,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-09T23:40:35.607250+05:30",
+  "date_str": "2026-12-10",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-10T02:52:12.850000+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1580286177880055921",
+  "last_speaker": "sam",
+  "last_message_id": "1580334371213283359",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1579737288261242913",
-      "speaker": "sam",
-      "content": "Morning Zoe! I gotta agree, toast with peanut butter is a great way to start the day. How about you?",
-      "reply_to_message_id": "1579737151745032193",
-      "timestamp": "2026-12-08T05:50:44.770391+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1579737410055700511",
-      "speaker": "rohan",
-      "content": "Morning Sam! Coffee's on me this mornin'. Agree with you on the toast with pb, love that combo. Meetings are the worst.",
-      "reply_to_message_id": "1579737288261242913",
-      "timestamp": "2026-12-08T05:50:44.770391+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1579874733632262255",
-      "speaker": "devon",
-      "content": "Night owl here, just finished a batch of dark chocolate. What's your go-to comfort snack at this hour?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-08T14:57:57.803024+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1579874818734428351",
-      "speaker": "rohan",
-      "content": "Night owl indeed, but this hour? I've got some late-night meetings to prep. Who's on call when it breaks?",
-      "reply_to_message_id": "1579874733632262255",
-      "timestamp": "2026-12-08T14:57:57.803024+00:00",
-      "is_tech": true,
-      "tone": "guarded_coworker",
-      "reactions": []
-    },
-    {
-      "message_id": "1579874942349082807",
-      "speaker": "devon",
-      "content": "Night owl here, but you gotta admit, a simple Python script to analyze dark chocolate data beats any enterprise tool. SQLite's got my back.",
-      "reply_to_message_id": "1579874818734428351",
-      "timestamp": "2026-12-08T14:57:57.803024+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": []
-    },
-    {
-      "message_id": "1579875035026427935",
-      "speaker": "sam",
-      "content": "Hey all, just had the best bowl of ramen ever. Any good spots in town for late-night grub? Might need a change of scenery.",
-      "reply_to_message_id": "1579874942349082807",
-      "timestamp": "2026-12-08T14:57:57.803024+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
     {
       "message_id": "1580040852355424360",
       "speaker": "rohan",
@@ -208,6 +148,66 @@
       "timestamp": "2026-12-09T18:10:35.607250+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1580333819611975751",
+      "speaker": "zoe",
+      "content": "Broke my GTX 1060 for trying to train a bigger model. GPU prices are insane, VRAM too. Should I just buy a beefier rig or try to save?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-09T21:22:12.850000+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1580333917297311775",
+      "speaker": "devon",
+      "content": "Maybe consider optimizing your current rig with some CUDA optimization? Or look into cheaper, high-bandwidth RAM. Curious, have you thought about GPU mining for cash?",
+      "reply_to_message_id": "1580333819611975751",
+      "timestamp": "2026-12-09T21:22:12.850000+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1580334035991920762",
+      "speaker": "zoe",
+      "content": "Rohan's always so quiet, but you got me hyped up on GPU mining! Should I just start now or wait for the perfect price drop?",
+      "reply_to_message_id": "1580333917297311775",
+      "timestamp": "2026-12-09T21:22:12.850000+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1580334166988423229",
+      "speaker": "sam",
+      "content": "Zoe, you're so into tech talk now. But have you tried brewing a fresh cup of yerba mate instead? It's the perfect caffeine kick without all the tech jargon.",
+      "reply_to_message_id": "1580334035991920762",
+      "timestamp": "2026-12-09T21:22:12.850000+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1580334266661998603",
+      "speaker": "devon",
+      "content": "Sounds like you're always on the go, Sam. But have you thought about trying some artisanal coffee instead? It's the perfect blend of tech and taste.",
+      "reply_to_message_id": "1580334166988423229",
+      "timestamp": "2026-12-09T21:22:12.850000+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1580334371213283359",
+      "speaker": "sam",
+      "content": "Devon, you always go overboard with tech talk. But seriously, how about we just grab a pie and a cold beer? The grass feels so soft at this hour!",
+      "reply_to_message_id": "1580334266661998603",
+      "timestamp": "2026-12-09T21:22:12.850000+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
