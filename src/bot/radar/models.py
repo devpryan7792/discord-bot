@@ -302,7 +302,7 @@ class NewsArchive(BaseModel):
                 return True
 
         self.selected_stories = [s for s in self.selected_stories if _recent(s.archived_at)]
-        self.candidate_pool = [c for c in self.candidate_pool if _recent(c.archived_at)][:450]
+        self.candidate_pool = [c for c in self.candidate_pool if _recent(c.archived_at)][-450:]
 
     def record_run(
         self,
@@ -392,3 +392,39 @@ class NewsArchive(BaseModel):
         tmp_path = archive_path.with_suffix(".tmp")
         tmp_path.write_text(self.model_dump_json(indent=2) + "\n", encoding="utf-8")
         os.replace(tmp_path, archive_path)
+
+
+class WeeklyState(BaseModel):
+    """Persistent execution state ensuring once-a-week recap delivery across fallback crons."""
+
+    last_weekly_recap_at: str = ""
+    last_stories_reviewed: int = 0
+    last_window_label: str = ""
+
+    def record_recap_sent(
+        self,
+        *,
+        now: datetime,
+        timezone_name: str,
+        stories_reviewed: int,
+        window_label: str,
+    ) -> None:
+        """Persist completion metadata for cooldown gating."""
+        self.last_weekly_recap_at = now.astimezone(ZoneInfo(timezone_name)).isoformat()
+        self.last_stories_reviewed = stories_reviewed
+        self.last_window_label = window_label
+
+    @classmethod
+    def load(cls, path: str | Path) -> "WeeklyState":
+        state_path = Path(path)
+        if not state_path.is_file():
+            return cls()
+        raw = json.loads(state_path.read_text(encoding="utf-8"))
+        return cls.model_validate(raw)
+
+    def save(self, path: str | Path) -> None:
+        state_path = Path(path)
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = state_path.with_suffix(".tmp")
+        tmp_path.write_text(self.model_dump_json(indent=2) + "\n", encoding="utf-8")
+        os.replace(tmp_path, state_path)

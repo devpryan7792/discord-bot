@@ -1,0 +1,95 @@
+name: 4. Weekly Sunday Recap (Everything This Week)
+
+on:
+  schedule:
+    # Off-peak Sunday IST (UTC+05:30) primary + fallbacks, plus Monday morning emergency catch-up.
+    # Shared weekly_cooldown gate (>= 120h / 5 days) ensures strictly ONE recap posts per week.
+    - cron: "37 11 * * 0"  # ~17:07 IST Sunday (Primary Sunday Week-in-Review)
+    - cron: "19 13 * * 0"  # ~18:49 IST Sunday (Sunday fallback if primary skipped)
+    - cron: "41 16 * * 0"  # ~22:11 IST Sunday (Late Sunday fallback)
+    - cron: "17 3 * * 1"   # ~08:47 IST Monday (Monday catch-up if Sunday queue had outage)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only (do not post to Discord or commit state)"
+        type: boolean
+        required: false
+        default: false
+      window:
+        description: "Archive lookback window (default: 1w)"
+        type: string
+        required: false
+        default: "1w"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-recap-v1
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Check weekly cooldown gate
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "Manual dispatch: bypassing weekly cooldown gate."
+          else
+            PYTHONPATH=src python -m bot.weekly_cooldown --github-output "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install lightweight package
+        if: ${{ steps.gate.outputs.should_run == 'true' }}
+        run: |
+          python -m pip install --upgrade pip
+          pip install .
+
+      - name: Run Nora Weekly Recap
+        if: ${{ steps.gate.outputs.should_run == 'true' }}
+        env:
+          DISCORD_AI_NEWS_CHANNEL_ID: ${{ secrets.DISCORD_AI_NEWS_CHANNEL_ID }}
+          DISCORD_LOUNGE_CHANNEL_ID: ${{ secrets.DISCORD_LOUNGE_CHANNEL_ID }}
+          DISCORD_WEEKLY_CHANNEL_ID: ${{ secrets.DISCORD_WEEKLY_CHANNEL_ID }}
+          NORA_BOT_TOKEN: ${{ secrets.NORA_BOT_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          ARGS="--window ${{ inputs.window || '1w' }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            ARGS="$ARGS --force"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          PYTHONPATH=src python -m bot.weekly_recap $ARGS
+
+      - name: Commit weekly recap state
+        if: ${{ steps.gate.outputs.should_run == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.dry_run) }}
+        run: |
+          if [ -n "$(git status --porcelain state/weekly_state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/weekly_state.json
+            git commit -m "chore(weekly): record weekly recap run state [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+          else
+            echo "No weekly state changes to commit."
+          fi

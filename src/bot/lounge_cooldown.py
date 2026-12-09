@@ -22,6 +22,21 @@ class CooldownDecision:
     elapsed_hours: float | None = None
 
 
+def hours_since_timestamp(iso_ts: str, timezone_name: str, now: datetime) -> float | None:
+    """Return elapsed hours between an ISO-8601 timestamp string and `now`, or None if invalid/missing."""
+    if not iso_ts:
+        return None
+    tz = ZoneInfo(timezone_name)
+    local_now = now.astimezone(tz)
+    try:
+        parsed = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=tz)
+        return (local_now - parsed.astimezone(tz)).total_seconds() / 3600.0
+    except ValueError:
+        return None
+
+
 def evaluate_burst_cooldown(
     *,
     date_str: str,
@@ -37,16 +52,7 @@ def evaluate_burst_cooldown(
     local_now = now.astimezone(tz)
     today = local_now.date().isoformat()
     effective_bursts = bursts_today if date_str == today else 0
-
-    elapsed_hours: float | None = None
-    if last_burst_at:
-        try:
-            parsed = datetime.fromisoformat(last_burst_at)
-            if parsed.tzinfo is None:
-                parsed = parsed.replace(tzinfo=tz)
-            elapsed_hours = (local_now - parsed.astimezone(tz)).total_seconds() / 3600.0
-        except ValueError:
-            elapsed_hours = None
+    elapsed_hours = hours_since_timestamp(last_burst_at, timezone_name, now)
 
     if elapsed_hours is not None and 0.0 <= elapsed_hours < min_hours_between_bursts:
         return CooldownDecision(

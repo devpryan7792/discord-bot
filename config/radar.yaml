@@ -17,6 +17,8 @@ digest:
   max_per_domain_bucket: 4
   max_api_calls: 8
   archive_retention_days: 14
+  weekly_min_hours_between_recaps: 120.0
+  weekly_max_stories: 15
 
 channels:
   ai_news:

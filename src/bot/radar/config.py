@@ -31,6 +31,8 @@ class DigestConfig(BaseModel):
     max_per_domain_bucket: int = Field(default=4, ge=1, le=10)
     max_api_calls: int = Field(default=8, ge=2, le=15)
     archive_retention_days: int = Field(default=14, ge=1, le=60)
+    weekly_min_hours_between_recaps: float = Field(default=120.0, ge=24.0, le=336.0)
+    weekly_max_stories: int = Field(default=15, ge=4, le=30)
 
 
 class SourceConfig(BaseModel):

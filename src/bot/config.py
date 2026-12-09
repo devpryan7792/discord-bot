@@ -22,6 +22,7 @@ class ChannelsConfig:
     ai_news_id: str
     lounge_id: str
     new_skills_id: str = ""
+    weekly_recap_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -46,6 +47,7 @@ class RuntimeConfig:
             ai_news_id=_get("DISCORD_AI_NEWS_CHANNEL_ID", required=require_all_core),
             lounge_id=_get("DISCORD_LOUNGE_CHANNEL_ID", required=True),
             new_skills_id=_get("DISCORD_NEW_SKILLS_CHANNEL_ID", required=False),
+            weekly_recap_id=_get("DISCORD_WEEKLY_CHANNEL_ID", required=False),
         )
 
         core_bots = ("nora", "rohan", "zoe", "devon")

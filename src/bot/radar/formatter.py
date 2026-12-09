@@ -263,24 +263,13 @@ def pack_markdown_chunks(blocks: list[str], *, max_chars: int = 1950, separator:
     return messages
 
 
-def format_editorial_messages(
-    *,
-    intro_tldr: str,
-    stories: list[ArchivedStory],
-    date_label: str = "",
-    max_chars: int = 1950,
-) -> list[str]:
-    """Render Nora's full daily assistant edition grouped by domain with importance remarks."""
-    if not stories:
-        return []
-
+def render_editorial_story_blocks(stories: list[ArchivedStory]) -> list[str]:
+    """Render archived stories grouped by bucket with section headers attached to first entries."""
     by_bucket: dict[EditorialBucket, list[ArchivedStory]] = {b: [] for b in EDITORIAL_ORDER}
     for s in stories:
         by_bucket[s.bucket].append(s)
 
-    header_line = f"🗞️ **Nora's Daily AI & Tech Edition{f' · {date_label}' if date_label else ''}**"
-    blocks: list[str] = [f"{header_line}\n{intro_tldr.strip()}".strip()]
-
+    blocks: list[str] = []
     for bucket in EDITORIAL_ORDER:
         bucket_stories = by_bucket[bucket]
         if not bucket_stories:
@@ -297,10 +286,26 @@ def format_editorial_messages(
                 f"{tag_line}\n"
                 f"{s.explanation.strip()}"
             )
-            # Attach the section header directly to its first story so headers are never orphaned across chunks
+            # Attach section header directly to first story so headers are never orphaned across chunks
             if idx == 0:
                 blocks.append(f"{BUCKET_HEADERS[bucket]}\n\n{entry}")
             else:
                 blocks.append(entry)
+    return blocks
 
+
+def format_editorial_messages(
+    *,
+    intro_tldr: str,
+    stories: list[ArchivedStory],
+    date_label: str = "",
+    max_chars: int = 1950,
+) -> list[str]:
+    """Render Nora's full daily assistant edition grouped by domain with importance remarks."""
+    if not stories:
+        return []
+
+    header_line = f"🗞️ **Nora's Daily AI & Tech Edition{f' · {date_label}' if date_label else ''}**"
+    blocks: list[str] = [f"{header_line}\n{intro_tldr.strip()}".strip()]
+    blocks.extend(render_editorial_story_blocks(stories))
     return pack_markdown_chunks(blocks, max_chars=max_chars, separator="\n\n")
