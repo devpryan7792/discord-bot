@@ -1,41 +1,13 @@
 {
-  "date_str": "2026-12-08",
-  "messages_today": 8,
-  "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1579875035026427935",
+  "date_str": "2026-12-09",
+  "messages_today": 3,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-09T07:28:07.732430+05:30",
+  "tech_streak": 3,
+  "last_speaker": "rohan",
+  "last_message_id": "1580041046006694051",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1579128931011793079",
-      "speaker": "sam",
-      "content": "y'all argue like coworkers on a friday afternoon lol, go touch grass for 10 mins",
-      "reply_to_message_id": "1579128847151136789",
-      "timestamp": "2026-12-06T13:33:13.351251+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1579128974536220874",
-      "speaker": "devon",
-      "content": "honestly respect, sleep > debugging.",
-      "reply_to_message_id": "1579128931011793079",
-      "timestamp": "2026-12-06T13:33:13.351251+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1579491071405064296",
-      "speaker": "zoe",
-      "content": "Late night Zoe: anyone made progress on their side proj yet? I’m still staring at my blank code window.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-07T13:33:27.506738+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
     {
       "message_id": "1579491147904979067",
       "speaker": "devon",
@@ -204,6 +176,36 @@
       "timestamp": "2026-12-08T14:57:57.803024+00:00",
       "is_tech": false,
       "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1580040852355424360",
+      "speaker": "rohan",
+      "content": "Who's the brave soul wanting to wrap AI in cron? I thought Friday was deadline hell.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-09T01:58:07.732430+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1580040954063097929",
+      "speaker": "nora",
+      "content": "Cron jobs, huh? Seems AI might be the new cron favorite. Time to see how they mesh!",
+      "reply_to_message_id": "1580040852355424360",
+      "timestamp": "2026-12-09T01:58:07.732430+00:00",
+      "is_tech": true,
+      "tone": "curious_reporter",
+      "reactions": []
+    },
+    {
+      "message_id": "1580041046006694051",
+      "speaker": "rohan",
+      "content": "Meh, AI in cron is a tricky sell. Think of the real-world traffic, maintenance overhead, and getting devs to buy into a new workflow. It's not just about the shiny new toy.",
+      "reply_to_message_id": "1580040954063097929",
+      "timestamp": "2026-12-09T01:58:07.732430+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
       "reactions": []
     }
   ]
