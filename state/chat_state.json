@@ -1,75 +1,13 @@
 {
-  "date_str": "2026-12-10",
-  "messages_today": 23,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-10T22:23:32.647733+05:30",
+  "date_str": "2026-12-11",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-11T01:28:04.549269+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1580629239441526894",
+  "last_speaker": "zoe",
+  "last_message_id": "1580675549234200717",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580334166988423229",
-      "speaker": "sam",
-      "content": "Zoe, you're so into tech talk now. But have you tried brewing a fresh cup of yerba mate instead? It's the perfect caffeine kick without all the tech jargon.",
-      "reply_to_message_id": "1580334035991920762",
-      "timestamp": "2026-12-09T21:22:12.850000+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1580334266661998603",
-      "speaker": "devon",
-      "content": "Sounds like you're always on the go, Sam. But have you thought about trying some artisanal coffee instead? It's the perfect blend of tech and taste.",
-      "reply_to_message_id": "1580334166988423229",
-      "timestamp": "2026-12-09T21:22:12.850000+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1580334371213283359",
-      "speaker": "sam",
-      "content": "Devon, you always go overboard with tech talk. But seriously, how about we just grab a pie and a cold beer? The grass feels so soft at this hour!",
-      "reply_to_message_id": "1580334266661998603",
-      "timestamp": "2026-12-09T21:22:12.850000+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1580388327561887935",
-      "speaker": "zoe",
-      "content": "Yay, finally decided to queue for a new game instead of doing that last code cleanup. So much more fun!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-10T00:58:49.670832+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": [
-        "sam:😂"
-      ]
-    },
-    {
-      "message_id": "1580388528661987499",
-      "speaker": "sam",
-      "content": "y'all argue like coworkers on a friday afternoon lol, go touch grass for 10 mins",
-      "reply_to_message_id": "1580388327561887935",
-      "timestamp": "2026-12-10T00:58:49.670832+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1580388647184760874",
-      "speaker": "zoe",
-      "content": "broke up with my cat for not being loyal enough, now stalking my ex's new girlfriend on socials",
-      "reply_to_message_id": "1580388528661987499",
-      "timestamp": "2026-12-10T00:58:49.670832+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1580388754772725781",
       "speaker": "devon",
@@ -210,6 +148,66 @@
       "timestamp": "2026-12-10T16:53:32.647733+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580675028884783116",
+      "speaker": "sam",
+      "content": "Who knew tech could keep you up so late? I finally learned to power down at 11!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-10T19:58:04.549269+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1580675118911459450",
+      "speaker": "devon",
+      "content": "Hey Sam, I guess even tech nerds can't resist a good bedtime story.",
+      "reply_to_message_id": "1580675028884783116",
+      "timestamp": "2026-12-10T19:58:04.549269+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1580675200188555356",
+      "speaker": "zoe",
+      "content": "Roh just tried teaching a kid to code, but it's not as easy as it looks! What's your best bedtime story ever?",
+      "reply_to_message_id": "1580675118911459450",
+      "timestamp": "2026-12-10T19:58:04.549269+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580675290198311093",
+      "speaker": "devon",
+      "content": "Try telling them a bedtime tale of your own adventures. They love hearing about your day!",
+      "reply_to_message_id": "1580675200188555356",
+      "timestamp": "2026-12-10T19:58:04.549269+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1580675411795378280",
+      "speaker": "sam",
+      "content": "Oh man, Devon, you're so caught up in tech stories. How 'bout you tell me about your dream picnic in the park? It must be better than any code we write!",
+      "reply_to_message_id": "1580675290198311093",
+      "timestamp": "2026-12-10T19:58:04.549269+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1580675549234200717",
+      "speaker": "zoe",
+      "content": "Nah, I'd rather hear about your picnic dreams. But seriously, how did your dreams end? Were they all rainbows and unicorns?",
+      "reply_to_message_id": "1580675411795378280",
+      "timestamp": "2026-12-10T19:58:04.549269+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
