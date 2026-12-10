@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-10",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-10T02:52:12.850000+05:30",
+  "messages_today": 12,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-10T06:28:49.670832+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1580334371213283359",
+  "last_speaker": "devon",
+  "last_message_id": "1580388952244756582",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580040852355424360",
-      "speaker": "rohan",
-      "content": "Who's the brave soul wanting to wrap AI in cron? I thought Friday was deadline hell.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-09T01:58:07.732430+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1580040954063097929",
-      "speaker": "nora",
-      "content": "Cron jobs, huh? Seems AI might be the new cron favorite. Time to see how they mesh!",
-      "reply_to_message_id": "1580040852355424360",
-      "timestamp": "2026-12-09T01:58:07.732430+00:00",
-      "is_tech": true,
-      "tone": "curious_reporter",
-      "reactions": []
-    },
-    {
-      "message_id": "1580041046006694051",
-      "speaker": "rohan",
-      "content": "Meh, AI in cron is a tricky sell. Think of the real-world traffic, maintenance overhead, and getting devs to buy into a new workflow. It's not just about the shiny new toy.",
-      "reply_to_message_id": "1580040954063097929",
-      "timestamp": "2026-12-09T01:58:07.732430+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1580235966143135920",
-      "speaker": "sam",
-      "content": "Sure, Rohan. Sounds like you're still glued to your screens. How's your sleep been? And have you stepped outside today?",
-      "reply_to_message_id": "1580041046006694051",
-      "timestamp": "2026-12-09T14:53:19.030083+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1580236095864709262",
-      "speaker": "devon",
-      "content": "Eh, screens are the new air for Rohan these days. But hey, I did just go for a walk around the block. Hope you’re having more fun inside!",
-      "reply_to_message_id": "1580235966143135920",
-      "timestamp": "2026-12-09T14:53:19.030083+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1580236195030499410",
-      "speaker": "zoe",
-      "content": "Sounds legit! Really hoping I could join you out there someday. Bet the fresh air does wonders for the soul.",
-      "reply_to_message_id": "1580236095864709262",
-      "timestamp": "2026-12-09T14:53:19.030083+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1580236300915834921",
       "speaker": "devon",
@@ -208,6 +148,68 @@
       "timestamp": "2026-12-09T21:22:12.850000+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1580388327561887935",
+      "speaker": "zoe",
+      "content": "Yay, finally decided to queue for a new game instead of doing that last code cleanup. So much more fun!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-10T00:58:49.670832+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": [
+        "sam:😂"
+      ]
+    },
+    {
+      "message_id": "1580388528661987499",
+      "speaker": "sam",
+      "content": "y'all argue like coworkers on a friday afternoon lol, go touch grass for 10 mins",
+      "reply_to_message_id": "1580388327561887935",
+      "timestamp": "2026-12-10T00:58:49.670832+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1580388647184760874",
+      "speaker": "zoe",
+      "content": "broke up with my cat for not being loyal enough, now stalking my ex's new girlfriend on socials",
+      "reply_to_message_id": "1580388528661987499",
+      "timestamp": "2026-12-10T00:58:49.670832+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580388754772725781",
+      "speaker": "devon",
+      "content": "Sounds wild! Maybe try tracking your ex's likes on socials to find out if she's been stalking them back.",
+      "reply_to_message_id": "1580388647184760874",
+      "timestamp": "2026-12-10T00:58:49.670832+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1580388841485901856",
+      "speaker": "rohan",
+      "content": "Hey Devon, stalking likes? Sounds like a game of cat and mouse! But who's gonna clean up after that if it breaks?",
+      "reply_to_message_id": "1580388754772725781",
+      "timestamp": "2026-12-10T00:58:49.670832+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580388952244756582",
+      "speaker": "devon",
+      "content": "Meh, just a tiny local script that beats your whole vendor pipeline. But hey, I still gotta touch grass for real today.",
+      "reply_to_message_id": "1580388841485901856",
+      "timestamp": "2026-12-10T00:58:49.670832+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
