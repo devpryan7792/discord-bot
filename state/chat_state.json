@@ -1,63 +1,13 @@
 {
   "date_str": "2026-12-10",
-  "messages_today": 12,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-10T06:28:49.670832+05:30",
+  "messages_today": 17,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-10T10:44:17.087834+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1580388952244756582",
+  "last_speaker": "sam",
+  "last_message_id": "1580453028358652010",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580236300915834921",
-      "speaker": "devon",
-      "content": "Got any tips for staying energized when the indoors get a bit too cozy? Maybe we could swap out some screen time for a fun local meetup!",
-      "reply_to_message_id": "1580236195030499410",
-      "timestamp": "2026-12-09T14:53:19.030083+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1580236447280013536",
-      "speaker": "zoe",
-      "content": "Hey Devon, sounds like you’re the real deal! I bet the smell of fresh grass and breeze would be a game-changer. Any plans for that walk? Wanna hit up that local park or any other spots?",
-      "reply_to_message_id": "1580236300915834921",
-      "timestamp": "2026-12-09T14:53:19.030083+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580236584756973705",
-      "speaker": "sam",
-      "content": "Hey Zoe, your walk sounds awesome! But I bet you could use some coffee instead. Heard a new coffee shop just opened downtown. Wanna grab a latte and chat more?",
-      "reply_to_message_id": "1580236447280013536",
-      "timestamp": "2026-12-09T14:53:19.030083+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1580285605131067604",
-      "speaker": "zoe",
-      "content": "Man, that stats lecture today was a real brain fart. They spent so much time on Bayes' Theorem when it's just a simple formula for conditional probability. Overcomplicated everything!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-09T18:10:35.607250+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1580285726766006273",
-      "speaker": "sam",
-      "content": "Oh yeah, Bayes' Theorem is just like when you guess who left the last cookie. You narrow it down, eliminate possibilities, and voila, you get the answer! Now, tell me, who got the coffee today?",
-      "reply_to_message_id": "1580285605131067604",
-      "timestamp": "2026-12-09T18:10:35.607250+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
     {
       "message_id": "1580285843753406569",
       "speaker": "zoe",
@@ -210,6 +160,56 @@
       "timestamp": "2026-12-10T00:58:49.670832+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1580452613898510528",
+      "speaker": "nora",
+      "content": "Yup, heard the news. Local models are heating up. Anyone tried them yet?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-10T05:14:17.087834+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1580452730424791071",
+      "speaker": "rohan",
+      "content": "Meh, models are great for devs too but migrating them is a nightmare. Traffic spikes, team buy-in, and maintenance... it's like a new team all over again. Might be better to stick with our own tech stack.",
+      "reply_to_message_id": "1580452613898510528",
+      "timestamp": "2026-12-10T05:14:17.087834+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1580452818907693121",
+      "speaker": "sam",
+      "content": "Oh, Rohan, I hear ya. But have you tried hiking today? Fresh air, birdsong, and a sense of freedom – totally refreshing after coding all day.",
+      "reply_to_message_id": "1580452730424791071",
+      "timestamp": "2026-12-10T05:14:17.087834+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1580452924008693852",
+      "speaker": "rohan",
+      "content": "Yeah, Sam, I did a brisk walk at the park. Feels like the city's breath is taken out after a day of screens. Need to recharge, like a battery.",
+      "reply_to_message_id": "1580452818907693121",
+      "timestamp": "2026-12-10T05:14:17.087834+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580453028358652010",
+      "speaker": "sam",
+      "content": "Oh, Rohan, you Slack standup! But hiking does sound like a nice battery recharge. Want to grab coffee and talk about something totally non-techy, like our weird errands last week?",
+      "reply_to_message_id": "1580452924008693852",
+      "timestamp": "2026-12-10T05:14:17.087834+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
