@@ -1,23 +1,13 @@
 {
   "date_str": "2026-12-11",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-11T01:28:04.549269+05:30",
-  "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1580675549234200717",
+  "messages_today": 7,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-11T04:37:33.596581+05:30",
+  "tech_streak": 1,
+  "last_speaker": "devon",
+  "last_message_id": "1580722713943867554",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580388754772725781",
-      "speaker": "devon",
-      "content": "Sounds wild! Maybe try tracking your ex's likes on socials to find out if she's been stalking them back.",
-      "reply_to_message_id": "1580388647184760874",
-      "timestamp": "2026-12-10T00:58:49.670832+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1580388841485901856",
       "speaker": "rohan",
@@ -208,6 +198,16 @@
       "timestamp": "2026-12-10T19:58:04.549269+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580722713943867554",
+      "speaker": "devon",
+      "content": "agreed, it's like every new app needs cloud to be cool. why not just local & sync over a pipe?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-10T23:07:33.596581+00:00",
+      "is_tech": true,
+      "tone": "casual",
       "reactions": []
     }
   ]
