@@ -1,43 +1,13 @@
 {
   "date_str": "2026-12-11",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-11T04:37:33.596581+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1580722713943867554",
+  "messages_today": 10,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-11T07:29:15.743800+05:30",
+  "tech_streak": 4,
+  "last_speaker": "rohan",
+  "last_message_id": "1580766174462091295",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580388841485901856",
-      "speaker": "rohan",
-      "content": "Hey Devon, stalking likes? Sounds like a game of cat and mouse! But who's gonna clean up after that if it breaks?",
-      "reply_to_message_id": "1580388754772725781",
-      "timestamp": "2026-12-10T00:58:49.670832+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580388952244756582",
-      "speaker": "devon",
-      "content": "Meh, just a tiny local script that beats your whole vendor pipeline. But hey, I still gotta touch grass for real today.",
-      "reply_to_message_id": "1580388841485901856",
-      "timestamp": "2026-12-10T00:58:49.670832+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1580452613898510528",
-      "speaker": "nora",
-      "content": "Yup, heard the news. Local models are heating up. Anyone tried them yet?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-10T05:14:17.087834+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
     {
       "message_id": "1580452730424791071",
       "speaker": "rohan",
@@ -208,6 +178,36 @@
       "timestamp": "2026-12-10T23:07:33.596581+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1580765929971777718",
+      "speaker": "rohan",
+      "content": "Test suite's a ghost, passes here but not in staging. What's up with that?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-11T01:59:15.743800+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1580766020375683193",
+      "speaker": "nora",
+      "content": "Got any theories on why staging fails when here does well? Might be environs?",
+      "reply_to_message_id": "1580765929971777718",
+      "timestamp": "2026-12-11T01:59:15.743800+00:00",
+      "is_tech": true,
+      "tone": "curious_reporter",
+      "reactions": []
+    },
+    {
+      "message_id": "1580766174462091295",
+      "speaker": "rohan",
+      "content": "Traffic's lighter here, maybe that's it. Or team buy-in to migrate. How about latency issues?",
+      "reply_to_message_id": "1580766020375683193",
+      "timestamp": "2026-12-11T01:59:15.743800+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
       "reactions": []
     }
   ]
