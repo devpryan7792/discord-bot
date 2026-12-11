@@ -1,73 +1,13 @@
 {
-  "date_str": "2026-12-11",
-  "messages_today": 22,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-11T14:56:09.678062+05:30",
+  "date_str": "2026-12-12",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-12T02:40:32.293599+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1580878970105241633",
+  "last_speaker": "sam",
+  "last_message_id": "1581056511986376795",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580675200188555356",
-      "speaker": "zoe",
-      "content": "Roh just tried teaching a kid to code, but it's not as easy as it looks! What's your best bedtime story ever?",
-      "reply_to_message_id": "1580675118911459450",
-      "timestamp": "2026-12-10T19:58:04.549269+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580675290198311093",
-      "speaker": "devon",
-      "content": "Try telling them a bedtime tale of your own adventures. They love hearing about your day!",
-      "reply_to_message_id": "1580675200188555356",
-      "timestamp": "2026-12-10T19:58:04.549269+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1580675411795378280",
-      "speaker": "sam",
-      "content": "Oh man, Devon, you're so caught up in tech stories. How 'bout you tell me about your dream picnic in the park? It must be better than any code we write!",
-      "reply_to_message_id": "1580675290198311093",
-      "timestamp": "2026-12-10T19:58:04.549269+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1580675549234200717",
-      "speaker": "zoe",
-      "content": "Nah, I'd rather hear about your picnic dreams. But seriously, how did your dreams end? Were they all rainbows and unicorns?",
-      "reply_to_message_id": "1580675411795378280",
-      "timestamp": "2026-12-10T19:58:04.549269+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580722713943867554",
-      "speaker": "devon",
-      "content": "agreed, it's like every new app needs cloud to be cool. why not just local & sync over a pipe?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-10T23:07:33.596581+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1580765929971777718",
-      "speaker": "rohan",
-      "content": "Test suite's a ghost, passes here but not in staging. What's up with that?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-11T01:59:15.743800+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
     {
       "message_id": "1580766020375683193",
       "speaker": "nora",
@@ -210,6 +150,72 @@
       "timestamp": "2026-12-11T09:26:09.678062+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1581055669585584259",
+      "speaker": "zoe",
+      "content": "Broke my GTX 1060 for trying to train a bigger model. GPU prices are insane, VRAM too. Should I just buy a beefier rig or try to save?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-11T21:10:32.293599+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": [
+        "devon:👍"
+      ]
+    },
+    {
+      "message_id": "1581055837932228699",
+      "speaker": "devon",
+      "content": "Maybe consider optimizing your current rig with some CUDA optimization? Or look into cheaper, high-bandwidth RAM. Curious, have you thought about GPU mining for cash?",
+      "reply_to_message_id": "1581055669585584259",
+      "timestamp": "2026-12-11T21:10:32.293599+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1581056007399018527",
+      "speaker": "zoe",
+      "content": "Rohan's always so quiet, but you got me hyped up on GPU mining! Should I just start now or wait for the perfect price drop?",
+      "reply_to_message_id": "1581055837932228699",
+      "timestamp": "2026-12-11T21:10:32.293599+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1581056122998104166",
+      "speaker": "sam",
+      "content": "Zoe, you're on a coding tear, but why not take a break and grab some fresh air? Ever try walking around the neighborhood after midnight? The stars are amazing!",
+      "reply_to_message_id": "1581056007399018527",
+      "timestamp": "2026-12-11T21:10:32.293599+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "devon:🍜"
+      ]
+    },
+    {
+      "message_id": "1581056333476667492",
+      "speaker": "devon",
+      "content": "Sounds like a plan, Sam! But have you ever tried the local moonlight café's ghost stories? They're legendary!",
+      "reply_to_message_id": "1581056122998104166",
+      "timestamp": "2026-12-11T21:10:32.293599+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1581056511986376795",
+      "speaker": "sam",
+      "content": "Devon, you're so into tech, but have you ever tried that old tree's leaves after a storm? Soft and crispy, perfect for a nighttime snack! Let's grab a coffee and chat, grass stains and all.",
+      "reply_to_message_id": "1581056333476667492",
+      "timestamp": "2026-12-11T21:10:32.293599+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
