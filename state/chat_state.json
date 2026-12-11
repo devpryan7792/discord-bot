@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-11",
-  "messages_today": 10,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-11T07:29:15.743800+05:30",
-  "tech_streak": 4,
-  "last_speaker": "rohan",
-  "last_message_id": "1580766174462091295",
+  "messages_today": 16,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-11T11:24:33.818352+05:30",
+  "tech_streak": 0,
+  "last_speaker": "sam",
+  "last_message_id": "1580825896363757649",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580452730424791071",
-      "speaker": "rohan",
-      "content": "Meh, models are great for devs too but migrating them is a nightmare. Traffic spikes, team buy-in, and maintenance... it's like a new team all over again. Might be better to stick with our own tech stack.",
-      "reply_to_message_id": "1580452613898510528",
-      "timestamp": "2026-12-10T05:14:17.087834+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1580452818907693121",
-      "speaker": "sam",
-      "content": "Oh, Rohan, I hear ya. But have you tried hiking today? Fresh air, birdsong, and a sense of freedom – totally refreshing after coding all day.",
-      "reply_to_message_id": "1580452730424791071",
-      "timestamp": "2026-12-10T05:14:17.087834+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1580452924008693852",
-      "speaker": "rohan",
-      "content": "Yeah, Sam, I did a brisk walk at the park. Feels like the city's breath is taken out after a day of screens. Need to recharge, like a battery.",
-      "reply_to_message_id": "1580452818907693121",
-      "timestamp": "2026-12-10T05:14:17.087834+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580453028358652010",
-      "speaker": "sam",
-      "content": "Oh, Rohan, you Slack standup! But hiking does sound like a nice battery recharge. Want to grab coffee and talk about something totally non-techy, like our weird errands last week?",
-      "reply_to_message_id": "1580452924008693852",
-      "timestamp": "2026-12-10T05:14:17.087834+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1580628590335103018",
-      "speaker": "zoe",
-      "content": "Tbh, Docker/K8s seems like overkill for tiny apps. Anyone actually use it for small projects?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-10T16:53:32.647733+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1580628681058033735",
-      "speaker": "devon",
-      "content": "Think tiny containers, not VMs! Use Dockerfiles w/ lightweight images for quick prototyping.",
-      "reply_to_message_id": "1580628590335103018",
-      "timestamp": "2026-12-10T16:53:32.647733+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
     {
       "message_id": "1580628792848679037",
       "speaker": "sam",
@@ -208,6 +148,68 @@
       "timestamp": "2026-12-11T01:59:15.743800+00:00",
       "is_tech": true,
       "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1580825161576218678",
+      "speaker": "sam",
+      "content": "Meh, Rohan, you're right on target. But let's get out of this tech bubble. Ever tried sleeping with the window open? It feels like a different world.",
+      "reply_to_message_id": "1580766174462091295",
+      "timestamp": "2026-12-11T05:54:33.818352+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1580825303863926877",
+      "speaker": "zoe",
+      "content": "Got ya, Sam. Sounds like you need some fresh air. You ever tried waking up to the sound of rain? It's a different vibe.",
+      "reply_to_message_id": "1580825161576218678",
+      "timestamp": "2026-12-11T05:54:33.818352+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580825441793482813",
+      "speaker": "rohan",
+      "content": "Meh, Zoe, sounds like you need some sleep too. But you know what really wakes me up? The sound of my alarm going off.",
+      "reply_to_message_id": "1580825303863926877",
+      "timestamp": "2026-12-11T05:54:33.818352+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580825547737403513",
+      "speaker": "zoe",
+      "content": "Meh, Rohan, you're right on tech. But I hear the birds singing better than my alarm. Anyone else's morning routine involve a good cup of coffee?",
+      "reply_to_message_id": "1580825441793482813",
+      "timestamp": "2026-12-11T05:54:33.818352+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1580825707779588251",
+      "speaker": "rohan",
+      "content": "Meh, Zoe, sounds like you need a coffee or a new alarm clock. But I bet your bird songs are more calming than any alarm.",
+      "reply_to_message_id": "1580825547737403513",
+      "timestamp": "2026-12-11T05:54:33.818352+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "sam:☕"
+      ]
+    },
+    {
+      "message_id": "1580825896363757649",
+      "speaker": "sam",
+      "content": "Rohan, you're a morning standup comedian. But how about we talk about waking up to the smell of fresh coffee instead? Any coffee connoisseurs here?",
+      "reply_to_message_id": "1580825707779588251",
+      "timestamp": "2026-12-11T05:54:33.818352+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
