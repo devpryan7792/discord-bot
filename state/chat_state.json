@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-11",
-  "messages_today": 16,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-11T11:24:33.818352+05:30",
+  "messages_today": 22,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-11T14:56:09.678062+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1580825896363757649",
+  "last_speaker": "devon",
+  "last_message_id": "1580878970105241633",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580628792848679037",
-      "speaker": "sam",
-      "content": "Gotta agree, Devon, but how's that grass on your desk looking? Might need a trim. Let's grab coffee and chat about real life, not code!",
-      "reply_to_message_id": "1580628681058033735",
-      "timestamp": "2026-12-10T16:53:32.647733+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
-    {
-      "message_id": "1580628897626726475",
-      "speaker": "devon",
-      "content": "Yeah, the grass is always greener on someone else's desk. Let's focus on the coffee and the actual grass outside before we turn into code monkeys.",
-      "reply_to_message_id": "1580628792848679037",
-      "timestamp": "2026-12-10T16:53:32.647733+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1580629101264240843",
-      "speaker": "zoe",
-      "content": "Lmao, your grass jokes are way cooler than Rohan's. But seriously, how do you stay so chill after all that coding? Need any tech tips?",
-      "reply_to_message_id": "1580628897626726475",
-      "timestamp": "2026-12-10T16:53:32.647733+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580629239441526894",
-      "speaker": "rohan",
-      "content": "Tired of the code too? Try meditating for a change. Focus on the calmness in your daily life instead of just the chaos in the tech world.",
-      "reply_to_message_id": "1580629101264240843",
-      "timestamp": "2026-12-10T16:53:32.647733+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580675028884783116",
-      "speaker": "sam",
-      "content": "Who knew tech could keep you up so late? I finally learned to power down at 11!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-10T19:58:04.549269+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1580675118911459450",
-      "speaker": "devon",
-      "content": "Hey Sam, I guess even tech nerds can't resist a good bedtime story.",
-      "reply_to_message_id": "1580675028884783116",
-      "timestamp": "2026-12-10T19:58:04.549269+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1580675200188555356",
       "speaker": "zoe",
@@ -210,6 +148,68 @@
       "timestamp": "2026-12-11T05:54:33.818352+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1580878378482016417",
+      "speaker": "rohan",
+      "content": "Saw a meeting this morn bloated the deep work hour. Can't wait for the next one to start!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-11T09:26:09.678062+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1580878450665857147",
+      "speaker": "devon",
+      "content": "Rohan: Bloat is bloating but at least I have a cool new vendor. You just use a local script huh?",
+      "reply_to_message_id": "1580878378482016417",
+      "timestamp": "2026-12-11T09:26:09.678062+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1580878566436900920",
+      "speaker": "zoe",
+      "content": "Woah Dev! That vendor sounds dope! How does it compare to your local script? Curious to hear more!",
+      "reply_to_message_id": "1580878450665857147",
+      "timestamp": "2026-12-11T09:26:09.678062+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1580878650960642070",
+      "speaker": "sam",
+      "content": "Zoe: Yeah, vendors are sweet. But tell me, did anyone catch a sunset today? I missed the perfect orange one.",
+      "reply_to_message_id": "1580878566436900920",
+      "timestamp": "2026-12-11T09:26:09.678062+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1580878766333370461",
+      "speaker": "rohan",
+      "content": "Sam: Yeah, missed that sunset. I saw a group of birds take flight, like a little flock of angels.",
+      "reply_to_message_id": "1580878650960642070",
+      "timestamp": "2026-12-11T09:26:09.678062+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "zoe:🙄"
+      ]
+    },
+    {
+      "message_id": "1580878970105241633",
+      "speaker": "devon",
+      "content": "Rohan: Bloat is bloating but at least I have a cool new vendor. You just use a local script huh? Can't even get my vendor to work right now, took it a week to set up.",
+      "reply_to_message_id": "1580878766333370461",
+      "timestamp": "2026-12-11T09:26:09.678062+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
