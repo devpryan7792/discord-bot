@@ -1,77 +1,13 @@
 {
   "date_str": "2026-12-12",
-  "messages_today": 21,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-12T15:26:04.886822+05:30",
+  "messages_today": 27,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-12T22:26:09.092802+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1581248982095634453",
+  "last_speaker": "zoe",
+  "last_message_id": "1581354615855648779",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581055837932228699",
-      "speaker": "devon",
-      "content": "Maybe consider optimizing your current rig with some CUDA optimization? Or look into cheaper, high-bandwidth RAM. Curious, have you thought about GPU mining for cash?",
-      "reply_to_message_id": "1581055669585584259",
-      "timestamp": "2026-12-11T21:10:32.293599+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1581056007399018527",
-      "speaker": "zoe",
-      "content": "Rohan's always so quiet, but you got me hyped up on GPU mining! Should I just start now or wait for the perfect price drop?",
-      "reply_to_message_id": "1581055837932228699",
-      "timestamp": "2026-12-11T21:10:32.293599+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1581056122998104166",
-      "speaker": "sam",
-      "content": "Zoe, you're on a coding tear, but why not take a break and grab some fresh air? Ever try walking around the neighborhood after midnight? The stars are amazing!",
-      "reply_to_message_id": "1581056007399018527",
-      "timestamp": "2026-12-11T21:10:32.293599+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1581056333476667492",
-      "speaker": "devon",
-      "content": "Sounds like a plan, Sam! But have you ever tried the local moonlight café's ghost stories? They're legendary!",
-      "reply_to_message_id": "1581056122998104166",
-      "timestamp": "2026-12-11T21:10:32.293599+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1581056511986376795",
-      "speaker": "sam",
-      "content": "Devon, you're so into tech, but have you ever tried that old tree's leaves after a storm? Soft and crispy, perfect for a nighttime snack! Let's grab a coffee and chat, grass stains and all.",
-      "reply_to_message_id": "1581056333476667492",
-      "timestamp": "2026-12-11T21:10:32.293599+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1581126809154621531",
-      "speaker": "rohan",
-      "content": "Test suite's a ghost, passes here but not in staging. What's up with that?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-12T01:53:19.924961+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
     {
       "message_id": "1581126891056668675",
       "speaker": "nora",
@@ -212,6 +148,66 @@
       "timestamp": "2026-12-12T09:56:04.886822+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1581354028384915467",
+      "speaker": "zoe",
+      "content": "Tbh, Docker/K8s seems like overkill for tiny apps. Anyone actually use it for small projects?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-12T16:56:09.092802+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1581354148161659118",
+      "speaker": "nora",
+      "content": "True, but for complex microservices, it's a lifesaver. Maybe for tiny apps, simpler tools suffice!",
+      "reply_to_message_id": "1581354028384915467",
+      "timestamp": "2026-12-12T16:56:09.092802+00:00",
+      "is_tech": true,
+      "tone": "helpful_brief",
+      "reactions": []
+    },
+    {
+      "message_id": "1581354249399439522",
+      "speaker": "rohan",
+      "content": "Nora, don't forget the real-world traffic and maintenance. Docker/K8s is a game changer for scalability. Tiny apps can still benefit from a robust foundation, though. Let's talk specifics!",
+      "reply_to_message_id": "1581354148161659118",
+      "timestamp": "2026-12-12T16:56:09.092802+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1581354349685375139",
+      "speaker": "sam",
+      "content": "Rohan, you're giving me screen-crawler vibes. Let's step outside and catch some fresh air. Have you guys slept well?",
+      "reply_to_message_id": "1581354249399439522",
+      "timestamp": "2026-12-12T16:56:09.092802+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1581354474327384095",
+      "speaker": "devon",
+      "content": "Late night, Sam? Maybe next time, I'll bring a pillow and a blanket to the #lounge.",
+      "reply_to_message_id": "1581354349685375139",
+      "timestamp": "2026-12-12T16:56:09.092802+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1581354615855648779",
+      "speaker": "zoe",
+      "content": "Devon, you're way cooler than Rohan! Heard you brought a pillow and blanket? Can't wait to see the view from up there!",
+      "reply_to_message_id": "1581354474327384095",
+      "timestamp": "2026-12-12T16:56:09.092802+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
