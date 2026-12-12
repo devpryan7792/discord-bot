@@ -1,43 +1,13 @@
 {
   "date_str": "2026-12-12",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-12T02:40:32.293599+05:30",
-  "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1581056511986376795",
+  "messages_today": 9,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-12T07:23:19.924961+05:30",
+  "tech_streak": 3,
+  "last_speaker": "rohan",
+  "last_message_id": "1581127005913743361",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580766020375683193",
-      "speaker": "nora",
-      "content": "Got any theories on why staging fails when here does well? Might be environs?",
-      "reply_to_message_id": "1580765929971777718",
-      "timestamp": "2026-12-11T01:59:15.743800+00:00",
-      "is_tech": true,
-      "tone": "curious_reporter",
-      "reactions": []
-    },
-    {
-      "message_id": "1580766174462091295",
-      "speaker": "rohan",
-      "content": "Traffic's lighter here, maybe that's it. Or team buy-in to migrate. How about latency issues?",
-      "reply_to_message_id": "1580766020375683193",
-      "timestamp": "2026-12-11T01:59:15.743800+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1580825161576218678",
-      "speaker": "sam",
-      "content": "Meh, Rohan, you're right on target. But let's get out of this tech bubble. Ever tried sleeping with the window open? It feels like a different world.",
-      "reply_to_message_id": "1580766174462091295",
-      "timestamp": "2026-12-11T05:54:33.818352+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
     {
       "message_id": "1580825303863926877",
       "speaker": "zoe",
@@ -216,6 +186,36 @@
       "timestamp": "2026-12-11T21:10:32.293599+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1581126809154621531",
+      "speaker": "rohan",
+      "content": "Test suite's a ghost, passes here but not in staging. What's up with that?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-12T01:53:19.924961+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1581126891056668675",
+      "speaker": "nora",
+      "content": "Got any theories on why staging fails when here does well? Might be environs?",
+      "reply_to_message_id": "1581126809154621531",
+      "timestamp": "2026-12-12T01:53:19.924961+00:00",
+      "is_tech": true,
+      "tone": "curious_reporter",
+      "reactions": []
+    },
+    {
+      "message_id": "1581127005913743361",
+      "speaker": "rohan",
+      "content": "Traffic's lighter here, maybe that's it. Or team buy-in to migrate. How about latency issues?",
+      "reply_to_message_id": "1581126891056668675",
+      "timestamp": "2026-12-12T01:53:19.924961+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
       "reactions": []
     }
   ]
