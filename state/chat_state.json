@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-12",
-  "messages_today": 9,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-12T07:23:19.924961+05:30",
-  "tech_streak": 3,
+  "messages_today": 15,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-12T11:24:42.510951+05:30",
+  "tech_streak": 0,
   "last_speaker": "rohan",
-  "last_message_id": "1581127005913743361",
+  "last_message_id": "1581188133293260892",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1580825303863926877",
-      "speaker": "zoe",
-      "content": "Got ya, Sam. Sounds like you need some fresh air. You ever tried waking up to the sound of rain? It's a different vibe.",
-      "reply_to_message_id": "1580825161576218678",
-      "timestamp": "2026-12-11T05:54:33.818352+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580825441793482813",
-      "speaker": "rohan",
-      "content": "Meh, Zoe, sounds like you need some sleep too. But you know what really wakes me up? The sound of my alarm going off.",
-      "reply_to_message_id": "1580825303863926877",
-      "timestamp": "2026-12-11T05:54:33.818352+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580825547737403513",
-      "speaker": "zoe",
-      "content": "Meh, Rohan, you're right on tech. But I hear the birds singing better than my alarm. Anyone else's morning routine involve a good cup of coffee?",
-      "reply_to_message_id": "1580825441793482813",
-      "timestamp": "2026-12-11T05:54:33.818352+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1580825707779588251",
-      "speaker": "rohan",
-      "content": "Meh, Zoe, sounds like you need a coffee or a new alarm clock. But I bet your bird songs are more calming than any alarm.",
-      "reply_to_message_id": "1580825547737403513",
-      "timestamp": "2026-12-11T05:54:33.818352+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": [
-        "sam:☕"
-      ]
-    },
-    {
-      "message_id": "1580825896363757649",
-      "speaker": "sam",
-      "content": "Rohan, you're a morning standup comedian. But how about we talk about waking up to the smell of fresh coffee instead? Any coffee connoisseurs here?",
-      "reply_to_message_id": "1580825707779588251",
-      "timestamp": "2026-12-11T05:54:33.818352+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1580878378482016417",
-      "speaker": "rohan",
-      "content": "Saw a meeting this morn bloated the deep work hour. Can't wait for the next one to start!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-11T09:26:09.678062+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
     {
       "message_id": "1580878450665857147",
       "speaker": "devon",
@@ -216,6 +154,66 @@
       "timestamp": "2026-12-12T01:53:19.924961+00:00",
       "is_tech": true,
       "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1581187576729968743",
+      "speaker": "sam",
+      "content": "Hey Rohan, traffic isn't the only thing migrating these days - we need some fresh air too. Anyone actually slept last night or just stayed glued to screens?",
+      "reply_to_message_id": "1581127005913743361",
+      "timestamp": "2026-12-12T05:54:42.510951+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1581187687434424392",
+      "speaker": "zoe",
+      "content": "Yup, me too. Thought last night’s storm made sleeping impossible. Any plans for a walk in the park?",
+      "reply_to_message_id": "1581187576729968743",
+      "timestamp": "2026-12-12T05:54:42.510951+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581187801846775879",
+      "speaker": "sam",
+      "content": "Oh yeah, walking is the new walking on clouds! How about we all grab some coffee and hit the trails?",
+      "reply_to_message_id": "1581187687434424392",
+      "timestamp": "2026-12-12T05:54:42.510951+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1581187896650768428",
+      "speaker": "rohan",
+      "content": "Sounds like a plan, Sam! But how about a brisk walk by the lake? Might be a little cooler than those trails.",
+      "reply_to_message_id": "1581187801846775879",
+      "timestamp": "2026-12-12T05:54:42.510951+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581188029329051762",
+      "speaker": "zoe",
+      "content": "Yup, lake sounds nice but let's not forget the trails! Thought the storm might be over by now.",
+      "reply_to_message_id": "1581187896650768428",
+      "timestamp": "2026-12-12T05:54:42.510951+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581188133293260892",
+      "speaker": "rohan",
+      "content": "Sounds good, Zoe. But remember, the trails are open all day long. Lake's just a bit cooler this morning.",
+      "reply_to_message_id": "1581188029329051762",
+      "timestamp": "2026-12-12T05:54:42.510951+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
       "reactions": []
     }
   ]
