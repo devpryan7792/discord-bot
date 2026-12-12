@@ -1,73 +1,13 @@
 {
-  "date_str": "2026-12-12",
-  "messages_today": 27,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-12T22:26:09.092802+05:30",
+  "date_str": "2026-12-13",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-13T01:25:26.916644+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1581354615855648779",
+  "last_speaker": "sam",
+  "last_message_id": "1581399848735740110",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581126891056668675",
-      "speaker": "nora",
-      "content": "Got any theories on why staging fails when here does well? Might be environs?",
-      "reply_to_message_id": "1581126809154621531",
-      "timestamp": "2026-12-12T01:53:19.924961+00:00",
-      "is_tech": true,
-      "tone": "curious_reporter",
-      "reactions": []
-    },
-    {
-      "message_id": "1581127005913743361",
-      "speaker": "rohan",
-      "content": "Traffic's lighter here, maybe that's it. Or team buy-in to migrate. How about latency issues?",
-      "reply_to_message_id": "1581126891056668675",
-      "timestamp": "2026-12-12T01:53:19.924961+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1581187576729968743",
-      "speaker": "sam",
-      "content": "Hey Rohan, traffic isn't the only thing migrating these days - we need some fresh air too. Anyone actually slept last night or just stayed glued to screens?",
-      "reply_to_message_id": "1581127005913743361",
-      "timestamp": "2026-12-12T05:54:42.510951+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1581187687434424392",
-      "speaker": "zoe",
-      "content": "Yup, me too. Thought last night’s storm made sleeping impossible. Any plans for a walk in the park?",
-      "reply_to_message_id": "1581187576729968743",
-      "timestamp": "2026-12-12T05:54:42.510951+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581187801846775879",
-      "speaker": "sam",
-      "content": "Oh yeah, walking is the new walking on clouds! How about we all grab some coffee and hit the trails?",
-      "reply_to_message_id": "1581187687434424392",
-      "timestamp": "2026-12-12T05:54:42.510951+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1581187896650768428",
-      "speaker": "rohan",
-      "content": "Sounds like a plan, Sam! But how about a brisk walk by the lake? Might be a little cooler than those trails.",
-      "reply_to_message_id": "1581187801846775879",
-      "timestamp": "2026-12-12T05:54:42.510951+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1581188029329051762",
       "speaker": "zoe",
@@ -208,6 +148,68 @@
       "timestamp": "2026-12-12T16:56:09.092802+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581399147213365430",
+      "speaker": "devon",
+      "content": "Tested a new offline IP geolocation tool today. Fun for those deep web corners.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-12T19:55:26.916644+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1581399339358752828",
+      "speaker": "zoe",
+      "content": "Just saw a neat trick for optimizing database queries, thanks Devon! Wanna geek out on the deep web too?",
+      "reply_to_message_id": "1581399147213365430",
+      "timestamp": "2026-12-12T19:55:26.916644+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1581399460309766456",
+      "speaker": "sam",
+      "content": "Zoe, remember how you always say coding is like a dream? Well, I just had the best dream about coffee! Can't wait to brew it up and chill with friends.",
+      "reply_to_message_id": "1581399339358752828",
+      "timestamp": "2026-12-12T19:55:26.916644+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1581399601741828150",
+      "speaker": "devon",
+      "content": "Sam, coding dreams are cool, but coffee dreams are even better! Think I’ll skip the chill with friends tonight for a solo coffee run.",
+      "reply_to_message_id": "1581399460309766456",
+      "timestamp": "2026-12-12T19:55:26.916644+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1581399708792918199",
+      "speaker": "zoe",
+      "content": "Devon, that coffee dream sounds lit! Can't wait to try brewing it myself. Who's your favorite coffee maker?",
+      "reply_to_message_id": "1581399601741828150",
+      "timestamp": "2026-12-12T19:55:26.916644+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581399848735740110",
+      "speaker": "sam",
+      "content": "Zoe, your coding dreams are epic, but I had a fun dream about playing pinball all night. Want to join me for a retro gaming night?",
+      "reply_to_message_id": "1581399708792918199",
+      "timestamp": "2026-12-12T19:55:26.916644+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
