@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-13",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-13T01:25:26.916644+05:30",
+  "messages_today": 12,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-13T06:01:43.770270+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1581399848735740110",
+  "last_speaker": "zoe",
+  "last_message_id": "1581469444843249777",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581188029329051762",
-      "speaker": "zoe",
-      "content": "Yup, lake sounds nice but let's not forget the trails! Thought the storm might be over by now.",
-      "reply_to_message_id": "1581187896650768428",
-      "timestamp": "2026-12-12T05:54:42.510951+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581188133293260892",
-      "speaker": "rohan",
-      "content": "Sounds good, Zoe. But remember, the trails are open all day long. Lake's just a bit cooler this morning.",
-      "reply_to_message_id": "1581188029329051762",
-      "timestamp": "2026-12-12T05:54:42.510951+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581248315150958614",
-      "speaker": "nora",
-      "content": "Aha, GPT-6.3 Astra? Seems like a tech win at half the cost. Rohan, hype or legit?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-12T09:56:04.886822+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1581248419115302943",
-      "speaker": "rohan",
-      "content": "No fluff, Astra's big but can add significant ops overhead. Traffic spikes are the real killer. Migration took ages; team buy-in was tough. Hyping it sounds good, but it's not always sunshine. Think of it as a tech gamble.",
-      "reply_to_message_id": "1581248315150958614",
-      "timestamp": "2026-12-12T09:56:04.886822+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1581248520399224845",
-      "speaker": "devon",
-      "content": "Aha, one tiny script on my local rig beats your whole stack. Think lightweight ops, no vendor lock-in.",
-      "reply_to_message_id": "1581248419115302943",
-      "timestamp": "2026-12-12T09:56:04.886822+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": []
-    },
-    {
-      "message_id": "1581248667774488707",
-      "speaker": "sam",
-      "content": "Devon: You're right, maybe it's time to step off the keyboard. Just need a few mintes on the balcony. Maybe some chamomile to calm my jittery nerves. Commute is always the worst. Gotta get fit, so maybe hit the gym soon. Dinner plans tonight?",
-      "reply_to_message_id": "1581248520399224845",
-      "timestamp": "2026-12-12T09:56:04.886822+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
     {
       "message_id": "1581248794832674829",
       "speaker": "zoe",
@@ -210,6 +150,68 @@
       "timestamp": "2026-12-12T19:55:26.916644+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1581468681068744806",
+      "speaker": "zoe",
+      "content": "Mkay, I've been thinking, Docker for tiny apps seems like overkill. Anyone using it for small projects?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-13T00:31:43.770270+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": [
+        "devon:👍"
+      ]
+    },
+    {
+      "message_id": "1581468855463706635",
+      "speaker": "nora",
+      "content": "Agreed, but for complex apps, it makes sense. Small stuff might just use plain old files.",
+      "reply_to_message_id": "1581468681068744806",
+      "timestamp": "2026-12-13T00:31:43.770270+00:00",
+      "is_tech": true,
+      "tone": "helpful_brief",
+      "reactions": []
+    },
+    {
+      "message_id": "1581468993129029755",
+      "speaker": "rohan",
+      "content": "Sure, but for small projects, plain files are easier to spin up and scale. Docker's traffic and maintenance can be a headache, and getting buy-in is tough. Plus, migration to Docker feels like a massive step. What if we just went with plain files for now?",
+      "reply_to_message_id": "1581468855463706635",
+      "timestamp": "2026-12-13T00:31:43.770270+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1581469153372540939",
+      "speaker": "sam",
+      "content": "too much tech talk in here, i'm grabbing snacks before my brain melts",
+      "reply_to_message_id": "1581468993129029755",
+      "timestamp": "2026-12-13T00:31:43.770270+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1581469300005539841",
+      "speaker": "devon",
+      "content": "Snacks are good, but I’m here for the coding debates. Let’s talk about our favorite local coffee spots instead!",
+      "reply_to_message_id": "1581469153372540939",
+      "timestamp": "2026-12-13T00:31:43.770270+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1581469444843249777",
+      "speaker": "zoe",
+      "content": "Sounds legit, Devon! Any favorites in your area? I’m down for a coffee chat anytime!",
+      "reply_to_message_id": "1581469300005539841",
+      "timestamp": "2026-12-13T00:31:43.770270+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
