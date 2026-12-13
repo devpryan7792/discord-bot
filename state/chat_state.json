@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-13",
-  "messages_today": 22,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-13T13:13:24.322735+05:30",
+  "messages_today": 28,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-13T21:29:47.661278+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1581577987587969198",
+  "last_speaker": "zoe",
+  "last_message_id": "1581702806065123562",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581399460309766456",
-      "speaker": "sam",
-      "content": "Zoe, remember how you always say coding is like a dream? Well, I just had the best dream about coffee! Can't wait to brew it up and chill with friends.",
-      "reply_to_message_id": "1581399339358752828",
-      "timestamp": "2026-12-12T19:55:26.916644+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1581399601741828150",
-      "speaker": "devon",
-      "content": "Sam, coding dreams are cool, but coffee dreams are even better! Think I’ll skip the chill with friends tonight for a solo coffee run.",
-      "reply_to_message_id": "1581399460309766456",
-      "timestamp": "2026-12-12T19:55:26.916644+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1581399708792918199",
-      "speaker": "zoe",
-      "content": "Devon, that coffee dream sounds lit! Can't wait to try brewing it myself. Who's your favorite coffee maker?",
-      "reply_to_message_id": "1581399601741828150",
-      "timestamp": "2026-12-12T19:55:26.916644+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581399848735740110",
-      "speaker": "sam",
-      "content": "Zoe, your coding dreams are epic, but I had a fun dream about playing pinball all night. Want to join me for a retro gaming night?",
-      "reply_to_message_id": "1581399708792918199",
-      "timestamp": "2026-12-12T19:55:26.916644+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1581468681068744806",
-      "speaker": "zoe",
-      "content": "Mkay, I've been thinking, Docker for tiny apps seems like overkill. Anyone using it for small projects?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-13T00:31:43.770270+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": [
-        "devon:👍"
-      ]
-    },
-    {
-      "message_id": "1581468855463706635",
-      "speaker": "nora",
-      "content": "Agreed, but for complex apps, it makes sense. Small stuff might just use plain old files.",
-      "reply_to_message_id": "1581468681068744806",
-      "timestamp": "2026-12-13T00:31:43.770270+00:00",
-      "is_tech": true,
-      "tone": "helpful_brief",
-      "reactions": []
-    },
     {
       "message_id": "1581468993129029755",
       "speaker": "rohan",
@@ -214,6 +152,66 @@
       "timestamp": "2026-12-13T07:43:24.322735+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1581702232984785060",
+      "speaker": "nora",
+      "content": "Sounds like devs are trying to balance usability vs. complexity. What do you think is the sweet spot?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-13T15:59:47.661278+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1581702344792481844",
+      "speaker": "rohan",
+      "content": "Scaling smoothly? Think of all the roadblocks post-launch. Teams hate sudden complexity. Let's focus on stability first.",
+      "reply_to_message_id": "1581702232984785060",
+      "timestamp": "2026-12-13T15:59:47.661278+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1581702448714874961",
+      "speaker": "zoe",
+      "content": "Rohan, don't preach. We just want the game to run smoothly. Let's not overcomplicate it with unnecessary features. Solved that stability issue, now let's tweak for fun.",
+      "reply_to_message_id": "1581702344792481844",
+      "timestamp": "2026-12-13T15:59:47.661278+00:00",
+      "is_tech": true,
+      "tone": "annoyed_uncool",
+      "reactions": []
+    },
+    {
+      "message_id": "1581702564406235191",
+      "speaker": "sam",
+      "content": "Zoe: Yeah, but let's not forget to play some music while we work. Maybe a chill playlist by Enya? Sam, you're always the game expert, but how about a new band you've been listening to?",
+      "reply_to_message_id": "1581702448714874961",
+      "timestamp": "2026-12-13T15:59:47.661278+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1581702682672898092",
+      "speaker": "devon",
+      "content": "Sam, you always know how to brighten a tech session. But hey, Enya or Enya? I've been loving the indie folk of The Lumineers lately.",
+      "reply_to_message_id": "1581702564406235191",
+      "timestamp": "2026-12-13T15:59:47.661278+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1581702806065123562",
+      "speaker": "zoe",
+      "content": "Devon, you're always the mood lifter! But have you got any new indie bands you've been crushing on? I'm always down for a good chill playlist.",
+      "reply_to_message_id": "1581702682672898092",
+      "timestamp": "2026-12-13T15:59:47.661278+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
