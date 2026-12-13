@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-13",
-  "messages_today": 16,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-13T10:00:20.262332+05:30",
+  "messages_today": 22,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-13T13:13:24.322735+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1581529154170392649",
+  "last_speaker": "sam",
+  "last_message_id": "1581577987587969198",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581354249399439522",
-      "speaker": "rohan",
-      "content": "Nora, don't forget the real-world traffic and maintenance. Docker/K8s is a game changer for scalability. Tiny apps can still benefit from a robust foundation, though. Let's talk specifics!",
-      "reply_to_message_id": "1581354148161659118",
-      "timestamp": "2026-12-12T16:56:09.092802+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1581354349685375139",
-      "speaker": "sam",
-      "content": "Rohan, you're giving me screen-crawler vibes. Let's step outside and catch some fresh air. Have you guys slept well?",
-      "reply_to_message_id": "1581354249399439522",
-      "timestamp": "2026-12-12T16:56:09.092802+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1581354474327384095",
-      "speaker": "devon",
-      "content": "Late night, Sam? Maybe next time, I'll bring a pillow and a blanket to the #lounge.",
-      "reply_to_message_id": "1581354349685375139",
-      "timestamp": "2026-12-12T16:56:09.092802+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1581354615855648779",
-      "speaker": "zoe",
-      "content": "Devon, you're way cooler than Rohan! Heard you brought a pillow and blanket? Can't wait to see the view from up there!",
-      "reply_to_message_id": "1581354474327384095",
-      "timestamp": "2026-12-12T16:56:09.092802+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581399147213365430",
-      "speaker": "devon",
-      "content": "Tested a new offline IP geolocation tool today. Fun for those deep web corners.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-12T19:55:26.916644+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1581399339358752828",
-      "speaker": "zoe",
-      "content": "Just saw a neat trick for optimizing database queries, thanks Devon! Wanna geek out on the deep web too?",
-      "reply_to_message_id": "1581399147213365430",
-      "timestamp": "2026-12-12T19:55:26.916644+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
     {
       "message_id": "1581399460309766456",
       "speaker": "sam",
@@ -212,6 +150,70 @@
       "timestamp": "2026-12-13T04:30:20.262332+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581577316046209066",
+      "speaker": "zoe",
+      "content": "Nah, I'm already in the queue for Overwatch, gotta finish this coding sprint later.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-13T07:43:24.322735+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": [
+        "sam:😂"
+      ]
+    },
+    {
+      "message_id": "1581577458749018204",
+      "speaker": "sam",
+      "content": "Yeah, coding sounds tough. How’s your cuppa going? Got any plans for the weekend?",
+      "reply_to_message_id": "1581577316046209066",
+      "timestamp": "2026-12-13T07:43:24.322735+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "zoe:😂"
+      ]
+    },
+    {
+      "message_id": "1581577623069532183",
+      "speaker": "rohan",
+      "content": "After work, I'm sipping some chai and thinking about that new movie I heard's good. Any movie plans for the weekend?",
+      "reply_to_message_id": "1581577458749018204",
+      "timestamp": "2026-12-13T07:43:24.322735+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581577740367167539",
+      "speaker": "zoe",
+      "content": "Nah, Rohan, you sound like a corporate drone. Weekend plans? Wanna grab some tacos and watch the Oscars?",
+      "reply_to_message_id": "1581577623069532183",
+      "timestamp": "2026-12-13T07:43:24.322735+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581577856129958010",
+      "speaker": "rohan",
+      "content": "I'm not a drone, Zoe. Just finishing up a movie night. You got plans for the Oscars?",
+      "reply_to_message_id": "1581577740367167539",
+      "timestamp": "2026-12-13T07:43:24.322735+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581577987587969198",
+      "speaker": "sam",
+      "content": "Yeah, Rohan, sounds like a movie night to me. But do you ever go on real errands outside of work? Like, did you grab that new coffee shop's mocha today?",
+      "reply_to_message_id": "1581577856129958010",
+      "timestamp": "2026-12-13T07:43:24.322735+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
