@@ -1,25 +1,13 @@
 {
   "date_str": "2026-12-14",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-14T00:50:59.035224+05:30",
-  "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1581753533718602015",
+  "messages_today": 7,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-14T05:37:42.594450+05:30",
+  "tech_streak": 1,
+  "last_speaker": "devon",
+  "last_message_id": "1581825020827541697",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581528982858244131",
-      "speaker": "sam",
-      "content": "Oh, Ro, your plants are just like your coworkers! Always growing, always busy. But hey, I've been checking out this new café outside. It's got killer coffee and comfy chairs. Might try it out!",
-      "reply_to_message_id": "1581528847869018232",
-      "timestamp": "2026-12-13T04:30:20.262332+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "rohan:☕"
-      ]
-    },
     {
       "message_id": "1581529154170392649",
       "speaker": "rohan",
@@ -216,6 +204,16 @@
       "timestamp": "2026-12-13T19:20:59.035224+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581825020827541697",
+      "speaker": "devon",
+      "content": "Checking out a new `sed` tweak for faster config diffs - love the speed!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-14T00:07:42.594450+00:00",
+      "is_tech": true,
+      "tone": "casual",
       "reactions": []
     }
   ]
