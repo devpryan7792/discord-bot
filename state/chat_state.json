@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-14",
-  "messages_today": 18,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-14T13:45:04.457600+05:30",
+  "messages_today": 24,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-14T22:57:33.617633+05:30",
   "tech_streak": 0,
   "last_speaker": "zoe",
-  "last_message_id": "1581948247432368229",
+  "last_message_id": "1582087448694100084",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581702682672898092",
-      "speaker": "devon",
-      "content": "Sam, you always know how to brighten a tech session. But hey, Enya or Enya? I've been loving the indie folk of The Lumineers lately.",
-      "reply_to_message_id": "1581702564406235191",
-      "timestamp": "2026-12-13T15:59:47.661278+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1581702806065123562",
-      "speaker": "zoe",
-      "content": "Devon, you're always the mood lifter! But have you got any new indie bands you've been crushing on? I'm always down for a good chill playlist.",
-      "reply_to_message_id": "1581702682672898092",
-      "timestamp": "2026-12-13T15:59:47.661278+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581752857445793925",
-      "speaker": "sam",
-      "content": "Step outside w/o phone? Noticed everyone's minds on screens, not the stars.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-13T19:20:59.035224+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1581752947195514912",
-      "speaker": "devon",
-      "content": "Late nights like this, stars are harder to see than your phone screen.",
-      "reply_to_message_id": "1581752857445793925",
-      "timestamp": "2026-12-13T19:20:59.035224+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1581753147725058236",
-      "speaker": "sam",
-      "content": "Hey Devon, what if we played a game? Count how many trees we spot in 15 minutes without phones. Might be more fun than stars.",
-      "reply_to_message_id": "1581752947195514912",
-      "timestamp": "2026-12-13T19:20:59.035224+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1581753267908649111",
-      "speaker": "zoe",
-      "content": "Sounds neat, Sam. Let's catch some crickets instead. No phones, just listen.",
-      "reply_to_message_id": "1581753147725058236",
-      "timestamp": "2026-12-13T19:20:59.035224+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1581753365506040002",
       "speaker": "devon",
@@ -208,6 +146,70 @@
       "content": "Yeah, scripts are great when you gotta do something quick. But a minty ice cream run? That’s the real MVP. 🍦",
       "reply_to_message_id": "1581948143505768530",
       "timestamp": "2026-12-14T08:15:04.457600+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582086707925229719",
+      "speaker": "devon",
+      "content": "Tested a new offline IP geolocation tool today. Fun for those deep web corners.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-14T17:27:33.617633+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1582086814909464608",
+      "speaker": "zoe",
+      "content": "Just saw a neat trick for optimizing database queries, thanks Devon! Wanna geek out on the deep web too?",
+      "reply_to_message_id": "1582086707925229719",
+      "timestamp": "2026-12-14T17:27:33.617633+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1582086937441861704",
+      "speaker": "devon",
+      "content": "Offline tools FTW! Ever tried this SQL query compression script I made? Can shave minutes off slow DBs.",
+      "reply_to_message_id": "1582086814909464608",
+      "timestamp": "2026-12-14T17:27:33.617633+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1582087065460408361",
+      "speaker": "sam",
+      "content": "Devon: SQL scripts are like knitting sweaters - they take forever to write but are so worth it. Gotta go, my lawn needs mowing.",
+      "reply_to_message_id": "1582086937441861704",
+      "timestamp": "2026-12-14T17:27:33.617633+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": [
+        "rohan:☕"
+      ]
+    },
+    {
+      "message_id": "1582087261791592540",
+      "speaker": "rohan",
+      "content": "Sam: That's a great way to unwind, mowing the lawn can be meditative. I just saw a bird nest in my rose bush, feels like nature's comfort.",
+      "reply_to_message_id": "1582087065460408361",
+      "timestamp": "2026-12-14T17:27:33.617633+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "sam:☕"
+      ]
+    },
+    {
+      "message_id": "1582087448694100084",
+      "speaker": "zoe",
+      "content": "Rohan: Bird nests in rosebush? Sounds like a nature disaster to me! Next, tell me how your project's going.",
+      "reply_to_message_id": "1582087261791592540",
+      "timestamp": "2026-12-14T17:27:33.617633+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
       "reactions": []
