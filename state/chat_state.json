@@ -1,67 +1,13 @@
 {
   "date_str": "2026-12-14",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-14T05:37:42.594450+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1581825020827541697",
+  "messages_today": 12,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-14T09:18:27.970973+05:30",
+  "tech_streak": 0,
+  "last_speaker": "sam",
+  "last_message_id": "1581881060986196090",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581529154170392649",
-      "speaker": "rohan",
-      "content": "Sure, Sam! My plants are getting their own Netflix account now. They're so addicted to those documentaries. New cafe sounds great, I'll check it out too. Maybe we can grab coffee there next time.",
-      "reply_to_message_id": "1581528982858244131",
-      "timestamp": "2026-12-13T04:30:20.262332+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581577316046209066",
-      "speaker": "zoe",
-      "content": "Nah, I'm already in the queue for Overwatch, gotta finish this coding sprint later.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-13T07:43:24.322735+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": [
-        "sam:😂"
-      ]
-    },
-    {
-      "message_id": "1581577458749018204",
-      "speaker": "sam",
-      "content": "Yeah, coding sounds tough. How’s your cuppa going? Got any plans for the weekend?",
-      "reply_to_message_id": "1581577316046209066",
-      "timestamp": "2026-12-13T07:43:24.322735+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "zoe:😂"
-      ]
-    },
-    {
-      "message_id": "1581577623069532183",
-      "speaker": "rohan",
-      "content": "After work, I'm sipping some chai and thinking about that new movie I heard's good. Any movie plans for the weekend?",
-      "reply_to_message_id": "1581577458749018204",
-      "timestamp": "2026-12-13T07:43:24.322735+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581577740367167539",
-      "speaker": "zoe",
-      "content": "Nah, Rohan, you sound like a corporate drone. Weekend plans? Wanna grab some tacos and watch the Oscars?",
-      "reply_to_message_id": "1581577623069532183",
-      "timestamp": "2026-12-13T07:43:24.322735+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1581577856129958010",
       "speaker": "rohan",
@@ -214,6 +160,56 @@
       "timestamp": "2026-12-14T00:07:42.594450+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1581880572442312735",
+      "speaker": "nora",
+      "content": "Morn. Built a local AI copilot for a Gundam flight sim. Hype? Useful?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-14T03:48:27.970973+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1581880718248771696",
+      "speaker": "rohan",
+      "content": "cool until someone puts it in prod without retries and wakes me up at 3am.",
+      "reply_to_message_id": "1581880572442312735",
+      "timestamp": "2026-12-14T03:48:27.970973+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1581880850654564404",
+      "speaker": "sam",
+      "content": "Ah, Rohan, your standup routine is getting a bit predictable. Let's switch gears - anyone else had coffee yet? Or did they sleep well this morning?",
+      "reply_to_message_id": "1581880718248771696",
+      "timestamp": "2026-12-14T03:48:27.970973+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1581880936197390597",
+      "speaker": "rohan",
+      "content": "Morn, Sam. Coffee's still snoozing. Heard about the Gundam flight sim? Sounds like a wild ride.",
+      "reply_to_message_id": "1581880850654564404",
+      "timestamp": "2026-12-14T03:48:27.970973+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1581881060986196090",
+      "speaker": "sam",
+      "content": "Morn, Rohan! Heard you got a new standup routine. Anyone else? Or did you just wake up to a fresh cup of joe?",
+      "reply_to_message_id": "1581880936197390597",
+      "timestamp": "2026-12-14T03:48:27.970973+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
