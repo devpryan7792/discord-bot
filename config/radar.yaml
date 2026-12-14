@@ -253,3 +253,13 @@ channels:
         domain: youtube
         url: https://www.youtube.com/feeds/videos.xml?channel_id=UC7YOGHUfC1Tb6E4pudI9STA
         limit: 4
+      - kind: rss
+        name: YouTube — Vaibhav Sisinty
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UClXAalunTPaX1YV185DWUeg
+        limit: 4
+      - kind: rss
+        name: YouTube — Nate Herk
+        domain: youtube
+        url: https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA
+        limit: 4
