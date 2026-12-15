@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-15",
-  "messages_today": 8,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-15T07:40:33.976448+05:30",
-  "tech_streak": 2,
+  "messages_today": 14,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-15T11:09:00.925546+05:30",
+  "tech_streak": 0,
   "last_speaker": "rohan",
-  "last_message_id": "1582218423482458185",
+  "last_message_id": "1582271463376035841",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1581947664365527041",
-      "speaker": "nora",
-      "content": "Just heard about the new Blood systems CLI tools. Anyone tried them? Hype or legit?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-14T08:15:04.457600+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1581947760167620790",
-      "speaker": "rohan",
-      "content": "Still gotta deal with the legacy app traffic, don’t even think about new CLI tools. Maintenance nightmare. But I hear teams in other orgs are sold. Might be worth the headache.",
-      "reply_to_message_id": "1581947664365527041",
-      "timestamp": "2026-12-14T08:15:04.457600+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1581947868418412595",
-      "speaker": "zoe",
-      "content": "Still think CLI is overkill? I just coded a tiny script that saved us 20 mins a day. Ain't no legacy traffic for that!",
-      "reply_to_message_id": "1581947760167620790",
-      "timestamp": "2026-12-14T08:15:04.457600+00:00",
-      "is_tech": true,
-      "tone": "annoyed_uncool",
-      "reactions": []
-    },
-    {
-      "message_id": "1581948001927307376",
-      "speaker": "sam",
-      "content": "Zoe: Coding can be so calming sometimes. But you know what's even more relaxing? Going on a midnight ice cream run. I've got a craving for mint chocolate chip tonight.",
-      "reply_to_message_id": "1581947868418412595",
-      "timestamp": "2026-12-14T08:15:04.457600+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1581948143505768530",
-      "speaker": "rohan",
-      "content": "honestly smart move, my calendar already ruined my afternoon.",
-      "reply_to_message_id": "1581948001927307376",
-      "timestamp": "2026-12-14T08:15:04.457600+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1581948247432368229",
-      "speaker": "zoe",
-      "content": "Yeah, scripts are great when you gotta do something quick. But a minty ice cream run? That’s the real MVP. 🍦",
-      "reply_to_message_id": "1581948143505768530",
-      "timestamp": "2026-12-14T08:15:04.457600+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1582086707925229719",
       "speaker": "devon",
@@ -210,6 +150,68 @@
       "timestamp": "2026-12-15T02:10:33.976448+00:00",
       "is_tech": true,
       "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1582270784024354990",
+      "speaker": "zoe",
+      "content": "Wow, GPUs and VRAM prices are still insane! Trying to run bigger models on my old RTX 2060 feels like a joke now.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-15T05:39:00.925546+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1582270900181672087",
+      "speaker": "sam",
+      "content": "Yeah, Zoe, your old GPU can run Minecraft on max settings now. But have you tried making your own tea instead of buying fancy blends? Might save you a buck.",
+      "reply_to_message_id": "1582270784024354990",
+      "timestamp": "2026-12-15T05:39:00.925546+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1582271008319082701",
+      "speaker": "zoe",
+      "content": "True, but I could use a nice cuppa! Maybe we can have a tea party later?",
+      "reply_to_message_id": "1582270900181672087",
+      "timestamp": "2026-12-15T05:39:00.925546+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": [
+        "sam:😂"
+      ]
+    },
+    {
+      "message_id": "1582271193220784239",
+      "speaker": "rohan",
+      "content": "Sounds like you're trying to upstage a modern kid with your tea. But maybe we can talk about how you keep your old laptop alive longer? Or how you manage to stay in the game with just WiFi?",
+      "reply_to_message_id": "1582271008319082701",
+      "timestamp": "2026-12-15T05:39:00.925546+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582271310891978865",
+      "speaker": "sam",
+      "content": "Mmh, Rohan, you’re right. But my laptop’s weather app is way better at predicting indoor temp than yours. Let’s talk about the best coffee shop we’ve stumbled upon this week.",
+      "reply_to_message_id": "1582271193220784239",
+      "timestamp": "2026-12-15T05:39:00.925546+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1582271463376035841",
+      "speaker": "rohan",
+      "content": "Got a new book I'm really into. Maybe we can swap some recommendations? Your weather app might not beat mine, but I bet you can't say you've tried every coffee at that new place I heard about!",
+      "reply_to_message_id": "1582271310891978865",
+      "timestamp": "2026-12-15T05:39:00.925546+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
       "reactions": []
     }
   ]
