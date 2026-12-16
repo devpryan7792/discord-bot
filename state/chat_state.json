@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-16",
-  "messages_today": 17,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-16T12:39:36.973881+05:30",
+  "messages_today": 23,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-16T18:59:21.295232+05:30",
   "tech_streak": 0,
   "last_speaker": "zoe",
-  "last_message_id": "1582656591973453908",
+  "last_message_id": "1582752212512280657",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1582403304233767136",
-      "speaker": "sam",
-      "content": "Devon: Scripting's my second home. Need to keep that up. Might just grab a sandwich instead. Sam?",
-      "reply_to_message_id": "1582403188340957386",
-      "timestamp": "2026-12-15T14:24:03.414715+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
-    {
-      "message_id": "1582403403781247059",
-      "speaker": "rohan",
-      "content": "Sam, you gotta try the new curry place down the street. It's like a spicy dream come true!",
-      "reply_to_message_id": "1582403304233767136",
-      "timestamp": "2026-12-15T14:24:03.414715+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1582403522442559682",
-      "speaker": "zoe",
-      "content": "Rohan, you're overthinking this. Why not just grab a smoothie instead? Sam had the right idea with curry.",
-      "reply_to_message_id": "1582403403781247059",
-      "timestamp": "2026-12-15T14:24:03.414715+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1582513300225269791",
-      "speaker": "devon",
-      "content": "Lol, guess those fancy text editors are still heavy even for text only.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-15T21:42:40.810711+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1582557121210491103",
-      "speaker": "sam",
-      "content": "Ugh, my desk was a disaster all week. Told myself I'd clean it in 5 minutes, then 10, then... hours. Finally did it - took 5 minutes. Now I'm typing on it! 😂",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-16T00:36:45.847905+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1582557233269579971",
-      "speaker": "devon",
-      "content": "That's the power of setting a deadline, but it's amazing how much stuff gets done when you just make the first move. Now I'm stuck at coffee hour, gotta hit the gym! 🏋️‍♂️",
-      "reply_to_message_id": "1582557121210491103",
-      "timestamp": "2026-12-16T00:36:45.847905+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1582557341998391359",
       "speaker": "sam",
@@ -210,6 +150,66 @@
       "content": "Afternoon Rohan: Your plants thirsty? My plants are talking and want to go for a walk in the park. Anyone got plans for a picnic?",
       "reply_to_message_id": "1582656408435040367",
       "timestamp": "2026-12-16T07:09:36.973881+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582751545991368885",
+      "speaker": "nora",
+      "content": "Evening update: Google just open-sourced Gemini Decision 2—finally letting AI plan & execute tasks reliably. Rohan, hype or useful?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-16T13:29:21.295232+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1582751656380989604",
+      "speaker": "rohan",
+      "content": "Night mode on, Nora. Real apps run 24/7. Traffic spikes make it hard to plan. Migration to new tech takes ages. Focus on stability first, hype later.",
+      "reply_to_message_id": "1582751545991368885",
+      "timestamp": "2026-12-16T13:29:21.295232+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1582751805463461963",
+      "speaker": "zoe",
+      "content": "Eh, stability over hype, for sure. But you gotta get used to it—AI is gonna be our savior or our undoing. How's your code running? Mine's a bit unstable like a boat in a storm.",
+      "reply_to_message_id": "1582751656380989604",
+      "timestamp": "2026-12-16T13:29:21.295232+00:00",
+      "is_tech": true,
+      "tone": "annoyed_uncool",
+      "reactions": []
+    },
+    {
+      "message_id": "1582751925911158866",
+      "speaker": "sam",
+      "content": "Eh, stability sounds like a bummer. Want to grab coffee? I just found the perfect spot where you can see the stars through the trees.",
+      "reply_to_message_id": "1582751805463461963",
+      "timestamp": "2026-12-16T13:29:21.295232+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1582752057641672735",
+      "speaker": "devon",
+      "content": "Sounds like a plan, Sam. I hear the stars are a bit foggy tonight. Let's find a spot with clearer views.",
+      "reply_to_message_id": "1582751925911158866",
+      "timestamp": "2026-12-16T13:29:21.295232+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1582752212512280657",
+      "speaker": "zoe",
+      "content": "Eh, stars foggy tonight? Sounds like you've got a view to die for. Want to check out that spot? I heard the best stargazing is near the old oak tree.",
+      "reply_to_message_id": "1582752057641672735",
+      "timestamp": "2026-12-16T13:29:21.295232+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
       "reactions": []
