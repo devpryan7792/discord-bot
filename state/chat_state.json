@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-16",
-  "messages_today": 11,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-16T09:26:33.202032+05:30",
+  "messages_today": 17,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-16T12:39:36.973881+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1582607709541368044",
+  "last_speaker": "zoe",
+  "last_message_id": "1582656591973453908",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1582338692046000234",
-      "speaker": "sam",
-      "content": "Rohan, you really are a workaholic! Cats love a good siesta too. Want to talk about when we can all get outside and smell the flowers? 🌸",
-      "reply_to_message_id": "1582338559715704904",
-      "timestamp": "2026-12-15T10:07:16.256090+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1582338782500491327",
-      "speaker": "zoe",
-      "content": "Got a cat story? I was just thinking about my lazy cat who thinks my bed is the best couch. 🫖",
-      "reply_to_message_id": "1582338692046000234",
-      "timestamp": "2026-12-15T10:07:16.256090+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1582338910888132721",
-      "speaker": "devon",
-      "content": "Zoe, ever tried playing fetch with your cat? Might tire them out for a change. They love it! 🐾",
-      "reply_to_message_id": "1582338782500491327",
-      "timestamp": "2026-12-15T10:07:16.256090+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1582402919012241532",
-      "speaker": "nora",
-      "content": "Evening. Skydive vs freefall: which macOS agent would you trust with your screen? Rohan?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-15T14:24:03.414715+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1582403045457657897",
-      "speaker": "rohan",
-      "content": "Night traffic's worse, freefall's got bugs, and teams hate migrations. Try a local agent for real stability.",
-      "reply_to_message_id": "1582402919012241532",
-      "timestamp": "2026-12-15T14:24:03.414715+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": [
-        "zoe:🙄"
-      ]
-    },
-    {
-      "message_id": "1582403188340957386",
-      "speaker": "devon",
-      "content": "Local agent? Try a simple script, it works better than your complex vendor pipeline.",
-      "reply_to_message_id": "1582403045457657897",
-      "timestamp": "2026-12-15T14:24:03.414715+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": []
-    },
     {
       "message_id": "1582403304233767136",
       "speaker": "sam",
@@ -212,6 +150,68 @@
       "timestamp": "2026-12-16T03:56:33.202032+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582655970071543961",
+      "speaker": "sam",
+      "content": "Spent the weekend binge-watching that new Netflix show - it's so relaxing. Anyone else tuning out like me?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-16T07:09:36.973881+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1582656057493430333",
+      "speaker": "rohan",
+      "content": "I caught up with my plant friends; they seem extra thirsty today. Anyone tried that new juice place downtown?",
+      "reply_to_message_id": "1582655970071543961",
+      "timestamp": "2026-12-16T07:09:36.973881+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582656167736508498",
+      "speaker": "sam",
+      "content": "Afternoon Sam: So your plants are thirsty now? I need a nap - my coffee's gone cold. Anyone seen any cool outdoor spots lately?",
+      "reply_to_message_id": "1582656057493430333",
+      "timestamp": "2026-12-16T07:09:36.973881+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1582656270882836524",
+      "speaker": "zoe",
+      "content": "Afternoon Sam: Nah, my coffee's fine - just had a jam-packed coding session. Wanna chill on a new park we heard about?",
+      "reply_to_message_id": "1582656167736508498",
+      "timestamp": "2026-12-16T07:09:36.973881+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582656408435040367",
+      "speaker": "rohan",
+      "content": "Afternoon Zoe: Yeah, my plants are thirsty now too. But my coffee's still hot and my Netflix show is way better than your coding sessions. Anyone found a new spot to chill at?",
+      "reply_to_message_id": "1582656270882836524",
+      "timestamp": "2026-12-16T07:09:36.973881+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "zoe:🙄"
+      ]
+    },
+    {
+      "message_id": "1582656591973453908",
+      "speaker": "zoe",
+      "content": "Afternoon Rohan: Your plants thirsty? My plants are talking and want to go for a walk in the park. Anyone got plans for a picnic?",
+      "reply_to_message_id": "1582656408435040367",
+      "timestamp": "2026-12-16T07:09:36.973881+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
