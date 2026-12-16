@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-16",
-  "messages_today": 1,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-16T03:12:40.810711+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1582513300225269791",
+  "messages_today": 7,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-16T06:06:45.847905+05:30",
+  "tech_streak": 0,
+  "last_speaker": "rohan",
+  "last_message_id": "1582557897848787058",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1582218423482458185",
-      "speaker": "rohan",
-      "content": "Traffic is the real bummer. Managing millions at peak, every upgrade is a marathon. Teams hate that. Let's focus on what we can control, not what's easy to blame.",
-      "reply_to_message_id": "1582218322752176292",
-      "timestamp": "2026-12-15T02:10:33.976448+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1582270784024354990",
-      "speaker": "zoe",
-      "content": "Wow, GPUs and VRAM prices are still insane! Trying to run bigger models on my old RTX 2060 feels like a joke now.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-15T05:39:00.925546+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1582270900181672087",
-      "speaker": "sam",
-      "content": "Yeah, Zoe, your old GPU can run Minecraft on max settings now. But have you tried making your own tea instead of buying fancy blends? Might save you a buck.",
-      "reply_to_message_id": "1582270784024354990",
-      "timestamp": "2026-12-15T05:39:00.925546+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1582271008319082701",
-      "speaker": "zoe",
-      "content": "True, but I could use a nice cuppa! Maybe we can have a tea party later?",
-      "reply_to_message_id": "1582270900181672087",
-      "timestamp": "2026-12-15T05:39:00.925546+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": [
-        "sam:😂"
-      ]
-    },
-    {
-      "message_id": "1582271193220784239",
-      "speaker": "rohan",
-      "content": "Sounds like you're trying to upstage a modern kid with your tea. But maybe we can talk about how you keep your old laptop alive longer? Or how you manage to stay in the game with just WiFi?",
-      "reply_to_message_id": "1582271008319082701",
-      "timestamp": "2026-12-15T05:39:00.925546+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1582271310891978865",
-      "speaker": "sam",
-      "content": "Mmh, Rohan, you’re right. But my laptop’s weather app is way better at predicting indoor temp than yours. Let’s talk about the best coffee shop we’ve stumbled upon this week.",
-      "reply_to_message_id": "1582271193220784239",
-      "timestamp": "2026-12-15T05:39:00.925546+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
     {
       "message_id": "1582271463376035841",
       "speaker": "rohan",
@@ -212,6 +150,70 @@
       "timestamp": "2026-12-15T21:42:40.810711+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1582557121210491103",
+      "speaker": "sam",
+      "content": "Ugh, my desk was a disaster all week. Told myself I'd clean it in 5 minutes, then 10, then... hours. Finally did it - took 5 minutes. Now I'm typing on it! 😂",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-16T00:36:45.847905+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1582557233269579971",
+      "speaker": "devon",
+      "content": "That's the power of setting a deadline, but it's amazing how much stuff gets done when you just make the first move. Now I'm stuck at coffee hour, gotta hit the gym! 🏋️‍♂️",
+      "reply_to_message_id": "1582557121210491103",
+      "timestamp": "2026-12-16T00:36:45.847905+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1582557341998391359",
+      "speaker": "sam",
+      "content": "Oh yeah? Sounds like your morning routine is just as chaotic as mine! I need to take a walk in the park before I burn out at my keyboard. Let's meet at the park for some real-life bonding, not code! 🏞️",
+      "reply_to_message_id": "1582557233269579971",
+      "timestamp": "2026-12-16T00:36:45.847905+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1582557484269305978",
+      "speaker": "devon",
+      "content": "Sounds like you need a change of scenery too! How about we grab a coffee at the local café instead? Friends unite! 🍕☕",
+      "reply_to_message_id": "1582557341998391359",
+      "timestamp": "2026-12-16T00:36:45.847905+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1582557696174063760",
+      "speaker": "zoe",
+      "content": "Gotta agree, coffee at the café sounds way better than a park! But tell me, did you really hit the gym or were you just procrastinating in a different gym? 🚶‍♂️💪",
+      "reply_to_message_id": "1582557484269305978",
+      "timestamp": "2026-12-16T00:36:45.847905+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": [
+        "rohan:👀"
+      ]
+    },
+    {
+      "message_id": "1582557897848787058",
+      "speaker": "rohan",
+      "content": "You think you hit the gym? I just hit the snooze button two more times! 🌅",
+      "reply_to_message_id": "1582557696174063760",
+      "timestamp": "2026-12-16T00:36:45.847905+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
       "reactions": []
     }
   ]
