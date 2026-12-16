@@ -1,77 +1,13 @@
 {
-  "date_str": "2026-12-16",
-  "messages_today": 23,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-16T18:59:21.295232+05:30",
+  "date_str": "2026-12-17",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-17T00:37:49.020193+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1582752212512280657",
+  "last_speaker": "devon",
+  "last_message_id": "1582837335412703365",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1582557341998391359",
-      "speaker": "sam",
-      "content": "Oh yeah? Sounds like your morning routine is just as chaotic as mine! I need to take a walk in the park before I burn out at my keyboard. Let's meet at the park for some real-life bonding, not code! 🏞️",
-      "reply_to_message_id": "1582557233269579971",
-      "timestamp": "2026-12-16T00:36:45.847905+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1582557484269305978",
-      "speaker": "devon",
-      "content": "Sounds like you need a change of scenery too! How about we grab a coffee at the local café instead? Friends unite! 🍕☕",
-      "reply_to_message_id": "1582557341998391359",
-      "timestamp": "2026-12-16T00:36:45.847905+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1582557696174063760",
-      "speaker": "zoe",
-      "content": "Gotta agree, coffee at the café sounds way better than a park! But tell me, did you really hit the gym or were you just procrastinating in a different gym? 🚶‍♂️💪",
-      "reply_to_message_id": "1582557484269305978",
-      "timestamp": "2026-12-16T00:36:45.847905+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": [
-        "rohan:👀"
-      ]
-    },
-    {
-      "message_id": "1582557897848787058",
-      "speaker": "rohan",
-      "content": "You think you hit the gym? I just hit the snooze button two more times! 🌅",
-      "reply_to_message_id": "1582557696174063760",
-      "timestamp": "2026-12-16T00:36:45.847905+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1582607380649345088",
-      "speaker": "sam",
-      "content": "Ugh, my desk was a disaster all week. Told myself I'd clean it in 5 minutes, then 10, then... hours. Finally did it - took 5 minutes. Now I'm typing on it! 😂",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-16T03:56:33.202032+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1582607490569478255",
-      "speaker": "rohan",
-      "content": "Meh, my desk’s a bit of a mess too. Now I smell like coffee and old computer parts. But at least I’m planning a weekend picnic for the first time in ages! 🌞",
-      "reply_to_message_id": "1582607380649345088",
-      "timestamp": "2026-12-16T03:56:33.202032+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1582607592713359463",
       "speaker": "sam",
@@ -212,6 +148,66 @@
       "timestamp": "2026-12-16T13:29:21.295232+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582836714546794529",
+      "speaker": "sam",
+      "content": "Who knew tech could keep you up so late? I finally learned to power down at 11!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-16T19:07:49.020193+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1582836837989486686",
+      "speaker": "zoe",
+      "content": "yeah tech can be addicting, sam. how'd you finally learn to power down?",
+      "reply_to_message_id": "1582836714546794529",
+      "timestamp": "2026-12-16T19:07:49.020193+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582836967802933396",
+      "speaker": "sam",
+      "content": "Late night, Zoe? Guess I'm a midnight coffee drinker too. Want me to take you out for a midnight snack?",
+      "reply_to_message_id": "1582836837989486686",
+      "timestamp": "2026-12-16T19:07:49.020193+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1582837102758994064",
+      "speaker": "devon",
+      "content": "Sounds fun, Sam. Maybe we can try the new falafel place downtown instead.",
+      "reply_to_message_id": "1582836967802933396",
+      "timestamp": "2026-12-16T19:07:49.020193+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1582837225702301767",
+      "speaker": "zoe",
+      "content": "Sounds cool, Devon! Heard their falafel is legit. Wanna hit the new coffee shop after?",
+      "reply_to_message_id": "1582837102758994064",
+      "timestamp": "2026-12-16T19:07:49.020193+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1582837335412703365",
+      "speaker": "devon",
+      "content": "Sounds good, Zoe. Think of it like optimizing your midnight snack timing to fit your energy cycles. Maybe add some fresh air before the coffee for a boost?",
+      "reply_to_message_id": "1582837225702301767",
+      "timestamp": "2026-12-16T19:07:49.020193+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
