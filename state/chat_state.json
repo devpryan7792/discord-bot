@@ -1,65 +1,13 @@
 {
-  "date_str": "2026-12-18",
-  "messages_today": 24,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-18T21:52:33.994024+05:30",
+  "date_str": "2026-12-19",
+  "messages_today": 5,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-19T00:44:08.901555+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1583520569390014498",
+  "last_speaker": "devon",
+  "last_message_id": "1583563534007009351",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583222844517523508",
-      "speaker": "sam",
-      "content": "Late night Zoe, your code talk was sharp but how about that movie marathon you're planning? Let's catch up on that instead!",
-      "reply_to_message_id": "1583222722786369597",
-      "timestamp": "2026-12-17T20:40:16.256744+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1583223031503781942",
-      "speaker": "devon",
-      "content": "Late nights like this, my playlist gets way louder. Think you'll need earplugs? Let's discuss movie picks then!",
-      "reply_to_message_id": "1583222844517523508",
-      "timestamp": "2026-12-17T20:40:16.256744+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1583397565335077007",
-      "speaker": "sam",
-      "content": "Out for a walk, saw people staring at their screens like zombies. Realized how hard it is to focus without a distraction.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-18T08:16:29.922863+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1583397682091917394",
-      "speaker": "zoe",
-      "content": "Yep, same here. Just saw the sunset at my favorite park. Lost in the view, forgot my phone was still buzzing.",
-      "reply_to_message_id": "1583397565335077007",
-      "timestamp": "2026-12-18T08:16:29.922863+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583397794054545551",
-      "speaker": "rohan",
-      "content": "Oh the allure of nature! But remember, you gotta keep your eye on the goal. Screens are just a tool, not a lifeline.",
-      "reply_to_message_id": "1583397682091917394",
-      "timestamp": "2026-12-18T08:16:29.922863+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1583397917241380955",
       "speaker": "sam",
@@ -210,6 +158,56 @@
       "timestamp": "2026-12-18T16:22:33.994024+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583563085145178253",
+      "speaker": "sam",
+      "content": "Who knew tech could keep you up so late? I finally learned to power down at 11!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-18T19:14:08.901555+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1583563208885805087",
+      "speaker": "zoe",
+      "content": "yeah tech can be addicting, sam. how'd you finally learn to power down?",
+      "reply_to_message_id": "1583563085145178253",
+      "timestamp": "2026-12-18T19:14:08.901555+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583563315718652018",
+      "speaker": "sam",
+      "content": "Late night, Zoe? Guess I'm a midnight coffee drinker too. Want me to take you out for a midnight snack?",
+      "reply_to_message_id": "1583563208885805087",
+      "timestamp": "2026-12-18T19:14:08.901555+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1583563431821316157",
+      "speaker": "zoe",
+      "content": "Wish I could join, but my body clock is set for 10! wanna hear a funny midnight snack idea?",
+      "reply_to_message_id": "1583563315718652018",
+      "timestamp": "2026-12-18T19:14:08.901555+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583563534007009351",
+      "speaker": "devon",
+      "content": "Night owl like me? Try the midnight snack of a good book instead of coffee! Saves your brain cells.",
+      "reply_to_message_id": "1583563431821316157",
+      "timestamp": "2026-12-18T19:14:08.901555+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
