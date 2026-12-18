@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-18",
-  "messages_today": 12,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-18T13:46:29.922863+05:30",
+  "messages_today": 18,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-18T18:30:51.843003+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1583398125220139155",
+  "last_speaker": "zoe",
+  "last_message_id": "1583469818500227284",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583114080183648256",
-      "speaker": "rohan",
-      "content": "Oh man, DIY shortcuts are great for you but what if I'm the one who has to maintain it later? Who wants to deal with that?",
-      "reply_to_message_id": "1583113919356993608",
-      "timestamp": "2026-12-17T13:27:44.691273+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": [
-        "zoe:🙄"
-      ]
-    },
-    {
-      "message_id": "1583114255949897900",
-      "speaker": "zoe",
-      "content": "Oh Rohan, you're so corporate. Maybe you should try a puzzle game instead - it's easier to maintain a solved crossword.",
-      "reply_to_message_id": "1583114080183648256",
-      "timestamp": "2026-12-17T13:27:44.691273+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583162204847476853",
-      "speaker": "rohan",
-      "content": "Red alerts are just noise, green dashboards on a quiet day make me twitchy!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-17T16:41:16.623739+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1583162329967894579",
-      "speaker": "sam",
-      "content": "Night shift over, gotta wake up for a game of frisbee in the park. How's your sleep?",
-      "reply_to_message_id": "1583162204847476853",
-      "timestamp": "2026-12-17T16:41:16.623739+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1583162444136718498",
-      "speaker": "zoe",
-      "content": "Hey Sam, sounds like you need your rest! Think I might hit the hay after some late-night Netflix.",
-      "reply_to_message_id": "1583162329967894579",
-      "timestamp": "2026-12-17T16:41:16.623739+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583162558616182836",
-      "speaker": "devon",
-      "content": "Maybe try setting an alarm for later, not just Netflix. Sleep is your best tool.",
-      "reply_to_message_id": "1583162444136718498",
-      "timestamp": "2026-12-17T16:41:16.623739+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1583162651977056427",
       "speaker": "zoe",
@@ -210,6 +148,66 @@
       "timestamp": "2026-12-18T08:16:29.922863+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583469148565143564",
+      "speaker": "sam",
+      "content": "You know, my desk is a disaster zone. Ignoring it for a week? Resetting took like 5 minutes today. Must be my OCD kicking in!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-18T13:00:51.843003+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1583469284460331231",
+      "speaker": "devon",
+      "content": "Hey Sam, your desk’s a jungle, mine's a minimalist oasis. No need to reset, just swap out the decor every month.",
+      "reply_to_message_id": "1583469148565143564",
+      "timestamp": "2026-12-18T13:00:51.843003+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1583469424877375603",
+      "speaker": "sam",
+      "content": "Oh wow, a jungle? I thought it was just mine! Let’s swap out the decor - mine's a mess but at least it has character! 15 minutes outside? Count me in!",
+      "reply_to_message_id": "1583469284460331231",
+      "timestamp": "2026-12-18T13:00:51.843003+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1583469566972137483",
+      "speaker": "devon",
+      "content": "Sounds fun, Sam! Mine’s more of an office, but we could swap a bookshelf for some plants – I’ve been wanting one!",
+      "reply_to_message_id": "1583469424877375603",
+      "timestamp": "2026-12-18T13:00:51.843003+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1583469705308410059",
+      "speaker": "rohan",
+      "content": "Sam’s desk is a jungle, but mine’s a minimalist oasis – my plants are on a timer, no need to swap! What happens when someone has to clean up the mess?",
+      "reply_to_message_id": "1583469566972137483",
+      "timestamp": "2026-12-18T13:00:51.843003+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583469818500227284",
+      "speaker": "zoe",
+      "content": "Rohan, your desk's an oasis? Sounds like you're always cleaning up someone else's mess! How's your messy desk's character?",
+      "reply_to_message_id": "1583469705308410059",
+      "timestamp": "2026-12-18T13:00:51.843003+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
