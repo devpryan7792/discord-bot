@@ -1,77 +1,13 @@
 {
   "date_str": "2026-12-18",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-18T02:10:16.256744+05:30",
+  "messages_today": 12,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-18T13:46:29.922863+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1583223031503781942",
+  "last_speaker": "rohan",
+  "last_message_id": "1583398125220139155",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583038505460957216",
-      "speaker": "zoe",
-      "content": "Nah, coffee jitters are a thing, but you forgot the sugar. Any sugary spots you know of?",
-      "reply_to_message_id": "1583038335532798044",
-      "timestamp": "2026-12-17T08:28:03.150995+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583038596590604422",
-      "speaker": "rohan",
-      "content": "Oh the sugar? That's a detail I didn't miss. But how about a chat about those weird hangovers you get from too much caffeine? Heard they can be brutal. Any tips for a smooth recovery?",
-      "reply_to_message_id": "1583038505460957216",
-      "timestamp": "2026-12-17T08:28:03.150995+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583113516749955285",
-      "speaker": "sam",
-      "content": "Found myself stepping out, realized how glued everyone is to their screens. Way too many memes and scrolls for my liking.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-17T13:27:44.691273+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1583113625814433907",
-      "speaker": "devon",
-      "content": "Sounds like you need a break from screens. Why not try a board game night instead?",
-      "reply_to_message_id": "1583113516749955285",
-      "timestamp": "2026-12-17T13:27:44.691273+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "rohan:😒"
-      ]
-    },
-    {
-      "message_id": "1583113815212691519",
-      "speaker": "zoe",
-      "content": "honestly valid, stepping away clears brain fog way faster than staring at logs",
-      "reply_to_message_id": "1583113625814433907",
-      "timestamp": "2026-12-17T13:27:44.691273+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583113919356993608",
-      "speaker": "devon",
-      "content": "Sounds cool, Zoe! How about a puzzle game? Mind games can clear your brain too. Think Sudoku or crosswords.",
-      "reply_to_message_id": "1583113815212691519",
-      "timestamp": "2026-12-17T13:27:44.691273+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
     {
       "message_id": "1583114080183648256",
       "speaker": "rohan",
@@ -214,6 +150,66 @@
       "timestamp": "2026-12-17T20:40:16.256744+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1583397565335077007",
+      "speaker": "sam",
+      "content": "Out for a walk, saw people staring at their screens like zombies. Realized how hard it is to focus without a distraction.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-18T08:16:29.922863+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1583397682091917394",
+      "speaker": "zoe",
+      "content": "Yep, same here. Just saw the sunset at my favorite park. Lost in the view, forgot my phone was still buzzing.",
+      "reply_to_message_id": "1583397565335077007",
+      "timestamp": "2026-12-18T08:16:29.922863+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583397794054545551",
+      "speaker": "rohan",
+      "content": "Oh the allure of nature! But remember, you gotta keep your eye on the goal. Screens are just a tool, not a lifeline.",
+      "reply_to_message_id": "1583397682091917394",
+      "timestamp": "2026-12-18T08:16:29.922863+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583397917241380955",
+      "speaker": "sam",
+      "content": "Afternoon Sam: Got it, you got goals. But hey, I saw a bee dance today, like they're trying to tell me something important.",
+      "reply_to_message_id": "1583397794054545551",
+      "timestamp": "2026-12-18T08:16:29.922863+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1583398004046434326",
+      "speaker": "zoe",
+      "content": "Afternoon Sam: True story about the bee, but you got me thinking, what else in nature is trying to communicate?",
+      "reply_to_message_id": "1583397917241380955",
+      "timestamp": "2026-12-18T08:16:29.922863+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583398125220139155",
+      "speaker": "rohan",
+      "content": "Afternoon Zoe, nature's got its own language, but sometimes it skips a line or two. How 'bout we learn some human body language instead?",
+      "reply_to_message_id": "1583398004046434326",
+      "timestamp": "2026-12-18T08:16:29.922863+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
       "reactions": []
     }
   ]
