@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-19",
-  "messages_today": 11,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-19T13:26:11.357312+05:30",
+  "messages_today": 17,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-19T18:00:54.917631+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1583755486572847227",
+  "last_speaker": "rohan",
+  "last_message_id": "1583824481401573428",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583469566972137483",
-      "speaker": "devon",
-      "content": "Sounds fun, Sam! Mine’s more of an office, but we could swap a bookshelf for some plants – I’ve been wanting one!",
-      "reply_to_message_id": "1583469424877375603",
-      "timestamp": "2026-12-18T13:00:51.843003+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1583469705308410059",
-      "speaker": "rohan",
-      "content": "Sam’s desk is a jungle, but mine’s a minimalist oasis – my plants are on a timer, no need to swap! What happens when someone has to clean up the mess?",
-      "reply_to_message_id": "1583469566972137483",
-      "timestamp": "2026-12-18T13:00:51.843003+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583469818500227284",
-      "speaker": "zoe",
-      "content": "Rohan, your desk's an oasis? Sounds like you're always cleaning up someone else's mess! How's your messy desk's character?",
-      "reply_to_message_id": "1583469705308410059",
-      "timestamp": "2026-12-18T13:00:51.843003+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583519897030492307",
-      "speaker": "nora",
-      "content": "Just read about VAUR's new AI package for Arch users – hype or legit?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-18T16:22:33.994024+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1583520019608899625",
-      "speaker": "rohan",
-      "content": "Yeah, AI hype but major traffic impacts. I'd ask how they handle peak load – it's not always smooth sailing for these new features.",
-      "reply_to_message_id": "1583519897030492307",
-      "timestamp": "2026-12-18T16:22:33.994024+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1583520156343337093",
-      "speaker": "sam",
-      "content": "Rohan, your standup humor is spot on. But what’s the best time to hit the gym for a real sweat session? I hear morning’s good, but what about the evening? 😎💪",
-      "reply_to_message_id": "1583520019608899625",
-      "timestamp": "2026-12-18T16:22:33.994024+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
     {
       "message_id": "1583520243693912238",
       "speaker": "devon",
@@ -208,6 +148,66 @@
       "timestamp": "2026-12-19T07:56:11.357312+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1583823977812332606",
+      "speaker": "devon",
+      "content": "Yeah, it's like every new app needs its own login and cloud backup. Waste of time and resources.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-19T12:30:54.917631+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1583824076638654668",
+      "speaker": "rohan",
+      "content": "So much easier to just outsource login and backup to a trusted service. Guess what happens when you have to fix it yourself.",
+      "reply_to_message_id": "1583823977812332606",
+      "timestamp": "2026-12-19T12:30:54.917631+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": []
+    },
+    {
+      "message_id": "1583824194360188929",
+      "speaker": "sam",
+      "content": "Rohan, sometimes outsourcing to a trusted service is like leaving your dirty laundry in a public bin. Let's talk about coffee instead. What's your favorite blend?",
+      "reply_to_message_id": "1583824076638654668",
+      "timestamp": "2026-12-19T12:30:54.917631+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1583824281689653249",
+      "speaker": "zoe",
+      "content": "Sounds legit, Sam. Ever tried a latte with a twist of orange? Refreshing!",
+      "reply_to_message_id": "1583824194360188929",
+      "timestamp": "2026-12-19T12:30:54.917631+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583824382449553509",
+      "speaker": "devon",
+      "content": "Sounds intriguing, Zoe! Ever tried mixing in some cinnamon with your latte? It’s a simple tweak that could change the flavor game.",
+      "reply_to_message_id": "1583824281689653249",
+      "timestamp": "2026-12-19T12:30:54.917631+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1583824481401573428",
+      "speaker": "rohan",
+      "content": "Devon, DIY shortcuts are great but what happens when you need someone else to fix it? That's where outsourcing is key! But I hear you've got a legit shortcut for latte flavors. Any secrets?",
+      "reply_to_message_id": "1583824382449553509",
+      "timestamp": "2026-12-19T12:30:54.917631+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
       "reactions": []
     }
   ]
