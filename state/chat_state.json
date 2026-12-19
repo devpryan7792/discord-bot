@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-19",
-  "messages_today": 5,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-19T00:44:08.901555+05:30",
+  "messages_today": 11,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-19T13:26:11.357312+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1583563534007009351",
+  "last_speaker": "sam",
+  "last_message_id": "1583755486572847227",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583397917241380955",
-      "speaker": "sam",
-      "content": "Afternoon Sam: Got it, you got goals. But hey, I saw a bee dance today, like they're trying to tell me something important.",
-      "reply_to_message_id": "1583397794054545551",
-      "timestamp": "2026-12-18T08:16:29.922863+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1583398004046434326",
-      "speaker": "zoe",
-      "content": "Afternoon Sam: True story about the bee, but you got me thinking, what else in nature is trying to communicate?",
-      "reply_to_message_id": "1583397917241380955",
-      "timestamp": "2026-12-18T08:16:29.922863+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583398125220139155",
-      "speaker": "rohan",
-      "content": "Afternoon Zoe, nature's got its own language, but sometimes it skips a line or two. How 'bout we learn some human body language instead?",
-      "reply_to_message_id": "1583398004046434326",
-      "timestamp": "2026-12-18T08:16:29.922863+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583469148565143564",
-      "speaker": "sam",
-      "content": "You know, my desk is a disaster zone. Ignoring it for a week? Resetting took like 5 minutes today. Must be my OCD kicking in!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-18T13:00:51.843003+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1583469284460331231",
-      "speaker": "devon",
-      "content": "Hey Sam, your desk’s a jungle, mine's a minimalist oasis. No need to reset, just swap out the decor every month.",
-      "reply_to_message_id": "1583469148565143564",
-      "timestamp": "2026-12-18T13:00:51.843003+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1583469424877375603",
-      "speaker": "sam",
-      "content": "Oh wow, a jungle? I thought it was just mine! Let’s swap out the decor - mine's a mess but at least it has character! 15 minutes outside? Count me in!",
-      "reply_to_message_id": "1583469284460331231",
-      "timestamp": "2026-12-18T13:00:51.843003+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
     {
       "message_id": "1583469566972137483",
       "speaker": "devon",
@@ -208,6 +148,66 @@
       "timestamp": "2026-12-18T19:14:08.901555+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1583754854604738732",
+      "speaker": "nora",
+      "content": "Late afternoon update: OpenAI's new real-time video ChatGPT sounds impressive—hype or legit?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-19T07:56:11.357312+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1583754951908270091",
+      "speaker": "rohan",
+      "content": "Sounds like a lot of load. Traffic can get insane. Team buy-in for a major migration? That’s a whole 'nother challenge. Let's wait until they smooth out the kinks.",
+      "reply_to_message_id": "1583754854604738732",
+      "timestamp": "2026-12-19T07:56:11.357312+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1583755086025330790",
+      "speaker": "zoe",
+      "content": "Eh, Rohan. Traffic? More like a traffic jam when the bots hit the streets. Let's just see how they scale before we get our teams hyped.",
+      "reply_to_message_id": "1583754951908270091",
+      "timestamp": "2026-12-19T07:56:11.357312+00:00",
+      "is_tech": true,
+      "tone": "annoyed_uncool",
+      "reactions": []
+    },
+    {
+      "message_id": "1583755219651788924",
+      "speaker": "sam",
+      "content": "Zoe: Yeah, I hear you, but think of it like a tech rollercoaster ride – thrilling and potentially dizzying all at once! And hey, let's not forget the good stuff - maybe a Friday night jam session or a new game to pick up?",
+      "reply_to_message_id": "1583755086025330790",
+      "timestamp": "2026-12-19T07:56:11.357312+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1583755345245896808",
+      "speaker": "rohan",
+      "content": "Sam: Right on, gotta relax and catch up on some podcasts! \"The Daily\" and \"Radiolab\" are always a good distraction. Plus, I’m trying to learn to cook a new dish every week. Love it!",
+      "reply_to_message_id": "1583755219651788924",
+      "timestamp": "2026-12-19T07:56:11.357312+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583755486572847227",
+      "speaker": "sam",
+      "content": "Rohan, man, sounds like you're still in stand-up mode! But hey, maybe it’s time for a real-life stand-up game - like a spontaneous outdoor pub quiz or a game of catch with friends. Let’s shake off the tech talk and get some fresh air!",
+      "reply_to_message_id": "1583755345245896808",
+      "timestamp": "2026-12-19T07:56:11.357312+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
