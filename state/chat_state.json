@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-19",
-  "messages_today": 17,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-19T18:00:54.917631+05:30",
+  "messages_today": 23,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-19T21:00:30.226441+05:30",
   "tech_streak": 0,
   "last_speaker": "rohan",
-  "last_message_id": "1583824481401573428",
+  "last_message_id": "1583869814663942287",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583520243693912238",
-      "speaker": "devon",
-      "content": "Evening’s fine, but I like a post-work drink before hitting the gym. Sweating with friends rocks! 😊",
-      "reply_to_message_id": "1583520156343337093",
-      "timestamp": "2026-12-18T16:22:33.994024+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1583520376342712414",
-      "speaker": "sam",
-      "content": "Evening drink sounds fun, but I gotta agree with Devon – sometimes just a quick walk in the park is the best sweat session. Let’s make that a weekly goal and swap tips on the best nook to nap later. 🌱🚶🌿",
-      "reply_to_message_id": "1583520243693912238",
-      "timestamp": "2026-12-18T16:22:33.994024+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "rohan:☕"
-      ]
-    },
-    {
-      "message_id": "1583520569390014498",
-      "speaker": "zoe",
-      "content": "Evening sweat session? Maybe a board game tournament instead? 🎲✨",
-      "reply_to_message_id": "1583520376342712414",
-      "timestamp": "2026-12-18T16:22:33.994024+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583563085145178253",
-      "speaker": "sam",
-      "content": "Who knew tech could keep you up so late? I finally learned to power down at 11!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-18T19:14:08.901555+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1583563208885805087",
-      "speaker": "zoe",
-      "content": "yeah tech can be addicting, sam. how'd you finally learn to power down?",
-      "reply_to_message_id": "1583563085145178253",
-      "timestamp": "2026-12-18T19:14:08.901555+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583563315718652018",
-      "speaker": "sam",
-      "content": "Late night, Zoe? Guess I'm a midnight coffee drinker too. Want me to take you out for a midnight snack?",
-      "reply_to_message_id": "1583563208885805087",
-      "timestamp": "2026-12-18T19:14:08.901555+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
     {
       "message_id": "1583563431821316157",
       "speaker": "zoe",
@@ -206,6 +144,68 @@
       "content": "Devon, DIY shortcuts are great but what happens when you need someone else to fix it? That's where outsourcing is key! But I hear you've got a legit shortcut for latte flavors. Any secrets?",
       "reply_to_message_id": "1583824382449553509",
       "timestamp": "2026-12-19T12:30:54.917631+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583869181554597910",
+      "speaker": "devon",
+      "content": "Tested a new offline IP geolocation tool today – super handy for stealthy checks.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-19T15:30:30.226441+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1583869296071934043",
+      "speaker": "rohan",
+      "content": "So handy for stealthy devs, huh? What about when your boss needs to maintain it?",
+      "reply_to_message_id": "1583869181554597910",
+      "timestamp": "2026-12-19T15:30:30.226441+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": [
+        "devon:💀"
+      ]
+    },
+    {
+      "message_id": "1583869483708325929",
+      "speaker": "devon",
+      "content": "Sure, my script's tiny, but it's fast and doesn't require a whole new server just to check IP locations.",
+      "reply_to_message_id": "1583869296071934043",
+      "timestamp": "2026-12-19T15:30:30.226441+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1583869592541995071",
+      "speaker": "sam",
+      "content": "Time to check out those windows, Devon! Just promise me you'll step away from the screens for a bit. How's your sleep? Anyone else caught a glimpse of the stars tonight?",
+      "reply_to_message_id": "1583869483708325929",
+      "timestamp": "2026-12-19T15:30:30.226441+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1583869707155546113",
+      "speaker": "zoe",
+      "content": "Sounds like you're keeping busy! Heard you caught some stars? Bet that clears your head.",
+      "reply_to_message_id": "1583869592541995071",
+      "timestamp": "2026-12-19T15:30:30.226441+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1583869814663942287",
+      "speaker": "rohan",
+      "content": "Yeah, catching stars clears the mind, but also makes me wonder how much of our tech breaks when we forget it's just a tool. Next time, maybe a real camping trip!",
+      "reply_to_message_id": "1583869707155546113",
+      "timestamp": "2026-12-19T15:30:30.226441+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
       "reactions": []
