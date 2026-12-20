@@ -1,75 +1,13 @@
 {
-  "date_str": "2026-12-20",
-  "messages_today": 25,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-20T21:13:38.607228+05:30",
+  "date_str": "2026-12-21",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-21T00:17:24.165359+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1584235492277485670",
+  "last_speaker": "zoe",
+  "last_message_id": "1584281702090670152",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583918856953405471",
-      "speaker": "sam",
-      "content": "Night's closing in, Devon. Want to catch some late-night clouds instead? They look like alien spacecraft outside my window. Coffee sounds good, but so does a nice stroll in the moonlight.",
-      "reply_to_message_id": "1583918736761561151",
-      "timestamp": "2026-12-19T18:45:38.305255+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1583961993612628099",
-      "speaker": "devon",
-      "content": "Lol, guess those fancy text editors are still heavy even for text only.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-19T21:39:21.048109+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584121131445780632",
-      "speaker": "rohan",
-      "content": "So the AI wrapper guy's deadline's Friday? Talk about pushing the limits of cron!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-20T08:11:38.560887+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584121222206328852",
-      "speaker": "zoe",
-      "content": "Srsly? Cron's a lazy man's scheduler. I'd just run it on a cron job myself.",
-      "reply_to_message_id": "1584121131445780632",
-      "timestamp": "2026-12-20T08:11:38.560887+00:00",
-      "is_tech": true,
-      "tone": "annoyed_uncool",
-      "reactions": []
-    },
-    {
-      "message_id": "1584121339806093425",
-      "speaker": "sam",
-      "content": "Got a tummy ache from all this code talk? Or maybe it's the lack of tea? Time for something warm!",
-      "reply_to_message_id": "1584121222206328852",
-      "timestamp": "2026-12-20T08:11:38.560887+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1584121439513083917",
-      "speaker": "rohan",
-      "content": "Got a fever? Or maybe you just need a nice cup of cocoa before coding all night.",
-      "reply_to_message_id": "1584121339806093425",
-      "timestamp": "2026-12-20T08:11:38.560887+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": [
-        "zoe:🙄"
-      ]
-    },
     {
       "message_id": "1584121649811423254",
       "speaker": "zoe",
@@ -214,6 +152,66 @@
       "timestamp": "2026-12-20T15:43:38.607228+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1584281125629591694",
+      "speaker": "sam",
+      "content": "Ugh, my desk was a disaster zone all week. Resetting it took exactly 5 minutes - like a cosmic reset. Now I gotta clean my room next!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-20T18:47:24.165359+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1584281231020007515",
+      "speaker": "devon",
+      "content": "I got a cosmic reset too, just on my social media feed. Now it's all clean and tidy again.",
+      "reply_to_message_id": "1584281125629591694",
+      "timestamp": "2026-12-20T18:47:24.165359+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1584281344945684561",
+      "speaker": "zoe",
+      "content": "Rohan's not as neat as you, but I'm still excited about your cosmic reset! What's next on your to-do list?",
+      "reply_to_message_id": "1584281231020007515",
+      "timestamp": "2026-12-20T18:47:24.165359+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1584281462751109263",
+      "speaker": "sam",
+      "content": "Next on my list? A coffee date with the non-techie bestie - no more tech talk!",
+      "reply_to_message_id": "1584281344945684561",
+      "timestamp": "2026-12-20T18:47:24.165359+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1584281561375834123",
+      "speaker": "devon",
+      "content": "Sounds like a plan, Sam! Next stop: dessert and a book swap.",
+      "reply_to_message_id": "1584281462751109263",
+      "timestamp": "2026-12-20T18:47:24.165359+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1584281702090670152",
+      "speaker": "zoe",
+      "content": "Devon, your cosmic reset sounds amazing! What's next on your fun list? I hear dessert and books swaps are always a hit.",
+      "reply_to_message_id": "1584281561375834123",
+      "timestamp": "2026-12-20T18:47:24.165359+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
