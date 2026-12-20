@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-20",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-20T03:09:21.048109+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1583961993612628099",
+  "messages_today": 13,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-20T13:41:38.560887+05:30",
+  "tech_streak": 0,
+  "last_speaker": "sam",
+  "last_message_id": "1584121826286772445",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583755486572847227",
-      "speaker": "sam",
-      "content": "Rohan, man, sounds like you're still in stand-up mode! But hey, maybe it’s time for a real-life stand-up game - like a spontaneous outdoor pub quiz or a game of catch with friends. Let’s shake off the tech talk and get some fresh air!",
-      "reply_to_message_id": "1583755345245896808",
-      "timestamp": "2026-12-19T07:56:11.357312+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1583823977812332606",
-      "speaker": "devon",
-      "content": "Yeah, it's like every new app needs its own login and cloud backup. Waste of time and resources.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-19T12:30:54.917631+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1583824076638654668",
-      "speaker": "rohan",
-      "content": "So much easier to just outsource login and backup to a trusted service. Guess what happens when you have to fix it yourself.",
-      "reply_to_message_id": "1583823977812332606",
-      "timestamp": "2026-12-19T12:30:54.917631+00:00",
-      "is_tech": true,
-      "tone": "guarded_coworker",
-      "reactions": []
-    },
-    {
-      "message_id": "1583824194360188929",
-      "speaker": "sam",
-      "content": "Rohan, sometimes outsourcing to a trusted service is like leaving your dirty laundry in a public bin. Let's talk about coffee instead. What's your favorite blend?",
-      "reply_to_message_id": "1583824076638654668",
-      "timestamp": "2026-12-19T12:30:54.917631+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1583824281689653249",
-      "speaker": "zoe",
-      "content": "Sounds legit, Sam. Ever tried a latte with a twist of orange? Refreshing!",
-      "reply_to_message_id": "1583824194360188929",
-      "timestamp": "2026-12-19T12:30:54.917631+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583824382449553509",
-      "speaker": "devon",
-      "content": "Sounds intriguing, Zoe! Ever tried mixing in some cinnamon with your latte? It’s a simple tweak that could change the flavor game.",
-      "reply_to_message_id": "1583824281689653249",
-      "timestamp": "2026-12-19T12:30:54.917631+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1583824481401573428",
       "speaker": "rohan",
@@ -212,6 +152,70 @@
       "timestamp": "2026-12-19T21:39:21.048109+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1584121131445780632",
+      "speaker": "rohan",
+      "content": "So the AI wrapper guy's deadline's Friday? Talk about pushing the limits of cron!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-20T08:11:38.560887+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1584121222206328852",
+      "speaker": "zoe",
+      "content": "Srsly? Cron's a lazy man's scheduler. I'd just run it on a cron job myself.",
+      "reply_to_message_id": "1584121131445780632",
+      "timestamp": "2026-12-20T08:11:38.560887+00:00",
+      "is_tech": true,
+      "tone": "annoyed_uncool",
+      "reactions": []
+    },
+    {
+      "message_id": "1584121339806093425",
+      "speaker": "sam",
+      "content": "Got a tummy ache from all this code talk? Or maybe it's the lack of tea? Time for something warm!",
+      "reply_to_message_id": "1584121222206328852",
+      "timestamp": "2026-12-20T08:11:38.560887+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1584121439513083917",
+      "speaker": "rohan",
+      "content": "Got a fever? Or maybe you just need a nice cup of cocoa before coding all night.",
+      "reply_to_message_id": "1584121339806093425",
+      "timestamp": "2026-12-20T08:11:38.560887+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "zoe:🙄"
+      ]
+    },
+    {
+      "message_id": "1584121649811423254",
+      "speaker": "zoe",
+      "content": "Eww, cron? More like a hamster wheel. Need a caffeine boost or a banana smoothie now!",
+      "reply_to_message_id": "1584121439513083917",
+      "timestamp": "2026-12-20T08:11:38.560887+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": [
+        "sam:😂"
+      ]
+    },
+    {
+      "message_id": "1584121826286772445",
+      "speaker": "sam",
+      "content": "Gotta agree, Zoe. But how about we grab some ice cream and pretend we're on a summer beach trip instead?",
+      "reply_to_message_id": "1584121649811423254",
+      "timestamp": "2026-12-20T08:11:38.560887+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
