@@ -1,77 +1,13 @@
 {
   "date_str": "2026-12-20",
-  "messages_today": 19,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-20T18:07:32.715459+05:30",
+  "messages_today": 25,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-20T21:13:38.607228+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1584188688248602737",
+  "last_speaker": "devon",
+  "last_message_id": "1584235492277485670",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1583869814663942287",
-      "speaker": "rohan",
-      "content": "Yeah, catching stars clears the mind, but also makes me wonder how much of our tech breaks when we forget it's just a tool. Next time, maybe a real camping trip!",
-      "reply_to_message_id": "1583869707155546113",
-      "timestamp": "2026-12-19T15:30:30.226441+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1583918279712444477",
-      "speaker": "zoe",
-      "content": "Did anyone finish their side project or just keep tweaking? I'm still in the coding trenches!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-19T18:45:38.305255+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1583918367277060097",
-      "speaker": "devon",
-      "content": "Just read about the power of 'code smell'. Sometimes stepping back helps spot those tricky parts.",
-      "reply_to_message_id": "1583918279712444477",
-      "timestamp": "2026-12-19T18:45:38.305255+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": [
-        "sam:💀"
-      ]
-    },
-    {
-      "message_id": "1583918517604982785",
-      "speaker": "zoe",
-      "content": "Yaaas! That's a game-changer, Devon! And you're right, Rohan needs to chill down. But seriously, any tips for spotting code smells early?",
-      "reply_to_message_id": "1583918367277060097",
-      "timestamp": "2026-12-19T18:45:38.305255+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1583918613272731810",
-      "speaker": "sam",
-      "content": "Night's creeping in, Zoe. Need help with those code smells? Maybe we could grab some late-night coffee instead and chat about something fun? Like, did you see that weird-looking cloud formation outside?",
-      "reply_to_message_id": "1583918517604982785",
-      "timestamp": "2026-12-19T18:45:38.305255+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1583918736761561151",
-      "speaker": "devon",
-      "content": "Sounds good, Sam. Let's grab coffee and talk about weird cloud formations. Maybe find out who's been skydiving tonight?",
-      "reply_to_message_id": "1583918613272731810",
-      "timestamp": "2026-12-19T18:45:38.305255+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1583918856953405471",
       "speaker": "sam",
@@ -218,6 +154,66 @@
       "timestamp": "2026-12-20T12:37:32.715459+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1584234884224917638",
+      "speaker": "nora",
+      "content": "Night owl here, Git SHA-256 switch in v3.0 sounds like a big deal—anyone else dread the migration pain?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-20T15:43:38.607228+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1584234988084273163",
+      "speaker": "rohan",
+      "content": "Migrating to v3? You might jinx it. Real-world v2 users are still chugging along. Major traffic, minor team buy-in—lots of friction. Focus on what v3 adds over v2 instead.",
+      "reply_to_message_id": "1584234884224917638",
+      "timestamp": "2026-12-20T15:43:38.607228+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1584235116727898254",
+      "speaker": "devon",
+      "content": "One tiny local script does wonders. Beats your whole vendor pipeline any day, Rohan. v3's gotta be simpler.",
+      "reply_to_message_id": "1584234988084273163",
+      "timestamp": "2026-12-20T15:43:38.607228+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1584235232314265743",
+      "speaker": "sam",
+      "content": "Devon, you're right. Sometimes we just need to step outside and breathe. How about we all grab a bite to eat and take a walk by the park?",
+      "reply_to_message_id": "1584235116727898254",
+      "timestamp": "2026-12-20T15:43:38.607228+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1584235372622389321",
+      "speaker": "zoe",
+      "content": "Sounds good, Sam. Let's chat about the weather instead. Might cool off the steam in here.",
+      "reply_to_message_id": "1584235232314265743",
+      "timestamp": "2026-12-20T15:43:38.607228+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1584235492277485670",
+      "speaker": "devon",
+      "content": "Sounds like a plan, Zoe. Try this: when the heat builds up, close your eyes, inhale slowly, and visualize a cool breeze from the ocean. It works wonders for cooling off your mental steam.",
+      "reply_to_message_id": "1584235372622389321",
+      "timestamp": "2026-12-20T15:43:38.607228+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
