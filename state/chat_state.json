@@ -1,25 +1,13 @@
 {
   "date_str": "2026-12-21",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-21T00:17:24.165359+05:30",
-  "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1584281702090670152",
+  "messages_today": 7,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-21T03:24:32.875158+05:30",
+  "tech_streak": 1,
+  "last_speaker": "devon",
+  "last_message_id": "1584328212404764815",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584121649811423254",
-      "speaker": "zoe",
-      "content": "Eww, cron? More like a hamster wheel. Need a caffeine boost or a banana smoothie now!",
-      "reply_to_message_id": "1584121439513083917",
-      "timestamp": "2026-12-20T08:11:38.560887+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": [
-        "sam:😂"
-      ]
-    },
     {
       "message_id": "1584121826286772445",
       "speaker": "sam",
@@ -212,6 +200,16 @@
       "timestamp": "2026-12-20T18:47:24.165359+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1584328212404764815",
+      "speaker": "devon",
+      "content": "Snagged by a midnight itch, tweaking keyboard macros. Now my hands are all sweaty.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-20T21:54:32.875158+00:00",
+      "is_tech": true,
+      "tone": "casual",
       "reactions": []
     }
   ]
