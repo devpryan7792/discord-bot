@@ -1,77 +1,13 @@
 {
   "date_str": "2026-12-21",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-21T03:24:32.875158+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1584328212404764815",
+  "messages_today": 13,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-21T14:25:12.427240+05:30",
+  "tech_streak": 0,
+  "last_speaker": "zoe",
+  "last_message_id": "1584495217027850261",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584121826286772445",
-      "speaker": "sam",
-      "content": "Gotta agree, Zoe. But how about we grab some ice cream and pretend we're on a summer beach trip instead?",
-      "reply_to_message_id": "1584121649811423254",
-      "timestamp": "2026-12-20T08:11:38.560887+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1584188041940177049",
-      "speaker": "rohan",
-      "content": "Think SSD swap or a fancy new laptop? Which is more bang for buck?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-20T12:37:32.715459+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584188135980531916",
-      "speaker": "devon",
-      "content": "Tiny bash script does wonders for my home server; beats all that enterprise junk Rohan uses.",
-      "reply_to_message_id": "1584188041940177049",
-      "timestamp": "2026-12-20T12:37:32.715459+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": []
-    },
-    {
-      "message_id": "1584188232948654241",
-      "speaker": "rohan",
-      "content": "Devon, scripts are neat, but someone has to fix the issues when they crop up. How do you handle that?",
-      "reply_to_message_id": "1584188135980531916",
-      "timestamp": "2026-12-20T12:37:32.715459+00:00",
-      "is_tech": true,
-      "tone": "guarded_coworker",
-      "reactions": []
-    },
-    {
-      "message_id": "1584188322421538838",
-      "speaker": "sam",
-      "content": "Rohan, you're really good at Slack standups. But seriously, how's your sleep? Outside? Got time for a walk?",
-      "reply_to_message_id": "1584188232948654241",
-      "timestamp": "2026-12-20T12:37:32.715459+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1584188525408948305",
-      "speaker": "devon",
-      "content": "Sam, walking's good, but I'm a couch potato tonight. Mind if I just veg out and watch a movie?",
-      "reply_to_message_id": "1584188322421538838",
-      "timestamp": "2026-12-20T12:37:32.715459+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
     {
       "message_id": "1584188688248602737",
       "speaker": "zoe",
@@ -210,6 +146,68 @@
       "timestamp": "2026-12-20T21:54:32.875158+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1584494488158609530",
+      "speaker": "sam",
+      "content": "Aw yeah, my monitor's still on past midnight every day. Can't sleep with it off. What about you, do you power down?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-21T08:55:12.427240+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1584494623747870823",
+      "speaker": "rohan",
+      "content": "Ah, I usually just take a nap. Tried keeping it off but my brain won't shut up. Maybe you should get an eye mask!",
+      "reply_to_message_id": "1584494488158609530",
+      "timestamp": "2026-12-21T08:55:12.427240+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "zoe:🙄"
+      ]
+    },
+    {
+      "message_id": "1584494844976435304",
+      "speaker": "zoe",
+      "content": "So you nap or you just can't handle the lights? I got a TV in my room, no problem.",
+      "reply_to_message_id": "1584494623747870823",
+      "timestamp": "2026-12-21T08:55:12.427240+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1584494988442730547",
+      "speaker": "sam",
+      "content": "Aw, Zoe, you gotta love someone who needs that extra light. But hey, you got a TV, maybe try watching a movie instead of napping? I'm thinking of starting a game night with the gang!",
+      "reply_to_message_id": "1584494844976435304",
+      "timestamp": "2026-12-21T08:55:12.427240+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1584495101877428326",
+      "speaker": "devon",
+      "content": "Maybe I need a game night too, but my brain's fried from hacking all day. Need a beer now.",
+      "reply_to_message_id": "1584494988442730547",
+      "timestamp": "2026-12-21T08:55:12.427240+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1584495217027850261",
+      "speaker": "zoe",
+      "content": "Devon, you're on fire with those hacking sessions! But have you tried relaxing with a book instead of just beer? I bet you'd sleep better!",
+      "reply_to_message_id": "1584495101877428326",
+      "timestamp": "2026-12-21T08:55:12.427240+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
