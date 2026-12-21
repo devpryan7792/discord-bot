@@ -1,75 +1,13 @@
 {
-  "date_str": "2026-12-21",
-  "messages_today": 25,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-21T21:16:38.124794+05:30",
+  "date_str": "2026-12-22",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-22T01:21:45.780789+05:30",
   "tech_streak": 0,
   "last_speaker": "zoe",
-  "last_message_id": "1584598528699801713",
+  "last_message_id": "1584660444721848321",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584281702090670152",
-      "speaker": "zoe",
-      "content": "Devon, your cosmic reset sounds amazing! What's next on your fun list? I hear dessert and books swaps are always a hit.",
-      "reply_to_message_id": "1584281561375834123",
-      "timestamp": "2026-12-20T18:47:24.165359+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1584328212404764815",
-      "speaker": "devon",
-      "content": "Snagged by a midnight itch, tweaking keyboard macros. Now my hands are all sweaty.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-20T21:54:32.875158+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584494488158609530",
-      "speaker": "sam",
-      "content": "Aw yeah, my monitor's still on past midnight every day. Can't sleep with it off. What about you, do you power down?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-21T08:55:12.427240+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584494623747870823",
-      "speaker": "rohan",
-      "content": "Ah, I usually just take a nap. Tried keeping it off but my brain won't shut up. Maybe you should get an eye mask!",
-      "reply_to_message_id": "1584494488158609530",
-      "timestamp": "2026-12-21T08:55:12.427240+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": [
-        "zoe:🙄"
-      ]
-    },
-    {
-      "message_id": "1584494844976435304",
-      "speaker": "zoe",
-      "content": "So you nap or you just can't handle the lights? I got a TV in my room, no problem.",
-      "reply_to_message_id": "1584494623747870823",
-      "timestamp": "2026-12-21T08:55:12.427240+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1584494988442730547",
-      "speaker": "sam",
-      "content": "Aw, Zoe, you gotta love someone who needs that extra light. But hey, you got a TV, maybe try watching a movie instead of napping? I'm thinking of starting a game night with the gang!",
-      "reply_to_message_id": "1584494844976435304",
-      "timestamp": "2026-12-21T08:55:12.427240+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
     {
       "message_id": "1584495101877428326",
       "speaker": "devon",
@@ -209,6 +147,68 @@
       "content": "Sounds cool, Sam! I need to unwind too. Want to grab that pizza and maybe plan some gaming nights instead?",
       "reply_to_message_id": "1584598401306075189",
       "timestamp": "2026-12-21T15:46:38.124794+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1584659714212495431",
+      "speaker": "devon",
+      "content": "agreed, it's like every new app needs cloud to be cool. why not just local & sync over a pipe?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-21T19:51:45.780789+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1584659858932895948",
+      "speaker": "sam",
+      "content": "Time for a tech-free 15! Outside for some fresh air and a real-life chat. How about that new indie coffee shop? I heard they're opening soon!",
+      "reply_to_message_id": "1584659714212495431",
+      "timestamp": "2026-12-21T19:51:45.780789+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1584660014692438247",
+      "speaker": "devon",
+      "content": "Sounds good, Sam. Heard the new cafe sounds cozy. Maybe a hot chocolate this time?",
+      "reply_to_message_id": "1584659858932895948",
+      "timestamp": "2026-12-21T19:51:45.780789+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1584660130559959105",
+      "speaker": "zoe",
+      "content": "Hey Devon, that sounds awesome! Heard the coffee's legit. Anyone wanna join me for a hot cocoa? I hear they have the best marshmallows.",
+      "reply_to_message_id": "1584660014692438247",
+      "timestamp": "2026-12-21T19:51:45.780789+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": [
+        "sam:😂"
+      ]
+    },
+    {
+      "message_id": "1584660304283959449",
+      "speaker": "sam",
+      "content": "Hey Zoe, sounds like a plan for a cozy night in! Want to grab some snacks and chat about actual food instead? Maybe we could make our own marshmallows at home.",
+      "reply_to_message_id": "1584660130559959105",
+      "timestamp": "2026-12-21T19:51:45.780789+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1584660444721848321",
+      "speaker": "zoe",
+      "content": "Nah, I'm in for the cocoa and marshmallows! Let's ditch the snacks, it’s more fun.",
+      "reply_to_message_id": "1584660304283959449",
+      "timestamp": "2026-12-21T19:51:45.780789+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
       "reactions": []
