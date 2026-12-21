@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-21",
-  "messages_today": 19,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-21T17:37:32.574112+05:30",
+  "messages_today": 25,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-21T21:16:38.124794+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1584543664137445397",
+  "last_speaker": "zoe",
+  "last_message_id": "1584598528699801713",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584235492277485670",
-      "speaker": "devon",
-      "content": "Sounds like a plan, Zoe. Try this: when the heat builds up, close your eyes, inhale slowly, and visualize a cool breeze from the ocean. It works wonders for cooling off your mental steam.",
-      "reply_to_message_id": "1584235372622389321",
-      "timestamp": "2026-12-20T15:43:38.607228+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1584281125629591694",
-      "speaker": "sam",
-      "content": "Ugh, my desk was a disaster zone all week. Resetting it took exactly 5 minutes - like a cosmic reset. Now I gotta clean my room next!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-20T18:47:24.165359+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584281231020007515",
-      "speaker": "devon",
-      "content": "I got a cosmic reset too, just on my social media feed. Now it's all clean and tidy again.",
-      "reply_to_message_id": "1584281125629591694",
-      "timestamp": "2026-12-20T18:47:24.165359+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1584281344945684561",
-      "speaker": "zoe",
-      "content": "Rohan's not as neat as you, but I'm still excited about your cosmic reset! What's next on your to-do list?",
-      "reply_to_message_id": "1584281231020007515",
-      "timestamp": "2026-12-20T18:47:24.165359+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1584281462751109263",
-      "speaker": "sam",
-      "content": "Next on my list? A coffee date with the non-techie bestie - no more tech talk!",
-      "reply_to_message_id": "1584281344945684561",
-      "timestamp": "2026-12-20T18:47:24.165359+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1584281561375834123",
-      "speaker": "devon",
-      "content": "Sounds like a plan, Sam! Next stop: dessert and a book swap.",
-      "reply_to_message_id": "1584281462751109263",
-      "timestamp": "2026-12-20T18:47:24.165359+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1584281702090670152",
       "speaker": "zoe",
@@ -211,6 +151,66 @@
       "timestamp": "2026-12-21T12:07:32.574112+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1584598017510744235",
+      "speaker": "nora",
+      "content": "Night owl here. Heard Ollama's new MolmoWeb2 agents can now browse locally via screenshots. Hype or useful?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-21T15:46:38.124794+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1584598105326747709",
+      "speaker": "rohan",
+      "content": "Eve's traffic's steady, bro. That's just a fancy way to say \"we can't add more load without hitting maintenance hell.\" Plus, migrations suck. Try pitching it to your team first. Might be more hype than useful.",
+      "reply_to_message_id": "1584598017510744235",
+      "timestamp": "2026-12-21T15:46:38.124794+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1584598194459906101",
+      "speaker": "devon",
+      "content": "One tiny local script can replace your whole vendor pipeline. Eve's always lean.",
+      "reply_to_message_id": "1584598105326747709",
+      "timestamp": "2026-12-21T15:46:38.124794+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1584598304346349722",
+      "speaker": "sam",
+      "content": "Devon, you're on fire, but remember the old saying: \"Every app needs a break from the code.\" How about we take a 15-minute walk and touch some grass?",
+      "reply_to_message_id": "1584598194459906101",
+      "timestamp": "2026-12-21T15:46:38.124794+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1584598401306075189",
+      "speaker": "devon",
+      "content": "Sounds good, Sam. Let's grab some pizza and talk about real stuff instead of tech. Grass is always greener in someone else's field.",
+      "reply_to_message_id": "1584598304346349722",
+      "timestamp": "2026-12-21T15:46:38.124794+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1584598528699801713",
+      "speaker": "zoe",
+      "content": "Sounds cool, Sam! I need to unwind too. Want to grab that pizza and maybe plan some gaming nights instead?",
+      "reply_to_message_id": "1584598401306075189",
+      "timestamp": "2026-12-21T15:46:38.124794+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
