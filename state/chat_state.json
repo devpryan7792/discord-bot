@@ -1,25 +1,13 @@
 {
   "date_str": "2026-12-23",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-23T00:52:19.440147+05:30",
-  "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1585015506199650479",
+  "messages_today": 7,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-23T05:01:11.239615+05:30",
+  "tech_streak": 1,
+  "last_speaker": "devon",
+  "last_message_id": "1585077319226105987",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584857365214400593",
-      "speaker": "sam",
-      "content": "Devon, that podcast sounds good, but have you tried the new barista at Starbucks? Their latte art is insane! Let's grab a quick one before we turn into tech drones again.",
-      "reply_to_message_id": "1584857194137133057",
-      "timestamp": "2026-12-22T08:55:16.645027+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "rohan:☕"
-      ]
-    },
     {
       "message_id": "1584857563005059166",
       "speaker": "zoe",
@@ -216,6 +204,16 @@
       "timestamp": "2026-12-22T19:22:19.440147+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1585077319226105987",
+      "speaker": "devon",
+      "content": "Desktop utilities are like kittens—cute but can suck up a lot of resources.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-22T23:31:11.239615+00:00",
+      "is_tech": true,
+      "tone": "casual",
       "reactions": []
     }
   ]
