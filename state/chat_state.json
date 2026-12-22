@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-22",
-  "messages_today": 19,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-22T17:23:50.597536+05:30",
+  "messages_today": 25,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-22T21:38:54.855560+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1584902364664696877",
+  "last_speaker": "zoe",
+  "last_message_id": "1584966648648048743",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584598528699801713",
-      "speaker": "zoe",
-      "content": "Sounds cool, Sam! I need to unwind too. Want to grab that pizza and maybe plan some gaming nights instead?",
-      "reply_to_message_id": "1584598401306075189",
-      "timestamp": "2026-12-21T15:46:38.124794+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1584659714212495431",
-      "speaker": "devon",
-      "content": "agreed, it's like every new app needs cloud to be cool. why not just local & sync over a pipe?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-21T19:51:45.780789+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584659858932895948",
-      "speaker": "sam",
-      "content": "Time for a tech-free 15! Outside for some fresh air and a real-life chat. How about that new indie coffee shop? I heard they're opening soon!",
-      "reply_to_message_id": "1584659714212495431",
-      "timestamp": "2026-12-21T19:51:45.780789+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
-    {
-      "message_id": "1584660014692438247",
-      "speaker": "devon",
-      "content": "Sounds good, Sam. Heard the new cafe sounds cozy. Maybe a hot chocolate this time?",
-      "reply_to_message_id": "1584659858932895948",
-      "timestamp": "2026-12-21T19:51:45.780789+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1584660130559959105",
-      "speaker": "zoe",
-      "content": "Hey Devon, that sounds awesome! Heard the coffee's legit. Anyone wanna join me for a hot cocoa? I hear they have the best marshmallows.",
-      "reply_to_message_id": "1584660014692438247",
-      "timestamp": "2026-12-21T19:51:45.780789+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": [
-        "sam:😂"
-      ]
-    },
-    {
-      "message_id": "1584660304283959449",
-      "speaker": "sam",
-      "content": "Hey Zoe, sounds like a plan for a cozy night in! Want to grab some snacks and chat about actual food instead? Maybe we could make our own marshmallows at home.",
-      "reply_to_message_id": "1584660130559959105",
-      "timestamp": "2026-12-21T19:51:45.780789+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
     {
       "message_id": "1584660444721848321",
       "speaker": "zoe",
@@ -212,6 +150,68 @@
       "timestamp": "2026-12-22T11:53:50.597536+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1584966019833663499",
+      "speaker": "rohan",
+      "content": "Yep, that deep work slot's been devoured by meetings again. Need to prioritize automating those recurring calls now.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-22T16:08:54.855560+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1584966153535758437",
+      "speaker": "devon",
+      "content": "A tiny bash script does more than your entire cloud CRM stack Rohan.",
+      "reply_to_message_id": "1584966019833663499",
+      "timestamp": "2026-12-22T16:08:54.855560+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1584966247328518187",
+      "speaker": "rohan",
+      "content": "That's the kind of shortcut I'd love to take too, but someone else has to debug it later. Let's automate the automation.",
+      "reply_to_message_id": "1584966153535758437",
+      "timestamp": "2026-12-22T16:08:54.855560+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": []
+    },
+    {
+      "message_id": "1584966361703252120",
+      "speaker": "sam",
+      "content": "Rohan: At least he's got some self-awareness. Sounding like a Slack standup all day. What's your latest crazy errand Sam?",
+      "reply_to_message_id": "1584966247328518187",
+      "timestamp": "2026-12-22T16:08:54.855560+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1584966467881799833",
+      "speaker": "devon",
+      "content": "Sam, you’re always the one bringing up the weather when we could be planning our next big adventure!",
+      "reply_to_message_id": "1584966361703252120",
+      "timestamp": "2026-12-22T16:08:54.855560+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1584966648648048743",
+      "speaker": "zoe",
+      "content": "Devon: Haha, yeah, it's all Slack standups. But hey, I just got a new bike, ready to hit the trails. What's your latest adventure Sam?",
+      "reply_to_message_id": "1584966467881799833",
+      "timestamp": "2026-12-22T16:08:54.855560+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
