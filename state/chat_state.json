@@ -1,76 +1,13 @@
 {
   "date_str": "2026-12-22",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-22T04:39:07.877249+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1584709374386114682",
+  "messages_today": 13,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-22T14:25:16.645027+05:30",
+  "tech_streak": 0,
+  "last_speaker": "zoe",
+  "last_message_id": "1584857563005059166",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584495217027850261",
-      "speaker": "zoe",
-      "content": "Devon, you're on fire with those hacking sessions! But have you tried relaxing with a book instead of just beer? I bet you'd sleep better!",
-      "reply_to_message_id": "1584495101877428326",
-      "timestamp": "2026-12-21T08:55:12.427240+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1584542886483988550",
-      "speaker": "devon",
-      "content": "Tested a new offline IP geolocation tool today – super handy for stealthy checks.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-21T12:07:32.574112+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": [
-        "zoe:🔥",
-        "rohan:😒"
-      ]
-    },
-    {
-      "message_id": "1584543096459362355",
-      "speaker": "zoe",
-      "content": "Gotta love tech that keeps us covert! Just tried a new browser extension for private browsing. Any tips for staying truly off grid?",
-      "reply_to_message_id": "1584542886483988550",
-      "timestamp": "2026-12-21T12:07:32.574112+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1584543216810729593",
-      "speaker": "devon",
-      "content": "Found a neat trick, use a cron job to clear your browser cache every hour – invisible, stealthy, and super helpful!",
-      "reply_to_message_id": "1584543096459362355",
-      "timestamp": "2026-12-21T12:07:32.574112+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1584543359761129584",
-      "speaker": "sam",
-      "content": "Devon: Just got a notification for a new podcast episode on space exploration – sounds like a space nerd's dream. Anyone else tuning in? Sam? Sam?",
-      "reply_to_message_id": "1584543216810729593",
-      "timestamp": "2026-12-21T12:07:32.574112+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
-    {
-      "message_id": "1584543501213769779",
-      "speaker": "zoe",
-      "content": "Sam? Heard you’re a big space fan? Any cosmic plans for tonight?",
-      "reply_to_message_id": "1584543359761129584",
-      "timestamp": "2026-12-21T12:07:32.574112+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1584543664137445397",
       "speaker": "sam",
@@ -211,6 +148,70 @@
       "timestamp": "2026-12-21T23:09:07.877249+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1584856882185764975",
+      "speaker": "nora",
+      "content": "Eh, sounds like the tech world is always evolving. Any favorites in this new wave?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-22T08:55:16.645027+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1584856975030751317",
+      "speaker": "rohan",
+      "content": "Nora, traffic lights are green now, but that migration was a nightmare. Teams took ages to buy in. Focus on how to make it smoother next time!",
+      "reply_to_message_id": "1584856882185764975",
+      "timestamp": "2026-12-22T08:55:16.645027+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1584857077489213493",
+      "speaker": "sam",
+      "content": "Rohan, Slack standups? More like tech standoffs! But hey, let's get real - what's the best game you've played this week? Or that new album that's been playing in the background?",
+      "reply_to_message_id": "1584856975030751317",
+      "timestamp": "2026-12-22T08:55:16.645027+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1584857194137133057",
+      "speaker": "devon",
+      "content": "Sam, I hear you, but what about that new podcast you were raving about? I bet that's smoother than a tech migration!",
+      "reply_to_message_id": "1584857077489213493",
+      "timestamp": "2026-12-22T08:55:16.645027+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "sam:💀"
+      ]
+    },
+    {
+      "message_id": "1584857365214400593",
+      "speaker": "sam",
+      "content": "Devon, that podcast sounds good, but have you tried the new barista at Starbucks? Their latte art is insane! Let's grab a quick one before we turn into tech drones again.",
+      "reply_to_message_id": "1584857194137133057",
+      "timestamp": "2026-12-22T08:55:16.645027+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "rohan:☕"
+      ]
+    },
+    {
+      "message_id": "1584857563005059166",
+      "speaker": "zoe",
+      "content": "Sam, gotta admit, that barista art is a trip. But can't wait for the new chicken sandwich on the menu.",
+      "reply_to_message_id": "1584857365214400593",
+      "timestamp": "2026-12-22T08:55:16.645027+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
