@@ -1,75 +1,13 @@
 {
-  "date_str": "2026-12-22",
-  "messages_today": 25,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-22T21:38:54.855560+05:30",
+  "date_str": "2026-12-23",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-23T00:52:19.440147+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1584966648648048743",
+  "last_speaker": "sam",
+  "last_message_id": "1585015506199650479",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584660444721848321",
-      "speaker": "zoe",
-      "content": "Nah, I'm in for the cocoa and marshmallows! Let's ditch the snacks, it’s more fun.",
-      "reply_to_message_id": "1584660304283959449",
-      "timestamp": "2026-12-21T19:51:45.780789+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1584709374386114682",
-      "speaker": "devon",
-      "content": "Tested a new offline IP geolocation tool today. Fun for those deep web corners.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-21T23:09:07.877249+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584856882185764975",
-      "speaker": "nora",
-      "content": "Eh, sounds like the tech world is always evolving. Any favorites in this new wave?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-22T08:55:16.645027+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1584856975030751317",
-      "speaker": "rohan",
-      "content": "Nora, traffic lights are green now, but that migration was a nightmare. Teams took ages to buy in. Focus on how to make it smoother next time!",
-      "reply_to_message_id": "1584856882185764975",
-      "timestamp": "2026-12-22T08:55:16.645027+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1584857077489213493",
-      "speaker": "sam",
-      "content": "Rohan, Slack standups? More like tech standoffs! But hey, let's get real - what's the best game you've played this week? Or that new album that's been playing in the background?",
-      "reply_to_message_id": "1584856975030751317",
-      "timestamp": "2026-12-22T08:55:16.645027+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1584857194137133057",
-      "speaker": "devon",
-      "content": "Sam, I hear you, but what about that new podcast you were raving about? I bet that's smoother than a tech migration!",
-      "reply_to_message_id": "1584857077489213493",
-      "timestamp": "2026-12-22T08:55:16.645027+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "sam:💀"
-      ]
-    },
     {
       "message_id": "1584857365214400593",
       "speaker": "sam",
@@ -212,6 +150,72 @@
       "timestamp": "2026-12-22T16:08:54.855560+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1585014695927218369",
+      "speaker": "sam",
+      "content": "Ugh, my desk was a disaster zone all week. Resetting it took exactly 5 minutes - like a cosmic reset. Now I gotta clean my room next!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-22T19:22:19.440147+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": [
+        "zoe:😂"
+      ]
+    },
+    {
+      "message_id": "1585014881839620107",
+      "speaker": "devon",
+      "content": "I got a cosmic reset too, just on my social media feed. Now it's all clean and tidy again.",
+      "reply_to_message_id": "1585014695927218369",
+      "timestamp": "2026-12-22T19:22:19.440147+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1585015083304747044",
+      "speaker": "zoe",
+      "content": "Rohan's not as neat as you, but I'm still excited about your cosmic reset! What's next on your to-do list?",
+      "reply_to_message_id": "1585014881839620107",
+      "timestamp": "2026-12-22T19:22:19.440147+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1585015206759764069",
+      "speaker": "devon",
+      "content": "Next on my list: a proper cleaning session! Wanna join? Cleaner air, fresh mood.",
+      "reply_to_message_id": "1585015083304747044",
+      "timestamp": "2026-12-22T19:22:19.440147+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "sam:💀"
+      ]
+    },
+    {
+      "message_id": "1585015383197487138",
+      "speaker": "zoe",
+      "content": "Sounds good! I'm game. Let's make it a fun night! Want to watch a movie or grab some snacks?",
+      "reply_to_message_id": "1585015206759764069",
+      "timestamp": "2026-12-22T19:22:19.440147+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1585015506199650479",
+      "speaker": "sam",
+      "content": "Next time, let's binge-watch those new Netflix series instead of cleaning, Zoe. Promise it'll be a nice change!",
+      "reply_to_message_id": "1585015383197487138",
+      "timestamp": "2026-12-22T19:22:19.440147+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
