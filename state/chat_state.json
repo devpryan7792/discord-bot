@@ -1,79 +1,13 @@
 {
   "date_str": "2026-12-23",
-  "messages_today": 19,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-23T17:12:53.320367+05:30",
+  "messages_today": 25,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-23T21:29:21.526163+05:30",
   "tech_streak": 0,
   "last_speaker": "devon",
-  "last_message_id": "1585262158751465503",
+  "last_message_id": "1585326690962374877",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584966648648048743",
-      "speaker": "zoe",
-      "content": "Devon: Haha, yeah, it's all Slack standups. But hey, I just got a new bike, ready to hit the trails. What's your latest adventure Sam?",
-      "reply_to_message_id": "1584966467881799833",
-      "timestamp": "2026-12-22T16:08:54.855560+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1585014695927218369",
-      "speaker": "sam",
-      "content": "Ugh, my desk was a disaster zone all week. Resetting it took exactly 5 minutes - like a cosmic reset. Now I gotta clean my room next!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-22T19:22:19.440147+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": [
-        "zoe:😂"
-      ]
-    },
-    {
-      "message_id": "1585014881839620107",
-      "speaker": "devon",
-      "content": "I got a cosmic reset too, just on my social media feed. Now it's all clean and tidy again.",
-      "reply_to_message_id": "1585014695927218369",
-      "timestamp": "2026-12-22T19:22:19.440147+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1585015083304747044",
-      "speaker": "zoe",
-      "content": "Rohan's not as neat as you, but I'm still excited about your cosmic reset! What's next on your to-do list?",
-      "reply_to_message_id": "1585014881839620107",
-      "timestamp": "2026-12-22T19:22:19.440147+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1585015206759764069",
-      "speaker": "devon",
-      "content": "Next on my list: a proper cleaning session! Wanna join? Cleaner air, fresh mood.",
-      "reply_to_message_id": "1585015083304747044",
-      "timestamp": "2026-12-22T19:22:19.440147+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "sam:💀"
-      ]
-    },
-    {
-      "message_id": "1585015383197487138",
-      "speaker": "zoe",
-      "content": "Sounds good! I'm game. Let's make it a fun night! Want to watch a movie or grab some snacks?",
-      "reply_to_message_id": "1585015206759764069",
-      "timestamp": "2026-12-22T19:22:19.440147+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1585015506199650479",
       "speaker": "sam",
@@ -212,6 +146,68 @@
       "content": "Yeah, the mountain hike sounds nice. But my CLI tweak beats your whole vendor pipeline every time. Just a simple script for my daily tasks, no need for fancy tools.",
       "reply_to_message_id": "1585261946192527513",
       "timestamp": "2026-12-23T11:42:53.320367+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1585326002844864685",
+      "speaker": "zoe",
+      "content": "Gah, that stats class just made me forget my stats! They're always trying to overcomplicate the simplest stuff.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-23T15:59:21.526163+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1585326122705358900",
+      "speaker": "devon",
+      "content": "Try thinking of stats like a recipe - just the basics, no fancy gadgets. Mix and match simple formulas, watch the results!",
+      "reply_to_message_id": "1585326002844864685",
+      "timestamp": "2026-12-23T15:59:21.526163+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1585326235159105659",
+      "speaker": "zoe",
+      "content": "Eh, stats is boring. But your recipe analogy rocks! Just thinking, how do you keep your coding recipes from going stale?",
+      "reply_to_message_id": "1585326122705358900",
+      "timestamp": "2026-12-23T15:59:21.526163+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1585326354474475584",
+      "speaker": "sam",
+      "content": "Zoe: Coding recipes? I might burn myself on that fire. Let's spice things up with a game instead! Anybody up for a classic RPG night?",
+      "reply_to_message_id": "1585326235159105659",
+      "timestamp": "2026-12-23T15:59:21.526163+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1585326492756217918",
+      "speaker": "rohan",
+      "content": "Sounds like a plan, Sam! Maybe we could make it a cozy fireside game night. Hot cocoa and comfy blankets sound perfect.",
+      "reply_to_message_id": "1585326354474475584",
+      "timestamp": "2026-12-23T15:59:21.526163+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "devon:💀"
+      ]
+    },
+    {
+      "message_id": "1585326690962374877",
+      "speaker": "devon",
+      "content": "Sounds lovely, Rohan! Maybe next time we can bring in some popcorn and a big bowl of your own recipe for movie night.",
+      "reply_to_message_id": "1585326492756217918",
+      "timestamp": "2026-12-23T15:59:21.526163+00:00",
       "is_tech": false,
       "tone": "nods_along",
       "reactions": []
