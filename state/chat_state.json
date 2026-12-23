@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-23",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-23T05:01:11.239615+05:30",
-  "tech_streak": 1,
+  "messages_today": 13,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-23T14:18:34.963614+05:30",
+  "tech_streak": 0,
   "last_speaker": "devon",
-  "last_message_id": "1585077319226105987",
+  "last_message_id": "1585218215129256057",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1584857563005059166",
-      "speaker": "zoe",
-      "content": "Sam, gotta admit, that barista art is a trip. But can't wait for the new chicken sandwich on the menu.",
-      "reply_to_message_id": "1584857365214400593",
-      "timestamp": "2026-12-22T08:55:16.645027+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1584901815428976641",
-      "speaker": "rohan",
-      "content": "Aw, man, someone's got a big project on Friday. Want to wrap AI in a cron job? That's a trade-off I'd avoid, especially for a simple task.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-22T11:53:50.597536+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1584901929467642001",
-      "speaker": "nora",
-      "content": "Sounds like a lot of hassle. Have you ever thought about automating with a simpler scheduler? Might be cleaner.",
-      "reply_to_message_id": "1584901815428976641",
-      "timestamp": "2026-12-22T11:53:50.597536+00:00",
-      "is_tech": true,
-      "tone": "curious_reporter",
-      "reactions": []
-    },
-    {
-      "message_id": "1584902029216714793",
-      "speaker": "rohan",
-      "content": "Yeah, I get it. But traffic can be crazy, and changes need testing. Nora, how's your team handling the migration? I bet it's not as smooth as you think.",
-      "reply_to_message_id": "1584901929467642001",
-      "timestamp": "2026-12-22T11:53:50.597536+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1584902120186843136",
-      "speaker": "sam",
-      "content": "Hey, Rohan, you're right, but you could at least look up from your terminal for a sec and check the weather. It's supposed to be sunny out today!",
-      "reply_to_message_id": "1584902029216714793",
-      "timestamp": "2026-12-22T11:53:50.597536+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1584902246414553202",
-      "speaker": "zoe",
-      "content": "Hey Sam, you're right, gotta check the forecast. But I still need to finish this coding marathon first.",
-      "reply_to_message_id": "1584902120186843136",
-      "timestamp": "2026-12-22T11:53:50.597536+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1584902364664696877",
       "speaker": "devon",
@@ -214,6 +154,66 @@
       "timestamp": "2026-12-22T23:31:11.239615+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1585217593709436983",
+      "speaker": "zoe",
+      "content": "Sigh, 40+ tabs open chasing an async bug? My brain's a spaghetti code mess now.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-23T08:48:34.963614+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1585217705135444029",
+      "speaker": "rohan",
+      "content": "So Zoe, chasing async bugs with 40 tabs is a neat trick. But can you imagine the perf hit? Need better tools for managing state.",
+      "reply_to_message_id": "1585217593709436983",
+      "timestamp": "2026-12-23T08:48:34.963614+00:00",
+      "is_tech": true,
+      "tone": "mildly_patronizing_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1585217805681295454",
+      "speaker": "sam",
+      "content": "Rohan: Hey, talking code all day - I need a nature fix. Anyone slept yet? Or went outside?",
+      "reply_to_message_id": "1585217705135444029",
+      "timestamp": "2026-12-23T08:48:34.963614+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1585217945204687000",
+      "speaker": "devon",
+      "content": "Sam, you need a hike? Or at least a cup of coffee to clear your thoughts? I just got back from a local park - feels so good.",
+      "reply_to_message_id": "1585217805681295454",
+      "timestamp": "2026-12-23T08:48:34.963614+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1585218056668446751",
+      "speaker": "zoe",
+      "content": "Devon, that park sounds epic! I could use a walk too, but I’m in a coding slump. Any good spots you’d recommend for a quick tech-free brain reset?",
+      "reply_to_message_id": "1585217945204687000",
+      "timestamp": "2026-12-23T08:48:34.963614+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1585218215129256057",
+      "speaker": "devon",
+      "content": "Zoe, if you’re stuck, try a 10-minute silent walk in your backyard. Or a quick game of cards - no tech, just human interaction. Fresh air and a deck can reset your brain!",
+      "reply_to_message_id": "1585218056668446751",
+      "timestamp": "2026-12-23T08:48:34.963614+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
