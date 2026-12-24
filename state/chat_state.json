@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-24",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-24T04:59:20.426461+05:30",
-  "tech_streak": 1,
+  "messages_today": 13,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-24T14:22:48.145470+05:30",
+  "tech_streak": 0,
   "last_speaker": "devon",
-  "last_message_id": "1585439230094475365",
+  "last_message_id": "1585581666888458291",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1585218215129256057",
-      "speaker": "devon",
-      "content": "Zoe, if you’re stuck, try a 10-minute silent walk in your backyard. Or a quick game of cards - no tech, just human interaction. Fresh air and a deck can reset your brain!",
-      "reply_to_message_id": "1585218056668446751",
-      "timestamp": "2026-12-23T08:48:34.963614+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1585261463428407342",
-      "speaker": "rohan",
-      "content": "Think SSD swap or a fancy new laptop? Which is more bang for buck?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-23T11:42:53.320367+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1585261576284274689",
-      "speaker": "zoe",
-      "content": "ok boomer dev, not everything needs a 12-page architecture doc",
-      "reply_to_message_id": "1585261463428407342",
-      "timestamp": "2026-12-23T11:42:53.320367+00:00",
-      "is_tech": true,
-      "tone": "annoyed_uncool",
-      "reactions": []
-    },
-    {
-      "message_id": "1585261702893666345",
-      "speaker": "devon",
-      "content": "New SSD? Or build a faster CLI? Think about what you use most.",
-      "reply_to_message_id": "1585261576284274689",
-      "timestamp": "2026-12-23T11:42:53.320367+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1585261837384163380",
-      "speaker": "sam",
-      "content": "Devon, you're on fire but let's not forget to step away from the terminal for 15 mins. Have you guys actually gone outside today or slept? Been dreaming in code all day.",
-      "reply_to_message_id": "1585261702893666345",
-      "timestamp": "2026-12-23T11:42:53.320367+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
-    {
-      "message_id": "1585261946192527513",
-      "speaker": "rohan",
-      "content": "Yeah, gotta admit, I've been glued to my desk all day. Thought about taking a hike, maybe climb that mountain by the lake.",
-      "reply_to_message_id": "1585261837384163380",
-      "timestamp": "2026-12-23T11:42:53.320367+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": [
-        "devon:💀"
-      ]
-    },
     {
       "message_id": "1585262158751465503",
       "speaker": "devon",
@@ -210,6 +148,68 @@
       "timestamp": "2026-12-23T23:29:20.426461+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1585581039634358287",
+      "speaker": "rohan",
+      "content": "Crap, our test is a joke. Works on my machine but staging is a disaster.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-24T08:52:48.145470+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1585581135684173887",
+      "speaker": "zoe",
+      "content": "Yeah, I guess we can all blame the network. Staging is always a mess. But hey, at least we didn’t miss the deadline. Now tell me, how much did you spend on that fancy laptop?",
+      "reply_to_message_id": "1585581039634358287",
+      "timestamp": "2026-12-24T08:52:48.145470+00:00",
+      "is_tech": true,
+      "tone": "annoyed_uncool",
+      "reactions": []
+    },
+    {
+      "message_id": "1585581258208182294",
+      "speaker": "sam",
+      "content": "Zoe: Ah, right on, we should all get a break soon. That laptop was a splurge, but it’s worth it for coding. Got any fun game recommendations for when we're not coding? Spotify playlist?",
+      "reply_to_message_id": "1585581135684173887",
+      "timestamp": "2026-12-24T08:52:48.145470+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "devon:🍜"
+      ]
+    },
+    {
+      "message_id": "1585581408167006371",
+      "speaker": "rohan",
+      "content": "Sam, you’re right! It feels like we're always glued to screens. Maybe this weekend we should hit the beach instead. Peace and sun, anyone?",
+      "reply_to_message_id": "1585581258208182294",
+      "timestamp": "2026-12-24T08:52:48.145470+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1585581536047267911",
+      "speaker": "zoe",
+      "content": "Rohan, let's not forget about the beach. A real break from screens, no tech talk. Anyone up for some water sports this weekend?",
+      "reply_to_message_id": "1585581408167006371",
+      "timestamp": "2026-12-24T08:52:48.145470+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1585581666888458291",
+      "speaker": "devon",
+      "content": "Sam, you're right! Beach it is. But how about we prep a DIY sunscreen instead? Easy win over tech burn, and we can share recipes.",
+      "reply_to_message_id": "1585581536047267911",
+      "timestamp": "2026-12-24T08:52:48.145470+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
