@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-24",
-  "messages_today": 13,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-24T14:22:48.145470+05:30",
+  "messages_today": 19,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-24T17:17:47.726408+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1585581666888458291",
+  "last_speaker": "sam",
+  "last_message_id": "1585625781466439855",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1585262158751465503",
-      "speaker": "devon",
-      "content": "Yeah, the mountain hike sounds nice. But my CLI tweak beats your whole vendor pipeline every time. Just a simple script for my daily tasks, no need for fancy tools.",
-      "reply_to_message_id": "1585261946192527513",
-      "timestamp": "2026-12-23T11:42:53.320367+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1585326002844864685",
-      "speaker": "zoe",
-      "content": "Gah, that stats class just made me forget my stats! They're always trying to overcomplicate the simplest stuff.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-23T15:59:21.526163+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1585326122705358900",
-      "speaker": "devon",
-      "content": "Try thinking of stats like a recipe - just the basics, no fancy gadgets. Mix and match simple formulas, watch the results!",
-      "reply_to_message_id": "1585326002844864685",
-      "timestamp": "2026-12-23T15:59:21.526163+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1585326235159105659",
-      "speaker": "zoe",
-      "content": "Eh, stats is boring. But your recipe analogy rocks! Just thinking, how do you keep your coding recipes from going stale?",
-      "reply_to_message_id": "1585326122705358900",
-      "timestamp": "2026-12-23T15:59:21.526163+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1585326354474475584",
-      "speaker": "sam",
-      "content": "Zoe: Coding recipes? I might burn myself on that fire. Let's spice things up with a game instead! Anybody up for a classic RPG night?",
-      "reply_to_message_id": "1585326235159105659",
-      "timestamp": "2026-12-23T15:59:21.526163+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1585326492756217918",
-      "speaker": "rohan",
-      "content": "Sounds like a plan, Sam! Maybe we could make it a cozy fireside game night. Hot cocoa and comfy blankets sound perfect.",
-      "reply_to_message_id": "1585326354474475584",
-      "timestamp": "2026-12-23T15:59:21.526163+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": [
-        "devon:💀"
-      ]
-    },
     {
       "message_id": "1585326690962374877",
       "speaker": "devon",
@@ -210,6 +148,66 @@
       "timestamp": "2026-12-24T08:52:48.145470+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1585625082997243935",
+      "speaker": "rohan",
+      "content": "Gotta admit, green dashboards look fishy in the quiet of the afternoon - like someone's hiding something.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-24T11:47:47.726408+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1585625216263000115",
+      "speaker": "devon",
+      "content": "A tiny bash script fixed our dash in less than 30 mins - beats the enterprise vendor's dashboards every time!",
+      "reply_to_message_id": "1585625082997243935",
+      "timestamp": "2026-12-24T11:47:47.726408+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1585625334730989660",
+      "speaker": "rohan",
+      "content": "Devon, I always appreciate the quick fix - but what if maintenance strikes next time? You know, someone else might not be as lucky.",
+      "reply_to_message_id": "1585625216263000115",
+      "timestamp": "2026-12-24T11:47:47.726408+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": []
+    },
+    {
+      "message_id": "1585625460623155383",
+      "speaker": "sam",
+      "content": "Rohan, you're giving me screen envy. Let's talk about something real. Anyone gone outside for a breath of fresh air today?",
+      "reply_to_message_id": "1585625334730989660",
+      "timestamp": "2026-12-24T11:47:47.726408+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1585625601778384960",
+      "speaker": "devon",
+      "content": "Sam, yeah, I could use a walk too. Maybe we should check out that new café on Main St. - the coffee's supposed to be spot-on.",
+      "reply_to_message_id": "1585625460623155383",
+      "timestamp": "2026-12-24T11:47:47.726408+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1585625781466439855",
+      "speaker": "sam",
+      "content": "Devon, you're so tech-savvy - let's just step outside and forget about servers for a bit. How's the weather looking for our grassy walk?",
+      "reply_to_message_id": "1585625601778384960",
+      "timestamp": "2026-12-24T11:47:47.726408+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
