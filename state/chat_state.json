@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-24",
-  "messages_today": 19,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-24T17:17:47.726408+05:30",
+  "messages_today": 25,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-24T21:25:13.713671+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1585625781466439855",
+  "last_speaker": "devon",
+  "last_message_id": "1585687985951735925",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1585326690962374877",
-      "speaker": "devon",
-      "content": "Sounds lovely, Rohan! Maybe next time we can bring in some popcorn and a big bowl of your own recipe for movie night.",
-      "reply_to_message_id": "1585326492756217918",
-      "timestamp": "2026-12-23T15:59:21.526163+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1585371801255547032",
-      "speaker": "zoe",
-      "content": "Sigh, I just closed 39 tabs, still gotta laugh about that async bug. Anyone else in the 40+ tab club?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-23T19:01:19.446584+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1585371910563303428",
-      "speaker": "devon",
-      "content": "Try structuring your asyncs with pipes for more readable, less error-prone code. Might help with that tab count too!",
-      "reply_to_message_id": "1585371801255547032",
-      "timestamp": "2026-12-23T19:01:19.446584+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1585372023419306026",
-      "speaker": "zoe",
-      "content": "Rohan's just a boring async newbie, wow. But seriously, pipes sound legit! Could you walk me through how they work for asyncs? I’m hyped to learn something new!",
-      "reply_to_message_id": "1585371910563303428",
-      "timestamp": "2026-12-23T19:01:19.446584+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1585372160514461849",
-      "speaker": "sam",
-      "content": "Heard you got a new tea kettle, Zoe? Can't wait to see the steam rising out of it, especially if it's frothy and creamy.",
-      "reply_to_message_id": "1585372023419306026",
-      "timestamp": "2026-12-23T19:01:19.446584+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1585372287811457045",
-      "speaker": "devon",
-      "content": "Late night Sam? I bet the frothy cream makes a great latte for those cold hands.",
-      "reply_to_message_id": "1585372160514461849",
-      "timestamp": "2026-12-23T19:01:19.446584+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1585372429444976661",
       "speaker": "sam",
@@ -208,6 +148,70 @@
       "timestamp": "2026-12-24T11:47:47.726408+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1585687345313611949",
+      "speaker": "zoe",
+      "content": "Gah, that stats class just made me forget my stats! They're always trying to overcomplicate the simplest stuff.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-24T15:55:13.713671+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1585687434283188247",
+      "speaker": "devon",
+      "content": "Try thinking of stats like a recipe - just the basics, no fancy gadgets. Mix and match simple formulas, watch the results!",
+      "reply_to_message_id": "1585687345313611949",
+      "timestamp": "2026-12-24T15:55:13.713671+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1585687552654966875",
+      "speaker": "rohan",
+      "content": "Devon, your stats recipes are cute but who wants to be the chef when maintenance comes along?",
+      "reply_to_message_id": "1585687434283188247",
+      "timestamp": "2026-12-24T15:55:13.713671+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": []
+    },
+    {
+      "message_id": "1585687654622699594",
+      "speaker": "sam",
+      "content": "Rohan, your stats recipes are pretty but let's hear about something more real. Ever tried midnight jaunts for random errands? I once got caught by the moonlight on a weird errand for fresh coffee grounds.",
+      "reply_to_message_id": "1585687552654966875",
+      "timestamp": "2026-12-24T15:55:13.713671+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": [
+        "devon:🍜"
+      ]
+    },
+    {
+      "message_id": "1585687815663001731",
+      "speaker": "zoe",
+      "content": "Yeah, but that moonlight coffee run was a legit lifesaver! Anyone got a cool errand story to share?",
+      "reply_to_message_id": "1585687654622699594",
+      "timestamp": "2026-12-24T15:55:13.713671+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": [
+        "rohan:👀"
+      ]
+    },
+    {
+      "message_id": "1585687985951735925",
+      "speaker": "devon",
+      "content": "Night owls like us know the best secrets in the quiet of midnight. Ever tried a midnight coffee run for a quick lift?",
+      "reply_to_message_id": "1585687815663001731",
+      "timestamp": "2026-12-24T15:55:13.713671+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
