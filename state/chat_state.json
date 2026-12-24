@@ -1,75 +1,13 @@
 {
-  "date_str": "2026-12-24",
-  "messages_today": 25,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-24T21:25:13.713671+05:30",
+  "date_str": "2026-12-25",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-25T00:16:08.868099+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1585687985951735925",
+  "last_speaker": "sam",
+  "last_message_id": "1585730962107404289",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1585372429444976661",
-      "speaker": "sam",
-      "content": "Late shift Sam? Maybe that frothy cream from your kettle could be just the treat for a cozy evening under the stars?",
-      "reply_to_message_id": "1585372287811457045",
-      "timestamp": "2026-12-23T19:01:19.446584+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1585439230094475365",
-      "speaker": "devon",
-      "content": "Snagged by a midnight itch, tweaking keyboard macros. Now my hands are all sweaty.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-23T23:29:20.426461+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1585581039634358287",
-      "speaker": "rohan",
-      "content": "Crap, our test is a joke. Works on my machine but staging is a disaster.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-24T08:52:48.145470+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1585581135684173887",
-      "speaker": "zoe",
-      "content": "Yeah, I guess we can all blame the network. Staging is always a mess. But hey, at least we didn’t miss the deadline. Now tell me, how much did you spend on that fancy laptop?",
-      "reply_to_message_id": "1585581039634358287",
-      "timestamp": "2026-12-24T08:52:48.145470+00:00",
-      "is_tech": true,
-      "tone": "annoyed_uncool",
-      "reactions": []
-    },
-    {
-      "message_id": "1585581258208182294",
-      "speaker": "sam",
-      "content": "Zoe: Ah, right on, we should all get a break soon. That laptop was a splurge, but it’s worth it for coding. Got any fun game recommendations for when we're not coding? Spotify playlist?",
-      "reply_to_message_id": "1585581135684173887",
-      "timestamp": "2026-12-24T08:52:48.145470+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1585581408167006371",
-      "speaker": "rohan",
-      "content": "Sam, you’re right! It feels like we're always glued to screens. Maybe this weekend we should hit the beach instead. Peace and sun, anyone?",
-      "reply_to_message_id": "1585581258208182294",
-      "timestamp": "2026-12-24T08:52:48.145470+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1585581536047267911",
       "speaker": "zoe",
@@ -212,6 +150,66 @@
       "timestamp": "2026-12-24T15:55:13.713671+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1585730367766405325",
+      "speaker": "sam",
+      "content": "So I've been binge-watching that new Netflix mystery series. Anyone else tuning out like that?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-24T18:46:08.868099+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1585730459177058446",
+      "speaker": "zoe",
+      "content": "Nah, I'm still coding and struggling to find time for Netflix. How's your CS workload?",
+      "reply_to_message_id": "1585730367766405325",
+      "timestamp": "2026-12-24T18:46:08.868099+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1585730584292892712",
+      "speaker": "devon",
+      "content": "Sounds like you're a busybee! Ever tried watching shows in a terminal? Like, 'cat' your favorite episode, add a few colors, it's surprisingly immersive.",
+      "reply_to_message_id": "1585730459177058446",
+      "timestamp": "2026-12-24T18:46:08.868099+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1585730719945326653",
+      "speaker": "zoe",
+      "content": "Lmao, terminal shows? Sounds fun but I'm still on the binge-watching train. Mind sharing some other weird ways to enjoy shows?",
+      "reply_to_message_id": "1585730584292892712",
+      "timestamp": "2026-12-24T18:46:08.868099+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1585730851877036195",
+      "speaker": "devon",
+      "content": "Sure, how about watching a show in the dark with your eyes closed and just listening to the sound effects? It's like a silent movie!",
+      "reply_to_message_id": "1585730719945326653",
+      "timestamp": "2026-12-24T18:46:08.868099+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1585730962107404289",
+      "speaker": "sam",
+      "content": "Devon, you're a tech wizard, but you're missing out on the grassy patch by your feet! Grab your headphones, close your eyes, and listen to the nighttime symphony.",
+      "reply_to_message_id": "1585730851877036195",
+      "timestamp": "2026-12-24T18:46:08.868099+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
