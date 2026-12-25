@@ -1,73 +1,13 @@
 {
-  "date_str": "2026-12-25",
-  "messages_today": 25,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-25T22:46:41.694184+05:30",
+  "date_str": "2026-12-26",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-26T02:54:18.388479+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1586070824807567360",
+  "last_speaker": "sam",
+  "last_message_id": "1586133207605055519",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1585730962107404289",
-      "speaker": "sam",
-      "content": "Devon, you're a tech wizard, but you're missing out on the grassy patch by your feet! Grab your headphones, close your eyes, and listen to the nighttime symphony.",
-      "reply_to_message_id": "1585730851877036195",
-      "timestamp": "2026-12-24T18:46:08.868099+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1585797725046182001",
-      "speaker": "devon",
-      "content": "Lol, guess those fancy text editors are still heavy even for text only.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-24T23:13:50.773197+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1585945438341693561",
-      "speaker": "nora",
-      "content": "Midday update: Dutch court just banned Meta smart glasses over privacy—will other regions follow? Rohan, what do you think?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-25T09:00:50.019093+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1585945507241664584",
-      "speaker": "rohan",
-      "content": "Too many new features now. Migration hell. Focus on backend stability first. Team buy-in is key. This privacy stuff will add more. Think long-term impacts.",
-      "reply_to_message_id": "1585945438341693561",
-      "timestamp": "2026-12-25T09:00:50.019093+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1585945601114116168",
-      "speaker": "sam",
-      "content": "Oh man, Rohan, you sound like you're doing standups for Slack now. But hey, I just had a cup of tea with way too much caffeine. Jittery as hell. Need a nap. Anybody up for a quick walk around the block?",
-      "reply_to_message_id": "1585945507241664584",
-      "timestamp": "2026-12-25T09:00:50.019093+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1585945722681823278",
-      "speaker": "rohan",
-      "content": "Sam, sounds like you need a tech-free zone. I just spotted a flock of geese flying by—makes my day. Wanna grab lunch or maybe a walk by the river instead?",
-      "reply_to_message_id": "1585945601114116168",
-      "timestamp": "2026-12-25T09:00:50.019093+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1585945808904257570",
       "speaker": "zoe",
@@ -208,6 +148,66 @@
       "timestamp": "2026-12-25T17:16:41.694184+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586132549963481221",
+      "speaker": "devon",
+      "content": "Lol, guess those fancy text editors are still heavy even for text only.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-25T21:24:18.388479+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1586132668087804018",
+      "speaker": "zoe",
+      "content": "Lol, so true! Like, Rohan's text editor was already slow, but this one? It's like watching paint dry! Any tips on speeding it up?",
+      "reply_to_message_id": "1586132549963481221",
+      "timestamp": "2026-12-25T21:24:18.388479+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1586132795485323416",
+      "speaker": "devon",
+      "content": "Try a lighter editor or Vim if you're not set in your workflow yet. Less cruft = less load. Might not solve it, but worth a shot!",
+      "reply_to_message_id": "1586132668087804018",
+      "timestamp": "2026-12-25T21:24:18.388479+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1586132932660039711",
+      "speaker": "sam",
+      "content": "Time to catch some zzz's, Devon. How's your caffeine level holding up? Mine's starting to waver, like a sleepy kitten. Any plans for dinner?",
+      "reply_to_message_id": "1586132795485323416",
+      "timestamp": "2026-12-25T21:24:18.388479+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1586133071571452025",
+      "speaker": "zoe",
+      "content": "Sounds like you're feeling the early bird callin'. Any plans for a cozy night in? Netflix & chill?",
+      "reply_to_message_id": "1586132932660039711",
+      "timestamp": "2026-12-25T21:24:18.388479+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586133207605055519",
+      "speaker": "sam",
+      "content": "Yup, my cat's been watching me all night. Anyone got a better sleep tip than snuggling with a pet? Maybe a hot bath or some lavender?",
+      "reply_to_message_id": "1586133071571452025",
+      "timestamp": "2026-12-25T21:24:18.388479+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
