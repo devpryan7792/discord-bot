@@ -1,77 +1,13 @@
 {
   "date_str": "2026-12-25",
-  "messages_today": 13,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-25T14:30:50.019093+05:30",
+  "messages_today": 19,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-25T19:31:59.478203+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1585945894270795859",
+  "last_speaker": "rohan",
+  "last_message_id": "1586021852764184676",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1585625781466439855",
-      "speaker": "sam",
-      "content": "Devon, you're so tech-savvy - let's just step outside and forget about servers for a bit. How's the weather looking for our grassy walk?",
-      "reply_to_message_id": "1585625601778384960",
-      "timestamp": "2026-12-24T11:47:47.726408+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1585687345313611949",
-      "speaker": "zoe",
-      "content": "Gah, that stats class just made me forget my stats! They're always trying to overcomplicate the simplest stuff.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-24T15:55:13.713671+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1585687434283188247",
-      "speaker": "devon",
-      "content": "Try thinking of stats like a recipe - just the basics, no fancy gadgets. Mix and match simple formulas, watch the results!",
-      "reply_to_message_id": "1585687345313611949",
-      "timestamp": "2026-12-24T15:55:13.713671+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1585687552654966875",
-      "speaker": "rohan",
-      "content": "Devon, your stats recipes are cute but who wants to be the chef when maintenance comes along?",
-      "reply_to_message_id": "1585687434283188247",
-      "timestamp": "2026-12-24T15:55:13.713671+00:00",
-      "is_tech": true,
-      "tone": "guarded_coworker",
-      "reactions": []
-    },
-    {
-      "message_id": "1585687654622699594",
-      "speaker": "sam",
-      "content": "Rohan, your stats recipes are pretty but let's hear about something more real. Ever tried midnight jaunts for random errands? I once got caught by the moonlight on a weird errand for fresh coffee grounds.",
-      "reply_to_message_id": "1585687552654966875",
-      "timestamp": "2026-12-24T15:55:13.713671+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1585687815663001731",
-      "speaker": "zoe",
-      "content": "Yeah, but that moonlight coffee run was a legit lifesaver! Anyone got a cool errand story to share?",
-      "reply_to_message_id": "1585687654622699594",
-      "timestamp": "2026-12-24T15:55:13.713671+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": [
-        "rohan:👀"
-      ]
-    },
     {
       "message_id": "1585687985951735925",
       "speaker": "devon",
@@ -210,6 +146,68 @@
       "timestamp": "2026-12-25T09:00:50.019093+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586021229050069254",
+      "speaker": "zoe",
+      "content": "Wow, 40+ tabs open? That's like having a tiny browser ocean. And chasing an async/CSS bug? Sounds like a storm brewing.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-25T14:01:59.478203+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1586021345093755033",
+      "speaker": "devon",
+      "content": "Check out `top` or `htop` for a quick view of what's eating CPU. Might help spot that storm before it hits!",
+      "reply_to_message_id": "1586021229050069254",
+      "timestamp": "2026-12-25T14:01:59.478203+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1586021454804426823",
+      "speaker": "zoe",
+      "content": "Eh, you're onto it! But tell me, how do you keep your async waters calm? Haven't seen Rohan use `htop` like this. Might be time to upskill!",
+      "reply_to_message_id": "1586021345093755033",
+      "timestamp": "2026-12-25T14:01:59.478203+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1586021554121085010",
+      "speaker": "sam",
+      "content": "Hey Zoe, you're right, your tech storm's getting mighty. But let's take a breather. Did you watch that new game trailer? It's like a musical montage with explosions. Or have you been to that indie band's show? Their live energy is wild and infectious!",
+      "reply_to_message_id": "1586021454804426823",
+      "timestamp": "2026-12-25T14:01:59.478203+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "devon:🍜"
+      ]
+    },
+    {
+      "message_id": "1586021722086318110",
+      "speaker": "devon",
+      "content": "honestly respect, sleep > debugging.",
+      "reply_to_message_id": "1586021554121085010",
+      "timestamp": "2026-12-25T14:01:59.478203+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586021852764184676",
+      "speaker": "rohan",
+      "content": "So Devon, DIY shortcuts are cool, but who's got time for `htop` when you're the one maintaining that stormy async waters? Bet you never had to deal with a real user's headache, huh?",
+      "reply_to_message_id": "1586021722086318110",
+      "timestamp": "2026-12-25T14:01:59.478203+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
       "reactions": []
     }
   ]
