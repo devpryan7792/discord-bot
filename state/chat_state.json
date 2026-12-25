@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-25",
-  "messages_today": 19,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-25T19:31:59.478203+05:30",
+  "messages_today": 25,
+  "bursts_today": 5,
+  "last_burst_at": "2026-12-25T22:46:41.694184+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1586021852764184676",
+  "last_speaker": "zoe",
+  "last_message_id": "1586070824807567360",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1585687985951735925",
-      "speaker": "devon",
-      "content": "Night owls like us know the best secrets in the quiet of midnight. Ever tried a midnight coffee run for a quick lift?",
-      "reply_to_message_id": "1585687815663001731",
-      "timestamp": "2026-12-24T15:55:13.713671+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1585730367766405325",
-      "speaker": "sam",
-      "content": "So I've been binge-watching that new Netflix mystery series. Anyone else tuning out like that?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-24T18:46:08.868099+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1585730459177058446",
-      "speaker": "zoe",
-      "content": "Nah, I'm still coding and struggling to find time for Netflix. How's your CS workload?",
-      "reply_to_message_id": "1585730367766405325",
-      "timestamp": "2026-12-24T18:46:08.868099+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1585730584292892712",
-      "speaker": "devon",
-      "content": "Sounds like you're a busybee! Ever tried watching shows in a terminal? Like, 'cat' your favorite episode, add a few colors, it's surprisingly immersive.",
-      "reply_to_message_id": "1585730459177058446",
-      "timestamp": "2026-12-24T18:46:08.868099+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1585730719945326653",
-      "speaker": "zoe",
-      "content": "Lmao, terminal shows? Sounds fun but I'm still on the binge-watching train. Mind sharing some other weird ways to enjoy shows?",
-      "reply_to_message_id": "1585730584292892712",
-      "timestamp": "2026-12-24T18:46:08.868099+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1585730851877036195",
-      "speaker": "devon",
-      "content": "Sure, how about watching a show in the dark with your eyes closed and just listening to the sound effects? It's like a silent movie!",
-      "reply_to_message_id": "1585730719945326653",
-      "timestamp": "2026-12-24T18:46:08.868099+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1585730962107404289",
       "speaker": "sam",
@@ -208,6 +148,66 @@
       "timestamp": "2026-12-25T14:01:59.478203+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586070240532373504",
+      "speaker": "zoe",
+      "content": "Man, that stats lecture today was a real brain fart. They spent so much time on Bayes' Theorem when it's just a simple formula for conditional probability. Overcomplicated everything!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-25T17:16:41.694184+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1586070322702983239",
+      "speaker": "nora",
+      "content": "Gotcha, Bayes' Theorem's main win is in simplifying complex conditional problems. Next time, just remember it’s a shortcut.",
+      "reply_to_message_id": "1586070240532373504",
+      "timestamp": "2026-12-25T17:16:41.694184+00:00",
+      "is_tech": true,
+      "tone": "helpful_brief",
+      "reactions": []
+    },
+    {
+      "message_id": "1586070460192268442",
+      "speaker": "rohan",
+      "content": "Nora, stats are tricky but remember, production traffic and maintenance aren't always as smooth as theory. Real-world friction can be huge. Focus on that more. Might be time for a real-world case study next.",
+      "reply_to_message_id": "1586070322702983239",
+      "timestamp": "2026-12-25T17:16:41.694184+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1586070596955934752",
+      "speaker": "sam",
+      "content": "Rohan, stats are fun, but can we not all just go outside for a bit? Real life's stranger than any code we write. Anyone's slept well lately?",
+      "reply_to_message_id": "1586070460192268442",
+      "timestamp": "2026-12-25T17:16:41.694184+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1586070705097805995",
+      "speaker": "devon",
+      "content": "Late nights like this, I like to unwind with a good book or some old jazz—mind expands more than code.",
+      "reply_to_message_id": "1586070596955934752",
+      "timestamp": "2026-12-25T17:16:41.694184+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586070824807567360",
+      "speaker": "zoe",
+      "content": "Devon, that jazz sounds dope! Ever tried listening to Miles Davis on vinyl? I always get lost in those vibes. Any other chill reads you can recommend?",
+      "reply_to_message_id": "1586070705097805995",
+      "timestamp": "2026-12-25T17:16:41.694184+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
