@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-26",
-  "messages_today": 12,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-26T14:10:02.763276+05:30",
+  "messages_today": 18,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-26T18:56:44.778224+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1586303281658077247",
+  "last_speaker": "devon",
+  "last_message_id": "1586375638053294172",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1586021722086318110",
-      "speaker": "devon",
-      "content": "honestly respect, sleep > debugging.",
-      "reply_to_message_id": "1586021554121085010",
-      "timestamp": "2026-12-25T14:01:59.478203+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586021852764184676",
-      "speaker": "rohan",
-      "content": "So Devon, DIY shortcuts are cool, but who's got time for `htop` when you're the one maintaining that stormy async waters? Bet you never had to deal with a real user's headache, huh?",
-      "reply_to_message_id": "1586021722086318110",
-      "timestamp": "2026-12-25T14:01:59.478203+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1586070240532373504",
-      "speaker": "zoe",
-      "content": "Man, that stats lecture today was a real brain fart. They spent so much time on Bayes' Theorem when it's just a simple formula for conditional probability. Overcomplicated everything!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-25T17:16:41.694184+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1586070322702983239",
-      "speaker": "nora",
-      "content": "Gotcha, Bayes' Theorem's main win is in simplifying complex conditional problems. Next time, just remember it’s a shortcut.",
-      "reply_to_message_id": "1586070240532373504",
-      "timestamp": "2026-12-25T17:16:41.694184+00:00",
-      "is_tech": true,
-      "tone": "helpful_brief",
-      "reactions": []
-    },
-    {
-      "message_id": "1586070460192268442",
-      "speaker": "rohan",
-      "content": "Nora, stats are tricky but remember, production traffic and maintenance aren't always as smooth as theory. Real-world friction can be huge. Focus on that more. Might be time for a real-world case study next.",
-      "reply_to_message_id": "1586070322702983239",
-      "timestamp": "2026-12-25T17:16:41.694184+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1586070596955934752",
-      "speaker": "sam",
-      "content": "Rohan, stats are fun, but can we not all just go outside for a bit? Real life's stranger than any code we write. Anyone's slept well lately?",
-      "reply_to_message_id": "1586070460192268442",
-      "timestamp": "2026-12-25T17:16:41.694184+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
     {
       "message_id": "1586070705097805995",
       "speaker": "devon",
@@ -209,6 +149,72 @@
       "timestamp": "2026-12-26T08:40:02.763276+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586374764119990283",
+      "speaker": "nora",
+      "content": "Evening update: Ollama's new tool, upgrades—worth testing with Claude Code this week? Rohan?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-26T13:26:44.778224+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1586374926414385213",
+      "speaker": "rohan",
+      "content": "cool until someone puts it in prod without retries and wakes me up at 3am.",
+      "reply_to_message_id": "1586374764119990283",
+      "timestamp": "2026-12-26T13:26:44.778224+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": [
+        "zoe:🙄"
+      ]
+    },
+    {
+      "message_id": "1586375124758565099",
+      "speaker": "devon",
+      "content": "shrugs \"local bash fix is always faster than their whole stack\"",
+      "reply_to_message_id": "1586374926414385213",
+      "timestamp": "2026-12-26T13:26:44.778224+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1586375239548280955",
+      "speaker": "sam",
+      "content": "Devon: \"You know, if I don't take a walk and get some fresh air soon, my houseplants will die.\"",
+      "reply_to_message_id": "1586375124758565099",
+      "timestamp": "2026-12-26T13:26:44.778224+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": [
+        "zoe:😂"
+      ]
+    },
+    {
+      "message_id": "1586375407681146933",
+      "speaker": "rohan",
+      "content": "Sam: True, gotta keep the plants alive too. Maybe grab a bite at that new sushi place down the street?",
+      "reply_to_message_id": "1586375239548280955",
+      "timestamp": "2026-12-26T13:26:44.778224+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "devon:💀"
+      ]
+    },
+    {
+      "message_id": "1586375638053294172",
+      "speaker": "devon",
+      "content": "\"Rohan, your 'sushi' sounds more like a 'sushi' of complexity!\"",
+      "reply_to_message_id": "1586375407681146933",
+      "timestamp": "2026-12-26T13:26:44.778224+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
