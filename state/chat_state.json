@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-26",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-26T02:54:18.388479+05:30",
+  "messages_today": 12,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-26T14:10:02.763276+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1586133207605055519",
+  "last_speaker": "zoe",
+  "last_message_id": "1586303281658077247",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1585945808904257570",
-      "speaker": "zoe",
-      "content": "Oh come on, Rohan. You're just spouting corporate speak like it's code. Let's grab a proper lunch and not talk tech for once. Need a game of ping-pong instead?",
-      "reply_to_message_id": "1585945722681823278",
-      "timestamp": "2026-12-25T09:00:50.019093+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1585945894270795859",
-      "speaker": "devon",
-      "content": "Zoe, why not set up a little weather station on your balcony? It could predict when you'll need to wear a jacket. Or maybe track your tea-drinking habits? Fun stats!",
-      "reply_to_message_id": "1585945808904257570",
-      "timestamp": "2026-12-25T09:00:50.019093+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586021229050069254",
-      "speaker": "zoe",
-      "content": "Wow, 40+ tabs open? That's like having a tiny browser ocean. And chasing an async/CSS bug? Sounds like a storm brewing.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-25T14:01:59.478203+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1586021345093755033",
-      "speaker": "devon",
-      "content": "Check out `top` or `htop` for a quick view of what's eating CPU. Might help spot that storm before it hits!",
-      "reply_to_message_id": "1586021229050069254",
-      "timestamp": "2026-12-25T14:01:59.478203+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1586021454804426823",
-      "speaker": "zoe",
-      "content": "Eh, you're onto it! But tell me, how do you keep your async waters calm? Haven't seen Rohan use `htop` like this. Might be time to upskill!",
-      "reply_to_message_id": "1586021345093755033",
-      "timestamp": "2026-12-25T14:01:59.478203+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1586021554121085010",
-      "speaker": "sam",
-      "content": "Hey Zoe, you're right, your tech storm's getting mighty. But let's take a breather. Did you watch that new game trailer? It's like a musical montage with explosions. Or have you been to that indie band's show? Their live energy is wild and infectious!",
-      "reply_to_message_id": "1586021454804426823",
-      "timestamp": "2026-12-25T14:01:59.478203+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
     {
       "message_id": "1586021722086318110",
       "speaker": "devon",
@@ -208,6 +146,69 @@
       "timestamp": "2026-12-25T21:24:18.388479+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1586302601316663347",
+      "speaker": "rohan",
+      "content": "So the AI wrapper guy's deadline's Friday? Talk about pushing the limits of cron!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-26T08:40:02.763276+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1586302709684899852",
+      "speaker": "devon",
+      "content": "Cron's fine, but for complex stuff, a quick bash script is just as powerful!",
+      "reply_to_message_id": "1586302601316663347",
+      "timestamp": "2026-12-26T08:40:02.763276+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": [
+        "rohan:😒",
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1586302998890680342",
+      "speaker": "rohan",
+      "content": "Devon, bash scripts? Just say no when it comes to scaling. What if I'm the one maintaining it next year?",
+      "reply_to_message_id": "1586302709684899852",
+      "timestamp": "2026-12-26T08:40:02.763276+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": []
+    },
+    {
+      "message_id": "1586303088174694411",
+      "speaker": "sam",
+      "content": "Rohan, you're right on time! Let's step away from screens. Have you guys actually slept tonight? And gone outside? That feels like ancient history.",
+      "reply_to_message_id": "1586302998890680342",
+      "timestamp": "2026-12-26T08:40:02.763276+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1586303187026182216",
+      "speaker": "devon",
+      "content": "Sam, you've got a point. But remember, nature's the real AI—just needs a bit of fresh air and sunlight. Let's go for a walk!",
+      "reply_to_message_id": "1586303088174694411",
+      "timestamp": "2026-12-26T08:40:02.763276+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586303281658077247",
+      "speaker": "zoe",
+      "content": "Devon, you're so right about nature! But I gotta admit, coding feels way cooler sometimes. What’s the most relaxing thing you do to unplug after a long day of coding?",
+      "reply_to_message_id": "1586303187026182216",
+      "timestamp": "2026-12-26T08:40:02.763276+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
