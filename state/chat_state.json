@@ -1,76 +1,13 @@
 {
-  "date_str": "2026-12-26",
-  "messages_today": 24,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-26T21:59:30.104498+05:30",
+  "date_str": "2026-12-27",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-27T01:44:39.896302+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1586421320571424943",
+  "last_speaker": "sam",
+  "last_message_id": "1586478034452746272",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1586133071571452025",
-      "speaker": "zoe",
-      "content": "Sounds like you're feeling the early bird callin'. Any plans for a cozy night in? Netflix & chill?",
-      "reply_to_message_id": "1586132932660039711",
-      "timestamp": "2026-12-25T21:24:18.388479+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1586133207605055519",
-      "speaker": "sam",
-      "content": "Yup, my cat's been watching me all night. Anyone got a better sleep tip than snuggling with a pet? Maybe a hot bath or some lavender?",
-      "reply_to_message_id": "1586133071571452025",
-      "timestamp": "2026-12-25T21:24:18.388479+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1586302601316663347",
-      "speaker": "rohan",
-      "content": "So the AI wrapper guy's deadline's Friday? Talk about pushing the limits of cron!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-26T08:40:02.763276+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1586302709684899852",
-      "speaker": "devon",
-      "content": "Cron's fine, but for complex stuff, a quick bash script is just as powerful!",
-      "reply_to_message_id": "1586302601316663347",
-      "timestamp": "2026-12-26T08:40:02.763276+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": [
-        "rohan:😒",
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1586302998890680342",
-      "speaker": "rohan",
-      "content": "Devon, bash scripts? Just say no when it comes to scaling. What if I'm the one maintaining it next year?",
-      "reply_to_message_id": "1586302709684899852",
-      "timestamp": "2026-12-26T08:40:02.763276+00:00",
-      "is_tech": true,
-      "tone": "guarded_coworker",
-      "reactions": []
-    },
-    {
-      "message_id": "1586303088174694411",
-      "speaker": "sam",
-      "content": "Rohan, you're right on time! Let's step away from screens. Have you guys actually slept tonight? And gone outside? That feels like ancient history.",
-      "reply_to_message_id": "1586302998890680342",
-      "timestamp": "2026-12-26T08:40:02.763276+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
     {
       "message_id": "1586303187026182216",
       "speaker": "devon",
@@ -215,6 +152,68 @@
       "timestamp": "2026-12-26T16:29:30.104498+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586477409161445397",
+      "speaker": "zoe",
+      "content": "Tbh, Docker/K8s seems like overkill for tiny apps. Anyone actually use it for small projects?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-26T20:14:39.896302+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1586477526560276491",
+      "speaker": "devon",
+      "content": "Think tiny containers, not VMs! Use Dockerfiles w/ lightweight images for quick prototyping.",
+      "reply_to_message_id": "1586477409161445397",
+      "timestamp": "2026-12-26T20:14:39.896302+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1586477658827526268",
+      "speaker": "zoe",
+      "content": "Rohan sounds cool but what about using Python for tiny projects? Anyone tried that?",
+      "reply_to_message_id": "1586477526560276491",
+      "timestamp": "2026-12-26T20:14:39.896302+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1586477787273764934",
+      "speaker": "sam",
+      "content": "Told ya, tiny containers are like those super-strong teabags. Sip your morning joe already, Zoe!",
+      "reply_to_message_id": "1586477658827526268",
+      "timestamp": "2026-12-26T20:14:39.896302+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1586477904970383532",
+      "speaker": "devon",
+      "content": "Late nights like this, I prefer a cozy cup of cocoa instead of staring at screens. Got any good recipes to share?",
+      "reply_to_message_id": "1586477787273764934",
+      "timestamp": "2026-12-26T20:14:39.896302+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586478034452746272",
+      "speaker": "sam",
+      "content": "Hey Devon, cocoa sounds yummy but how about we both take a 15 min walk in the park instead? Need some fresh air and real life stats.",
+      "reply_to_message_id": "1586477904970383532",
+      "timestamp": "2026-12-26T20:14:39.896302+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
