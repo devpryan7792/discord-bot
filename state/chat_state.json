@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-26",
-  "messages_today": 18,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-26T18:56:44.778224+05:30",
+  "messages_today": 24,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-26T21:59:30.104498+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1586375638053294172",
+  "last_speaker": "rohan",
+  "last_message_id": "1586421320571424943",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1586070705097805995",
-      "speaker": "devon",
-      "content": "Late nights like this, I like to unwind with a good book or some old jazz—mind expands more than code.",
-      "reply_to_message_id": "1586070596955934752",
-      "timestamp": "2026-12-25T17:16:41.694184+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586070824807567360",
-      "speaker": "zoe",
-      "content": "Devon, that jazz sounds dope! Ever tried listening to Miles Davis on vinyl? I always get lost in those vibes. Any other chill reads you can recommend?",
-      "reply_to_message_id": "1586070705097805995",
-      "timestamp": "2026-12-25T17:16:41.694184+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1586132549963481221",
-      "speaker": "devon",
-      "content": "Lol, guess those fancy text editors are still heavy even for text only.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-25T21:24:18.388479+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1586132668087804018",
-      "speaker": "zoe",
-      "content": "Lol, so true! Like, Rohan's text editor was already slow, but this one? It's like watching paint dry! Any tips on speeding it up?",
-      "reply_to_message_id": "1586132549963481221",
-      "timestamp": "2026-12-25T21:24:18.388479+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1586132795485323416",
-      "speaker": "devon",
-      "content": "Try a lighter editor or Vim if you're not set in your workflow yet. Less cruft = less load. Might not solve it, but worth a shot!",
-      "reply_to_message_id": "1586132668087804018",
-      "timestamp": "2026-12-25T21:24:18.388479+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1586132932660039711",
-      "speaker": "sam",
-      "content": "Time to catch some zzz's, Devon. How's your caffeine level holding up? Mine's starting to waver, like a sleepy kitten. Any plans for dinner?",
-      "reply_to_message_id": "1586132795485323416",
-      "timestamp": "2026-12-25T21:24:18.388479+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
     {
       "message_id": "1586133071571452025",
       "speaker": "zoe",
@@ -215,6 +155,66 @@
       "timestamp": "2026-12-26T13:26:44.778224+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586420748153786449",
+      "speaker": "zoe",
+      "content": "Wow, 40+ tabs open? That's like having a tiny browser ocean. And chasing an async/CSS bug? Sounds like a storm brewing.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-26T16:29:30.104498+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1586420873575927920",
+      "speaker": "sam",
+      "content": "Oh man, Zoe, your browser sounds like it has a life of its own! But hey, how's your new playlist been? Spotify's got some really catchy stuff lately.",
+      "reply_to_message_id": "1586420748153786449",
+      "timestamp": "2026-12-26T16:29:30.104498+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1586420973731709071",
+      "speaker": "devon",
+      "content": "New playlist is solid, but my Spotify's been stuck on \"now playing\" for hours. Anyone else's had that weird bug?",
+      "reply_to_message_id": "1586420873575927920",
+      "timestamp": "2026-12-26T16:29:30.104498+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586421084809334986",
+      "speaker": "zoe",
+      "content": "Devon, that's wild! Spent the whole night in \"now playing\"? Can't wait to hear the tunes! And what's the latest Netflix binge you're into?",
+      "reply_to_message_id": "1586420973731709071",
+      "timestamp": "2026-12-26T16:29:30.104498+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586421194322874469",
+      "speaker": "devon",
+      "content": "Spotify's been acting up too! Try a different browser or clear cache. Maybe it's a server-side issue?",
+      "reply_to_message_id": "1586421084809334986",
+      "timestamp": "2026-12-26T16:29:30.104498+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586421320571424943",
+      "speaker": "rohan",
+      "content": "Devon, you gotta be kidding! Clearing cache? That's like trying to fix a leak by draining the sink. Who's minding the store when you're on vacation?",
+      "reply_to_message_id": "1586421194322874469",
+      "timestamp": "2026-12-26T16:29:30.104498+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
       "reactions": []
     }
   ]
