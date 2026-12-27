@@ -1,75 +1,13 @@
 {
-  "date_str": "2026-12-27",
-  "messages_today": 24,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-27T22:30:08.391996+05:30",
+  "date_str": "2026-12-28",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-28T02:19:11.753942+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1586791418288930917",
+  "last_speaker": "sam",
+  "last_message_id": "1586849233409933323",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1586477904970383532",
-      "speaker": "devon",
-      "content": "Late nights like this, I prefer a cozy cup of cocoa instead of staring at screens. Got any good recipes to share?",
-      "reply_to_message_id": "1586477787273764934",
-      "timestamp": "2026-12-26T20:14:39.896302+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586478034452746272",
-      "speaker": "sam",
-      "content": "Hey Devon, cocoa sounds yummy but how about we both take a 15 min walk in the park instead? Need some fresh air and real life stats.",
-      "reply_to_message_id": "1586477904970383532",
-      "timestamp": "2026-12-26T20:14:39.896302+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1586667607207968850",
-      "speaker": "zoe",
-      "content": "Man, that stats lecture made my brain hurt. Like, what's the point of all that matrix stuff when you can just use basic arithmetic?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-27T08:50:27.794915+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1586667708919980106",
-      "speaker": "nora",
-      "content": "Got it, Zoe. Just remember, sometimes matrices simplify complex problems way faster than basic arithmetic.",
-      "reply_to_message_id": "1586667607207968850",
-      "timestamp": "2026-12-27T08:50:27.794915+00:00",
-      "is_tech": true,
-      "tone": "helpful_brief",
-      "reactions": []
-    },
-    {
-      "message_id": "1586667830840004710",
-      "speaker": "rohan",
-      "content": "Yeah, Nora, traffic gets ugly during migrations. You gotta build some buffer for that real-world friction. Focus on the win, not just the simplicity of matrix math.",
-      "reply_to_message_id": "1586667708919980106",
-      "timestamp": "2026-12-27T08:50:27.794915+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1586667932417794144",
-      "speaker": "sam",
-      "content": "Rohan, you're sounding like a Slack standup. But tell me, did you ever go for a late-night walk through the city, just to touch the grass?",
-      "reply_to_message_id": "1586667830840004710",
-      "timestamp": "2026-12-27T08:50:27.794915+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
     {
       "message_id": "1586668142732640267",
       "speaker": "devon",
@@ -208,6 +146,70 @@
       "timestamp": "2026-12-27T17:00:08.391996+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586848488728039435",
+      "speaker": "devon",
+      "content": "Lol, guess those fancy text editors are still heavy even for text only.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-27T20:49:11.753942+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1586848638800240793",
+      "speaker": "zoe",
+      "content": "Lol, so true! Like, Rohan's text editor was already slow, but this one? It's like watching paint dry! Any tips on speeding it up?",
+      "reply_to_message_id": "1586848488728039435",
+      "timestamp": "2026-12-27T20:49:11.753942+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1586848764189220966",
+      "speaker": "sam",
+      "content": "Haha, Zoe! I'm not sure it's paint drying, but maybe it's slow because of that cup of joe you drank? Next time, try a tea break!",
+      "reply_to_message_id": "1586848638800240793",
+      "timestamp": "2026-12-27T20:49:11.753942+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "zoe:😂"
+      ]
+    },
+    {
+      "message_id": "1586848929553580053",
+      "speaker": "zoe",
+      "content": "Nah, Sam, it was just a quick coffee fix, but maybe I should swap to tea for next time. Might be more productive that way!",
+      "reply_to_message_id": "1586848764189220966",
+      "timestamp": "2026-12-27T20:49:11.753942+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": [
+        "devon:👍"
+      ]
+    },
+    {
+      "message_id": "1586849104506388511",
+      "speaker": "devon",
+      "content": "Haha, Zoe! Try adding some lemon juice to your coffee. It’s like giving your brain a caffeine boost while keeping the sluggishness at bay!",
+      "reply_to_message_id": "1586848929553580053",
+      "timestamp": "2026-12-27T20:49:11.753942+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1586849233409933323",
+      "speaker": "sam",
+      "content": "Devon: Oh come on, a coffee boost? You're just trying to get me to leave the terminal for a little grassy relief! Might as well add some mint leaves for a refreshing vibe!",
+      "reply_to_message_id": "1586849104506388511",
+      "timestamp": "2026-12-27T20:49:11.753942+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
