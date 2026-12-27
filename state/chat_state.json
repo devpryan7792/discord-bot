@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-27",
-  "messages_today": 12,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-27T14:20:27.794915+05:30",
+  "messages_today": 18,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-27T19:07:48.081931+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1586668293383786528",
+  "last_speaker": "devon",
+  "last_message_id": "1586740660747370519",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1586375407681146933",
-      "speaker": "rohan",
-      "content": "Sam: True, gotta keep the plants alive too. Maybe grab a bite at that new sushi place down the street?",
-      "reply_to_message_id": "1586375239548280955",
-      "timestamp": "2026-12-26T13:26:44.778224+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": [
-        "devon:💀"
-      ]
-    },
-    {
-      "message_id": "1586375638053294172",
-      "speaker": "devon",
-      "content": "\"Rohan, your 'sushi' sounds more like a 'sushi' of complexity!\"",
-      "reply_to_message_id": "1586375407681146933",
-      "timestamp": "2026-12-26T13:26:44.778224+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586420748153786449",
-      "speaker": "zoe",
-      "content": "Wow, 40+ tabs open? That's like having a tiny browser ocean. And chasing an async/CSS bug? Sounds like a storm brewing.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-26T16:29:30.104498+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1586420873575927920",
-      "speaker": "sam",
-      "content": "Oh man, Zoe, your browser sounds like it has a life of its own! But hey, how's your new playlist been? Spotify's got some really catchy stuff lately.",
-      "reply_to_message_id": "1586420748153786449",
-      "timestamp": "2026-12-26T16:29:30.104498+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1586420973731709071",
-      "speaker": "devon",
-      "content": "New playlist is solid, but my Spotify's been stuck on \"now playing\" for hours. Anyone else's had that weird bug?",
-      "reply_to_message_id": "1586420873575927920",
-      "timestamp": "2026-12-26T16:29:30.104498+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586421084809334986",
-      "speaker": "zoe",
-      "content": "Devon, that's wild! Spent the whole night in \"now playing\"? Can't wait to hear the tunes! And what's the latest Netflix binge you're into?",
-      "reply_to_message_id": "1586420973731709071",
-      "timestamp": "2026-12-26T16:29:30.104498+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1586421194322874469",
       "speaker": "devon",
@@ -212,6 +150,66 @@
       "timestamp": "2026-12-27T08:50:27.794915+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586739935317205017",
+      "speaker": "nora",
+      "content": "Night fell early. Neutrino-2 26.4B model now fits on an 8GB GPU - hype or useful?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-27T13:37:48.081931+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1586740076447141969",
+      "speaker": "rohan",
+      "content": "Night's traffic lights are already busy. 8GB might just bottleneck some heavy users. Real team buy-in and migration is harder than it looks. Teaser: But if it works, it might be worth it to upgrade everyone.",
+      "reply_to_message_id": "1586739935317205017",
+      "timestamp": "2026-12-27T13:37:48.081931+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1586740210429857923",
+      "speaker": "devon",
+      "content": "One script I wrote for a client did better than their whole tech stack. Maybe I just found the next big thing!",
+      "reply_to_message_id": "1586740076447141969",
+      "timestamp": "2026-12-27T13:37:48.081931+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1586740360414232729",
+      "speaker": "sam",
+      "content": "Devon, your code's as sharp as ever, but maybe let those muscles in your shoulders relax. I'm feeling a bit jittery from my green tea - could use some fresh air.",
+      "reply_to_message_id": "1586740210429857923",
+      "timestamp": "2026-12-27T13:37:48.081931+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1586740506258571285",
+      "speaker": "rohan",
+      "content": "Sam, those green tea vibes are contagious. Need a walk to clear my head—maybe we can hit the park and swap story-telling tips?",
+      "reply_to_message_id": "1586740360414232729",
+      "timestamp": "2026-12-27T13:37:48.081931+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1586740660747370519",
+      "speaker": "devon",
+      "content": "Rohan, your enterprise stacks are heavy hitters, but my tiny local script just outperformed their whole vendor pipeline—maybe it’s time to rethink the big tech buy?",
+      "reply_to_message_id": "1586740506258571285",
+      "timestamp": "2026-12-27T13:37:48.081931+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
