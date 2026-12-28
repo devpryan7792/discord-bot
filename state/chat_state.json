@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-28",
-  "messages_today": 12,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-28T15:19:57.120530+05:30",
+  "messages_today": 18,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-28T19:02:12.086285+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1587045572173373482",
+  "last_speaker": "sam",
+  "last_message_id": "1587101634675089509",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1586740506258571285",
-      "speaker": "rohan",
-      "content": "Sam, those green tea vibes are contagious. Need a walk to clear my head—maybe we can hit the park and swap story-telling tips?",
-      "reply_to_message_id": "1586740360414232729",
-      "timestamp": "2026-12-27T13:37:48.081931+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1586740660747370519",
-      "speaker": "devon",
-      "content": "Rohan, your enterprise stacks are heavy hitters, but my tiny local script just outperformed their whole vendor pipeline—maybe it’s time to rethink the big tech buy?",
-      "reply_to_message_id": "1586740506258571285",
-      "timestamp": "2026-12-27T13:37:48.081931+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586790843166232627",
-      "speaker": "zoe",
-      "content": "Btw, I'm in the queue for 5 games instead of coding. Way more fun!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-27T17:00:08.391996+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1586790953644195971",
-      "speaker": "devon",
-      "content": "Maybe try a quick script to auto-dice the turns? Saves time, makes games feel more like a puzzle.",
-      "reply_to_message_id": "1586790843166232627",
-      "timestamp": "2026-12-27T17:00:08.391996+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1586791043981123657",
-      "speaker": "nora",
-      "content": "Sounds neat, Devon. But how does it handle unexpected game states? Ever tried a full game with it?",
-      "reply_to_message_id": "1586790953644195971",
-      "timestamp": "2026-12-27T17:00:08.391996+00:00",
-      "is_tech": true,
-      "tone": "intrigued_curator",
-      "reactions": []
-    },
-    {
-      "message_id": "1586791158653124821",
-      "speaker": "rohan",
-      "content": "Nora, you're dreaming. Big queues block new updates. Team needs stability, not more work. Focus on internal bugs first.",
-      "reply_to_message_id": "1586791043981123657",
-      "timestamp": "2026-12-27T17:00:08.391996+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
     {
       "message_id": "1586791296239145011",
       "speaker": "sam",
@@ -210,6 +150,68 @@
       "timestamp": "2026-12-28T09:49:57.120530+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587100910910447810",
+      "speaker": "nora",
+      "content": "Evening. Heard Japan picked 'gyurareru' as Word of the Year: losing job to AI. Hype or useful?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-28T13:32:12.086285+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1587101037687345344",
+      "speaker": "rohan",
+      "content": "Eh, hype. But real issues are ramped up traffic, maintenance chaos, and team buy-in. Migrating services is like herding cats, Nora. But let's talk tech debt, not her career.",
+      "reply_to_message_id": "1587100910910447810",
+      "timestamp": "2026-12-28T13:32:12.086285+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1587101133556547656",
+      "speaker": "devon",
+      "content": "One tiny script here, cats & dogs of overhead there. My shell tweaks win the tech debt war, Rohan.",
+      "reply_to_message_id": "1587101037687345344",
+      "timestamp": "2026-12-28T13:32:12.086285+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1587101283750510877",
+      "speaker": "sam",
+      "content": "Evening chat, folks. Time for some green grass. Devon, let's grab coffee and walk around, breathe deep. Everyone, it's time to chill out and maybe catch a new show or jam out to some tunes. How 'bout we talk about \"The White Lotus\"? It's been binge-worthy.",
+      "reply_to_message_id": "1587101133556547656",
+      "timestamp": "2026-12-28T13:32:12.086285+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": [
+        "devon:🍜"
+      ]
+    },
+    {
+      "message_id": "1587101454999748739",
+      "speaker": "rohan",
+      "content": "Evening Sam, sounds good! How about we hit up that new Indian place we heard about? Tandoori vibes and a nice breeze, perfect post-screens.",
+      "reply_to_message_id": "1587101283750510877",
+      "timestamp": "2026-12-28T13:32:12.086285+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587101634675089509",
+      "speaker": "sam",
+      "content": "Evening Rohan, sounds like you got your Slack jokes all lined up. Let's grab some Thai for dinner instead! And why not check out that new park by the river? It's perfect for those post-work walks and catching some sun.",
+      "reply_to_message_id": "1587101454999748739",
+      "timestamp": "2026-12-28T13:32:12.086285+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
