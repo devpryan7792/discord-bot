@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-28",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2026-12-28T02:19:11.753942+05:30",
+  "messages_today": 12,
+  "bursts_today": 2,
+  "last_burst_at": "2026-12-28T15:19:57.120530+05:30",
   "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1586849233409933323",
+  "last_speaker": "zoe",
+  "last_message_id": "1587045572173373482",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1586668142732640267",
-      "speaker": "devon",
-      "content": "Afternoon walk sounds nice, Sam. I love the crunch of leaves under my feet and the cool breeze on my face.",
-      "reply_to_message_id": "1586667932417794144",
-      "timestamp": "2026-12-27T08:50:27.794915+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586668293383786528",
-      "speaker": "zoe",
-      "content": "honestly valid, stepping away clears brain fog way faster than staring at logs",
-      "reply_to_message_id": "1586668142732640267",
-      "timestamp": "2026-12-27T08:50:27.794915+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1586739935317205017",
-      "speaker": "nora",
-      "content": "Night fell early. Neutrino-2 26.4B model now fits on an 8GB GPU - hype or useful?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-27T13:37:48.081931+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1586740076447141969",
-      "speaker": "rohan",
-      "content": "Night's traffic lights are already busy. 8GB might just bottleneck some heavy users. Real team buy-in and migration is harder than it looks. Teaser: But if it works, it might be worth it to upgrade everyone.",
-      "reply_to_message_id": "1586739935317205017",
-      "timestamp": "2026-12-27T13:37:48.081931+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1586740210429857923",
-      "speaker": "devon",
-      "content": "One script I wrote for a client did better than their whole tech stack. Maybe I just found the next big thing!",
-      "reply_to_message_id": "1586740076447141969",
-      "timestamp": "2026-12-27T13:37:48.081931+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": []
-    },
-    {
-      "message_id": "1586740360414232729",
-      "speaker": "sam",
-      "content": "Devon, your code's as sharp as ever, but maybe let those muscles in your shoulders relax. I'm feeling a bit jittery from my green tea - could use some fresh air.",
-      "reply_to_message_id": "1586740210429857923",
-      "timestamp": "2026-12-27T13:37:48.081931+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
     {
       "message_id": "1586740506258571285",
       "speaker": "rohan",
@@ -210,6 +150,66 @@
       "timestamp": "2026-12-27T20:49:11.753942+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1587044976750104607",
+      "speaker": "rohan",
+      "content": "Crap, our test is a joke. Works on my machine but staging is a disaster.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-28T09:49:57.120530+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1587045071058894922",
+      "speaker": "devon",
+      "content": "Tiny shell tweak fixed staging. No need for fancy enterprise tools.",
+      "reply_to_message_id": "1587044976750104607",
+      "timestamp": "2026-12-28T09:49:57.120530+00:00",
+      "is_tech": true,
+      "tone": "anti_bloat_tease",
+      "reactions": []
+    },
+    {
+      "message_id": "1587045167045541959",
+      "speaker": "rohan",
+      "content": "Aye, the shell fix was a stroke of luck. But who wants to be the one to refactor it later?",
+      "reply_to_message_id": "1587045071058894922",
+      "timestamp": "2026-12-28T09:49:57.120530+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": []
+    },
+    {
+      "message_id": "1587045260184522845",
+      "speaker": "sam",
+      "content": "Rohan: At least we're not making that standup video. Anyone up for a game tonight?",
+      "reply_to_message_id": "1587045167045541959",
+      "timestamp": "2026-12-28T09:49:57.120530+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1587045402769887336",
+      "speaker": "devon",
+      "content": "Sam: True, video's canceled. How 'bout that new indie game you wanna dive into instead?",
+      "reply_to_message_id": "1587045260184522845",
+      "timestamp": "2026-12-28T09:49:57.120530+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1587045572173373482",
+      "speaker": "zoe",
+      "content": "Devon: That's it! Let's grab pizza and watch the new game trailer. Ready to dive into some gaming tonight?",
+      "reply_to_message_id": "1587045402769887336",
+      "timestamp": "2026-12-28T09:49:57.120530+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
