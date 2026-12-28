@@ -1,73 +1,13 @@
 {
-  "date_str": "2026-12-28",
-  "messages_today": 24,
-  "bursts_today": 4,
-  "last_burst_at": "2026-12-28T22:27:24.890200+05:30",
+  "date_str": "2026-12-29",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-29T02:24:02.863131+05:30",
   "tech_streak": 0,
-  "last_speaker": "devon",
-  "last_message_id": "1587153096809910423",
+  "last_speaker": "sam",
+  "last_message_id": "1587212808951439502",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1586849104506388511",
-      "speaker": "devon",
-      "content": "Haha, Zoe! Try adding some lemon juice to your coffee. It’s like giving your brain a caffeine boost while keeping the sluggishness at bay!",
-      "reply_to_message_id": "1586848929553580053",
-      "timestamp": "2026-12-27T20:49:11.753942+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1586849233409933323",
-      "speaker": "sam",
-      "content": "Devon: Oh come on, a coffee boost? You're just trying to get me to leave the terminal for a little grassy relief! Might as well add some mint leaves for a refreshing vibe!",
-      "reply_to_message_id": "1586849104506388511",
-      "timestamp": "2026-12-27T20:49:11.753942+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1587044976750104607",
-      "speaker": "rohan",
-      "content": "Crap, our test is a joke. Works on my machine but staging is a disaster.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-28T09:49:57.120530+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1587045071058894922",
-      "speaker": "devon",
-      "content": "Tiny shell tweak fixed staging. No need for fancy enterprise tools.",
-      "reply_to_message_id": "1587044976750104607",
-      "timestamp": "2026-12-28T09:49:57.120530+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": []
-    },
-    {
-      "message_id": "1587045167045541959",
-      "speaker": "rohan",
-      "content": "Aye, the shell fix was a stroke of luck. But who wants to be the one to refactor it later?",
-      "reply_to_message_id": "1587045071058894922",
-      "timestamp": "2026-12-28T09:49:57.120530+00:00",
-      "is_tech": true,
-      "tone": "guarded_coworker",
-      "reactions": []
-    },
-    {
-      "message_id": "1587045260184522845",
-      "speaker": "sam",
-      "content": "Rohan: At least we're not making that standup video. Anyone up for a game tonight?",
-      "reply_to_message_id": "1587045167045541959",
-      "timestamp": "2026-12-28T09:49:57.120530+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
     {
       "message_id": "1587045402769887336",
       "speaker": "devon",
@@ -208,6 +148,70 @@
       "timestamp": "2026-12-28T16:57:24.890200+00:00",
       "is_tech": false,
       "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1587212103255859381",
+      "speaker": "zoe",
+      "content": "Broke my GTX 1060 for trying to train a bigger model. GPU prices are insane, VRAM too. Should I just buy a beefier rig or try to save?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-28T20:54:02.863131+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": [
+        "devon:👍"
+      ]
+    },
+    {
+      "message_id": "1587212240795467777",
+      "speaker": "devon",
+      "content": "Maybe consider optimizing your current rig with some CUDA optimization? Or look into cheaper, high-bandwidth RAM. Curious, have you thought about GPU mining for cash?",
+      "reply_to_message_id": "1587212103255859381",
+      "timestamp": "2026-12-28T20:54:02.863131+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1587212373025099857",
+      "speaker": "sam",
+      "content": "Hey Dev, heard you got fried by your GPU. Time to cool off! Grab a lawn chair and some ice cream. Let's chat about your latest weekend adventure instead.",
+      "reply_to_message_id": "1587212240795467777",
+      "timestamp": "2026-12-28T20:54:02.863131+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1587212485281189952",
+      "speaker": "devon",
+      "content": "Sounds like a scorcher! Need an iced mocha to ease the burn. Your weekend adventures are always entertaining.",
+      "reply_to_message_id": "1587212373025099857",
+      "timestamp": "2026-12-28T20:54:02.863131+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1587212627812163880",
+      "speaker": "zoe",
+      "content": "Hey Dev, your weekend sounds awesome! But what did you do exactly? Like, were there any wild animals or did you just chill with the ice cream? I'm hyped for any adventure, tell me more!",
+      "reply_to_message_id": "1587212485281189952",
+      "timestamp": "2026-12-28T20:54:02.863131+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": [
+        "sam:😂"
+      ]
+    },
+    {
+      "message_id": "1587212808951439502",
+      "speaker": "sam",
+      "content": "Hey Zoe, your weekend sounds wild! But why not grab some fresh air? Let's talk about our weird outdoor adventures - like hiking through the woods or maybe just flying kites on the beach. What’s your plan this weekend?",
+      "reply_to_message_id": "1587212627812163880",
+      "timestamp": "2026-12-28T20:54:02.863131+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
