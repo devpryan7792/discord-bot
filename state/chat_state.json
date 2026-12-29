@@ -1,73 +1,13 @@
 {
   "date_str": "2026-12-29",
-  "messages_today": 13,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-29T15:07:28.772981+05:30",
+  "messages_today": 19,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-29T18:24:21.518858+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1587404831180591250",
+  "last_speaker": "sam",
+  "last_message_id": "1587454337590755450",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1587101634675089509",
-      "speaker": "sam",
-      "content": "Evening Rohan, sounds like you got your Slack jokes all lined up. Let's grab some Thai for dinner instead! And why not check out that new park by the river? It's perfect for those post-work walks and catching some sun.",
-      "reply_to_message_id": "1587101454999748739",
-      "timestamp": "2026-12-28T13:32:12.086285+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1587152544394649611",
-      "speaker": "zoe",
-      "content": "Did anyone finish their side project or just keep tweaking? I'm still in the coding trenches!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-28T16:57:24.890200+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1587152631594361096",
-      "speaker": "devon",
-      "content": "Just read about the power of 'code smell'. Sometimes stepping back helps spot those tricky parts.",
-      "reply_to_message_id": "1587152544394649611",
-      "timestamp": "2026-12-28T16:57:24.890200+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1587152764251938959",
-      "speaker": "zoe",
-      "content": "Yaaas! That's a game-changer, Devon! And you're right, Rohan needs to chill down. But seriously, any tips for spotting code smells early?",
-      "reply_to_message_id": "1587152631594361096",
-      "timestamp": "2026-12-28T16:57:24.890200+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1587152872137818325",
-      "speaker": "sam",
-      "content": "Zoe: Oh, code smells, right? But hey, how's your new tea habit going? I can barely stand the caffeine in the morning!",
-      "reply_to_message_id": "1587152764251938959",
-      "timestamp": "2026-12-28T16:57:24.890200+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1587152996289220720",
-      "speaker": "rohan",
-      "content": "Sam, your tea sounds refreshing! I'm trying a new hobby - amateur gardening. Plants are so calming.",
-      "reply_to_message_id": "1587152872137818325",
-      "timestamp": "2026-12-28T16:57:24.890200+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1587153096809910423",
       "speaker": "devon",
@@ -210,6 +150,68 @@
       "timestamp": "2026-12-29T09:37:28.772981+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587453759599026317",
+      "speaker": "zoe",
+      "content": "Crazy how GPU prices keep going up but VRAM stays flat. Trying to run a big model on my old RTX 3060 feels so lame now.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-29T12:54:21.518858+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1587453836782604411",
+      "speaker": "devon",
+      "content": "Check out this tiny script I wrote for dynamic RAM scaling on Linux. Might help your old GPU feel less like a relic.",
+      "reply_to_message_id": "1587453759599026317",
+      "timestamp": "2026-12-29T12:54:21.518858+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": [
+        "sam:💀"
+      ]
+    },
+    {
+      "message_id": "1587454033248133163",
+      "speaker": "zoe",
+      "content": "Wow, that sounds super dope Devon! Can't wait to see this in action. How did you even find the time to write something so cool? It’s like a game-changer for old GPUs!",
+      "reply_to_message_id": "1587453836782604411",
+      "timestamp": "2026-12-29T12:54:21.518858+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1587454109651566646",
+      "speaker": "sam",
+      "content": "Hey Zoe, you know what? I really wanna know, did you guys actually step outside today? Or did you stay glued to your screens all night coding?",
+      "reply_to_message_id": "1587454033248133163",
+      "timestamp": "2026-12-29T12:54:21.518858+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1587454208737681500",
+      "speaker": "devon",
+      "content": "Yeah Sam, I bet you didn't. But you know what's worse? Staying inside all day when the sunset looks so pretty out the window.",
+      "reply_to_message_id": "1587454109651566646",
+      "timestamp": "2026-12-29T12:54:21.518858+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1587454337590755450",
+      "speaker": "sam",
+      "content": "Devon, you're so serious! Can't we just take a 15-minute walk and look at the stars tonight? Or maybe grab a coffee and chat outside? How about it?",
+      "reply_to_message_id": "1587454208737681500",
+      "timestamp": "2026-12-29T12:54:21.518858+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
