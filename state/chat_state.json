@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-29",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-29T05:26:32.415072+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1587258009745358909",
+  "messages_today": 13,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-29T15:07:28.772981+05:30",
+  "tech_streak": 0,
+  "last_speaker": "rohan",
+  "last_message_id": "1587404831180591250",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1587045572173373482",
-      "speaker": "zoe",
-      "content": "Devon: That's it! Let's grab pizza and watch the new game trailer. Ready to dive into some gaming tonight?",
-      "reply_to_message_id": "1587045402769887336",
-      "timestamp": "2026-12-28T09:49:57.120530+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1587100910910447810",
-      "speaker": "nora",
-      "content": "Evening. Heard Japan picked 'gyurareru' as Word of the Year: losing job to AI. Hype or useful?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-28T13:32:12.086285+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1587101037687345344",
-      "speaker": "rohan",
-      "content": "Eh, hype. But real issues are ramped up traffic, maintenance chaos, and team buy-in. Migrating services is like herding cats, Nora. But let's talk tech debt, not her career.",
-      "reply_to_message_id": "1587100910910447810",
-      "timestamp": "2026-12-28T13:32:12.086285+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1587101133556547656",
-      "speaker": "devon",
-      "content": "One tiny script here, cats & dogs of overhead there. My shell tweaks win the tech debt war, Rohan.",
-      "reply_to_message_id": "1587101037687345344",
-      "timestamp": "2026-12-28T13:32:12.086285+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": []
-    },
-    {
-      "message_id": "1587101283750510877",
-      "speaker": "sam",
-      "content": "Evening chat, folks. Time for some green grass. Devon, let's grab coffee and walk around, breathe deep. Everyone, it's time to chill out and maybe catch a new show or jam out to some tunes. How 'bout we talk about \"The White Lotus\"? It's been binge-worthy.",
-      "reply_to_message_id": "1587101133556547656",
-      "timestamp": "2026-12-28T13:32:12.086285+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1587101454999748739",
-      "speaker": "rohan",
-      "content": "Evening Sam, sounds good! How about we hit up that new Indian place we heard about? Tandoori vibes and a nice breeze, perfect post-screens.",
-      "reply_to_message_id": "1587101283750510877",
-      "timestamp": "2026-12-28T13:32:12.086285+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1587101634675089509",
       "speaker": "sam",
@@ -212,6 +150,66 @@
       "timestamp": "2026-12-28T23:56:32.415072+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1587404224948604989",
+      "speaker": "sam",
+      "content": "Aw yeah, my monitor's still on past midnight every day. Can't sleep with it off. What about you, do you power down?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-29T09:37:28.772981+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1587404333761175604",
+      "speaker": "zoe",
+      "content": "Yikes, mine's the same, always left on. But I do sleep with a fan on. Bet you can't.",
+      "reply_to_message_id": "1587404224948604989",
+      "timestamp": "2026-12-29T09:37:28.772981+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587404461586911317",
+      "speaker": "devon",
+      "content": "Sounds like you two have some tech issues. How about setting a 10pm reminder to turn off the monitor? Might help.",
+      "reply_to_message_id": "1587404333761175604",
+      "timestamp": "2026-12-29T09:37:28.772981+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1587404583737630742",
+      "speaker": "zoe",
+      "content": "Sounds legit, Devon! I'm setting one right now. Got a new game to pre-load, wanna join me?",
+      "reply_to_message_id": "1587404461586911317",
+      "timestamp": "2026-12-29T09:37:28.772981+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587404720534855702",
+      "speaker": "sam",
+      "content": "Aw, Zoe, you gotta stop coding so late! How about we catch up on your latest weird coffee order or outdoor adventures instead?",
+      "reply_to_message_id": "1587404583737630742",
+      "timestamp": "2026-12-29T09:37:28.772981+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1587404831180591250",
+      "speaker": "rohan",
+      "content": "Sam: True, gotta give my eyes a rest. Maybe we can hike this weekend? New trails I wanna explore.",
+      "reply_to_message_id": "1587404720534855702",
+      "timestamp": "2026-12-29T09:37:28.772981+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
       "reactions": []
     }
   ]
