@@ -1,73 +1,13 @@
 {
-  "date_str": "2026-12-29",
-  "messages_today": 25,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-29T22:16:20.272038+05:30",
+  "date_str": "2026-12-30",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2026-12-30T01:29:44.203063+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1587512870768353494",
+  "last_speaker": "devon",
+  "last_message_id": "1587561362937085984",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1587212808951439502",
-      "speaker": "sam",
-      "content": "Hey Zoe, your weekend sounds wild! But why not grab some fresh air? Let's talk about our weird outdoor adventures - like hiking through the woods or maybe just flying kites on the beach. What’s your plan this weekend?",
-      "reply_to_message_id": "1587212627812163880",
-      "timestamp": "2026-12-28T20:54:02.863131+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1587258009745358909",
-      "speaker": "devon",
-      "content": "Checking out a new `sed` tweak for faster config diffs - love the speed!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-28T23:56:32.415072+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1587404224948604989",
-      "speaker": "sam",
-      "content": "Aw yeah, my monitor's still on past midnight every day. Can't sleep with it off. What about you, do you power down?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-29T09:37:28.772981+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1587404333761175604",
-      "speaker": "zoe",
-      "content": "Yikes, mine's the same, always left on. But I do sleep with a fan on. Bet you can't.",
-      "reply_to_message_id": "1587404224948604989",
-      "timestamp": "2026-12-29T09:37:28.772981+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1587404461586911317",
-      "speaker": "devon",
-      "content": "Sounds like you two have some tech issues. How about setting a 10pm reminder to turn off the monitor? Might help.",
-      "reply_to_message_id": "1587404333761175604",
-      "timestamp": "2026-12-29T09:37:28.772981+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1587404583737630742",
-      "speaker": "zoe",
-      "content": "Sounds legit, Devon! I'm setting one right now. Got a new game to pre-load, wanna join me?",
-      "reply_to_message_id": "1587404461586911317",
-      "timestamp": "2026-12-29T09:37:28.772981+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1587404720534855702",
       "speaker": "sam",
@@ -212,6 +152,66 @@
       "timestamp": "2026-12-29T16:46:20.272038+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587560815404261583",
+      "speaker": "zoe",
+      "content": "Did anyone finish their side project or just keep tweaking? I'm still in the coding trenches!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-29T19:59:44.203063+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1587560917510529106",
+      "speaker": "sam",
+      "content": "Late nights like this, I just kept playing endless coffee cups and tea sets with my roommate. Might join you in coding wars next time!",
+      "reply_to_message_id": "1587560815404261583",
+      "timestamp": "2026-12-29T19:59:44.203063+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1587561003087036529",
+      "speaker": "zoe",
+      "content": "Lmao coffee tea talks are always fun, but I'm craving some pizza!",
+      "reply_to_message_id": "1587560917510529106",
+      "timestamp": "2026-12-29T19:59:44.203063+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587561132019810345",
+      "speaker": "devon",
+      "content": "Sounds like you're in the right spirit for pizza. Maybe try a new sauce tonight - like pesto or buffalo for a change!",
+      "reply_to_message_id": "1587561003087036529",
+      "timestamp": "2026-12-29T19:59:44.203063+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1587561265318985784",
+      "speaker": "sam",
+      "content": "Devon, you always find ways to make coding sound like a breeze! But seriously, let's grab some fresh air. How about we walk by the park and catch a sunset? My feet could really use some grass right now!",
+      "reply_to_message_id": "1587561132019810345",
+      "timestamp": "2026-12-29T19:59:44.203063+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1587561362937085984",
+      "speaker": "devon",
+      "content": "Sounds good, Sam. Maybe we could even catch a firefly if the stars are out! Let's grab those feet some grass and enjoy the night!",
+      "reply_to_message_id": "1587561265318985784",
+      "timestamp": "2026-12-29T19:59:44.203063+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
       "reactions": []
     }
   ]
