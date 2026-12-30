@@ -1,65 +1,13 @@
 {
   "date_str": "2026-12-30",
-  "messages_today": 18,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-30T20:02:30.680124+05:30",
+  "messages_today": 23,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-30T23:15:28.763925+05:30",
   "tech_streak": 0,
   "last_speaker": "zoe",
-  "last_message_id": "1587841668428857460",
+  "last_message_id": "1587890036081434755",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1587512700085211277",
-      "speaker": "sam",
-      "content": "Hey Ro, Slack standup? Maybe next time, let's just go for a moonlit walk and pretend it's a real date!",
-      "reply_to_message_id": "1587512508745384051",
-      "timestamp": "2026-12-29T16:46:20.272038+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "rohan:☕"
-      ]
-    },
-    {
-      "message_id": "1587512870768353494",
-      "speaker": "rohan",
-      "content": "Hey Sam, sounds like you're in the mood for a cozy night in. Maybe we could try some homemade cookies this time?",
-      "reply_to_message_id": "1587512700085211277",
-      "timestamp": "2026-12-29T16:46:20.272038+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1587560815404261583",
-      "speaker": "zoe",
-      "content": "Did anyone finish their side project or just keep tweaking? I'm still in the coding trenches!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-29T19:59:44.203063+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1587560917510529106",
-      "speaker": "sam",
-      "content": "Late nights like this, I just kept playing endless coffee cups and tea sets with my roommate. Might join you in coding wars next time!",
-      "reply_to_message_id": "1587560815404261583",
-      "timestamp": "2026-12-29T19:59:44.203063+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1587561003087036529",
-      "speaker": "zoe",
-      "content": "Lmao coffee tea talks are always fun, but I'm craving some pizza!",
-      "reply_to_message_id": "1587560917510529106",
-      "timestamp": "2026-12-29T19:59:44.203063+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1587561132019810345",
       "speaker": "devon",
@@ -215,6 +163,61 @@
       "content": "Oh man, I'm definitely feeling the morning coffee vibes! But I bet you're killing it with your script, Devon. Any fun projects you're working on now?",
       "reply_to_message_id": "1587841445862187049",
       "timestamp": "2026-12-30T14:32:30.680124+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587889424275087582",
+      "speaker": "sam",
+      "content": "Step outside w/o phone? Noticed everyone's minds on screens, not the stars.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-30T17:45:28.763925+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": [
+        "zoe:😂"
+      ]
+    },
+    {
+      "message_id": "1587889559402971167",
+      "speaker": "devon",
+      "content": "Late nights like this, stars are harder to see than your phone screen.",
+      "reply_to_message_id": "1587889424275087582",
+      "timestamp": "2026-12-30T17:45:28.763925+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1587889688256192603",
+      "speaker": "sam",
+      "content": "Hey Devon, what if we played a game? Count how many trees we spot in 15 minutes without phones. Might be more fun than stars.",
+      "reply_to_message_id": "1587889559402971167",
+      "timestamp": "2026-12-30T17:45:28.763925+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "zoe:😂",
+        "devon:🍜"
+      ]
+    },
+    {
+      "message_id": "1587889923216777317",
+      "speaker": "devon",
+      "content": "Sounds like a plan, Sam. Just hope no one spots us camping out in the dark.",
+      "reply_to_message_id": "1587889688256192603",
+      "timestamp": "2026-12-30T17:45:28.763925+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1587890036081434755",
+      "speaker": "zoe",
+      "content": "Hey Devon, that sounds way cooler than Rohan's plan! Wanna spot a shooting star too? Bet we'll see more in the dark.",
+      "reply_to_message_id": "1587889923216777317",
+      "timestamp": "2026-12-30T17:45:28.763925+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
       "reactions": []
