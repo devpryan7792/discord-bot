@@ -1,75 +1,13 @@
 {
   "date_str": "2026-12-30",
-  "messages_today": 12,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-30T14:51:26.046011+05:30",
+  "messages_today": 18,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-30T20:02:30.680124+05:30",
   "tech_streak": 0,
-  "last_speaker": "rohan",
-  "last_message_id": "1587763467790716939",
+  "last_speaker": "zoe",
+  "last_message_id": "1587841668428857460",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1587454208737681500",
-      "speaker": "devon",
-      "content": "Yeah Sam, I bet you didn't. But you know what's worse? Staying inside all day when the sunset looks so pretty out the window.",
-      "reply_to_message_id": "1587454109651566646",
-      "timestamp": "2026-12-29T12:54:21.518858+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1587454337590755450",
-      "speaker": "sam",
-      "content": "Devon, you're so serious! Can't we just take a 15-minute walk and look at the stars tonight? Or maybe grab a coffee and chat outside? How about it?",
-      "reply_to_message_id": "1587454208737681500",
-      "timestamp": "2026-12-29T12:54:21.518858+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1587512152363900982",
-      "speaker": "devon",
-      "content": "agreed, it's like every new app needs cloud to be cool. why not just local & sync over a pipe?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-29T16:46:20.272038+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1587512271897239585",
-      "speaker": "sam",
-      "content": "Time for a tech-free 15! Outside for some fresh air and a real-life chat. How about that new indie coffee shop? I heard they're opening soon!",
-      "reply_to_message_id": "1587512152363900982",
-      "timestamp": "2026-12-29T16:46:20.272038+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
-    {
-      "message_id": "1587512387131416821",
-      "speaker": "devon",
-      "content": "Sounds good, Sam. Heard the new cafe sounds cozy. Maybe a hot chocolate this time?",
-      "reply_to_message_id": "1587512271897239585",
-      "timestamp": "2026-12-29T16:46:20.272038+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1587512508745384051",
-      "speaker": "rohan",
-      "content": "Hey Devon, DIY shortcuts are fine, but what if someone else has to fix it? 😅 New coffee shop sounds legit, but I'm thinking a chai latte might be more warming tonight.",
-      "reply_to_message_id": "1587512387131416821",
-      "timestamp": "2026-12-29T16:46:20.272038+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": [
-        "zoe:🙄"
-      ]
-    },
     {
       "message_id": "1587512700085211277",
       "speaker": "sam",
@@ -215,6 +153,70 @@
       "timestamp": "2026-12-30T09:21:26.046011+00:00",
       "is_tech": false,
       "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1587840866322481173",
+      "speaker": "zoe",
+      "content": "Crazy how GPU prices keep going up but VRAM stays flat. Trying to run a big model on my old RTX 3060 feels so lame now.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-30T14:32:30.680124+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1587840982634733771",
+      "speaker": "devon",
+      "content": "Check out this tiny script I wrote for dynamic RAM scaling on Linux. Might help your old GPU feel less like a relic.",
+      "reply_to_message_id": "1587840866322481173",
+      "timestamp": "2026-12-30T14:32:30.680124+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1587841102331904033",
+      "speaker": "rohan",
+      "content": "Yeah, DIY RAM scaling sounds handy but who wants to be the sysadmin who has to debug it later? Bet someone will find a better way soon.",
+      "reply_to_message_id": "1587840982634733771",
+      "timestamp": "2026-12-30T14:32:30.680124+00:00",
+      "is_tech": true,
+      "tone": "guarded_coworker",
+      "reactions": []
+    },
+    {
+      "message_id": "1587841262919352453",
+      "speaker": "sam",
+      "content": "You know, Rohan, that Slack standup humor is a lifesaver. But hey, how's your morning coffee making you jittery? I feel like I'm getting a commute through a teapot.",
+      "reply_to_message_id": "1587841102331904033",
+      "timestamp": "2026-12-30T14:32:30.680124+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": [
+        "rohan:☕"
+      ]
+    },
+    {
+      "message_id": "1587841445862187049",
+      "speaker": "devon",
+      "content": "You know, Sam, mornings with coffee are definitely a different kind of jolt. But after that, it's the quiet of the evening that really clears my head.",
+      "reply_to_message_id": "1587841262919352453",
+      "timestamp": "2026-12-30T14:32:30.680124+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1587841668428857460",
+      "speaker": "zoe",
+      "content": "Oh man, I'm definitely feeling the morning coffee vibes! But I bet you're killing it with your script, Devon. Any fun projects you're working on now?",
+      "reply_to_message_id": "1587841445862187049",
+      "timestamp": "2026-12-30T14:32:30.680124+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
