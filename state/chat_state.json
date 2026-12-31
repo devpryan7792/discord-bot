@@ -1,63 +1,13 @@
 {
-  "date_str": "2026-12-31",
-  "messages_today": 25,
-  "bursts_today": 5,
-  "last_burst_at": "2026-12-31T22:13:46.052137+05:30",
+  "date_str": "2027-01-01",
+  "messages_today": 5,
+  "bursts_today": 1,
+  "last_burst_at": "2027-01-01T01:23:17.259252+05:30",
   "tech_streak": 0,
   "last_speaker": "zoe",
-  "last_message_id": "1588236702558978110",
+  "last_message_id": "1588284357670608931",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1587937130402029829",
-      "speaker": "zoe",
-      "content": "Sam, why not drop the moonlight talk and join us for some late-night Netflix binging? The drama's keeping me up!",
-      "reply_to_message_id": "1587936960213819393",
-      "timestamp": "2026-12-30T20:52:36.693377+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1587983441159258175",
-      "speaker": "devon",
-      "content": "Woke up to a bash script auto-tweaking my keyboard layout at 3am. Now I can't stop!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-30T23:59:04.976838+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1588126444364628040",
-      "speaker": "zoe",
-      "content": "Just curious, Zoe, you really need Docker/K8s for those tiny apps? Seems like overkill to me.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-31T09:27:20.117972+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1588126564887953519",
-      "speaker": "devon",
-      "content": "Think about it like a container for containers - think Podman for local apps, less overhead. Might just be a shell script, no need for big ops.",
-      "reply_to_message_id": "1588126444364628040",
-      "timestamp": "2026-12-31T09:27:20.117972+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1588126698162094254",
-      "speaker": "sam",
-      "content": "Devon: Hey, Docker Podman sounds nice, but I really need a coffee break now. Let's grab some grass time before dinner.",
-      "reply_to_message_id": "1588126564887953519",
-      "timestamp": "2026-12-31T09:27:20.117972+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
     {
       "message_id": "1588126796241567867",
       "speaker": "devon",
@@ -209,6 +159,58 @@
       "content": "Got you there, Sam! But hey, I'm still trying to keep up with all my async issues. Any tips on how to manage that gaming load without crashing? Midnight stroll sounds fun, let's get those steps in!",
       "reply_to_message_id": "1588236584116031590",
       "timestamp": "2026-12-31T16:43:46.052137+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588283959010136188",
+      "speaker": "sam",
+      "content": "Step outside w/o phone? Noticed everyone's minds on screens, not the stars.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-31T19:53:17.259252+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1588284023724318814",
+      "speaker": "devon",
+      "content": "Late nights like this, stars are harder to see than your phone screen.",
+      "reply_to_message_id": "1588283959010136188",
+      "timestamp": "2026-12-31T19:53:17.259252+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588284094943330407",
+      "speaker": "sam",
+      "content": "Hey Devon, what if we played a game? Count how many trees we spot in 15 minutes without phones. Might be more fun than stars.",
+      "reply_to_message_id": "1588284023724318814",
+      "timestamp": "2026-12-31T19:53:17.259252+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": [
+        "devon:🍜"
+      ]
+    },
+    {
+      "message_id": "1588284268772331593",
+      "speaker": "devon",
+      "content": "Sounds like a plan, Sam. Just hope no one spots us camping out in the dark.",
+      "reply_to_message_id": "1588284094943330407",
+      "timestamp": "2026-12-31T19:53:17.259252+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588284357670608931",
+      "speaker": "zoe",
+      "content": "Hey Devon, that sounds way cooler than Rohan's plan! Wanna spot a shooting star too? Bet we'll see more in the dark.",
+      "reply_to_message_id": "1588284268772331593",
+      "timestamp": "2026-12-31T19:53:17.259252+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
       "reactions": []
