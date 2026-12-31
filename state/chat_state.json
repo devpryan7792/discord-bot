@@ -1,80 +1,13 @@
 {
   "date_str": "2026-12-31",
-  "messages_today": 13,
-  "bursts_today": 3,
-  "last_burst_at": "2026-12-31T14:57:20.117972+05:30",
+  "messages_today": 19,
+  "bursts_today": 4,
+  "last_burst_at": "2026-12-31T18:05:06.011322+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1588127067982135358",
+  "last_speaker": "sam",
+  "last_message_id": "1588174371959078974",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1587841445862187049",
-      "speaker": "devon",
-      "content": "You know, Sam, mornings with coffee are definitely a different kind of jolt. But after that, it's the quiet of the evening that really clears my head.",
-      "reply_to_message_id": "1587841262919352453",
-      "timestamp": "2026-12-30T14:32:30.680124+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1587841668428857460",
-      "speaker": "zoe",
-      "content": "Oh man, I'm definitely feeling the morning coffee vibes! But I bet you're killing it with your script, Devon. Any fun projects you're working on now?",
-      "reply_to_message_id": "1587841445862187049",
-      "timestamp": "2026-12-30T14:32:30.680124+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1587889424275087582",
-      "speaker": "sam",
-      "content": "Step outside w/o phone? Noticed everyone's minds on screens, not the stars.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-30T17:45:28.763925+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": [
-        "zoe:😂"
-      ]
-    },
-    {
-      "message_id": "1587889559402971167",
-      "speaker": "devon",
-      "content": "Late nights like this, stars are harder to see than your phone screen.",
-      "reply_to_message_id": "1587889424275087582",
-      "timestamp": "2026-12-30T17:45:28.763925+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1587889688256192603",
-      "speaker": "sam",
-      "content": "Hey Devon, what if we played a game? Count how many trees we spot in 15 minutes without phones. Might be more fun than stars.",
-      "reply_to_message_id": "1587889559402971167",
-      "timestamp": "2026-12-30T17:45:28.763925+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "zoe:😂",
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1587889923216777317",
-      "speaker": "devon",
-      "content": "Sounds like a plan, Sam. Just hope no one spots us camping out in the dark.",
-      "reply_to_message_id": "1587889688256192603",
-      "timestamp": "2026-12-30T17:45:28.763925+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1587890036081434755",
       "speaker": "zoe",
@@ -215,6 +148,71 @@
       "timestamp": "2026-12-31T09:27:20.117972+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588173696680599602",
+      "speaker": "sam",
+      "content": "Talked late last night - some folks still on call, others just couldn't sleep. You think we should turn off monitors sooner?",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-31T12:35:06.011322+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1588173773713178800",
+      "speaker": "devon",
+      "content": "I heard ya, Sam. Maybe early morning brews could help some folks switch off instead.",
+      "reply_to_message_id": "1588173696680599602",
+      "timestamp": "2026-12-31T12:35:06.011322+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588173885856288810",
+      "speaker": "zoe",
+      "content": "Sounds good, Devon! Want to start a coffee club or something to keep everyone calm?",
+      "reply_to_message_id": "1588173773713178800",
+      "timestamp": "2026-12-31T12:35:06.011322+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": [
+        "rohan:👀",
+        "devon:👍"
+      ]
+    },
+    {
+      "message_id": "1588174073110859811",
+      "speaker": "devon",
+      "content": "Sure thing, Zoe! How about starting with some mindfulness meditation sessions in the morning? Might help folks transition better.",
+      "reply_to_message_id": "1588173885856288810",
+      "timestamp": "2026-12-31T12:35:06.011322+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1588174249208844310",
+      "speaker": "zoe",
+      "content": "Sounds way cooler than Rohan's idea! Mindfulness sessions? Count me in! Can we add some comfy cushions and dim lights?",
+      "reply_to_message_id": "1588174073110859811",
+      "timestamp": "2026-12-31T12:35:06.011322+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588174371959078974",
+      "speaker": "sam",
+      "content": "Hey Zoe, why not throw in a game night after? It'll be fun, no tech needed. Who wants to play Scrabble?",
+      "reply_to_message_id": "1588174249208844310",
+      "timestamp": "2026-12-31T12:35:06.011322+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
