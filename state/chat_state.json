@@ -1,77 +1,13 @@
 {
   "date_str": "2026-12-31",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2026-12-31T05:29:04.976838+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1587983441159258175",
+  "messages_today": 13,
+  "bursts_today": 3,
+  "last_burst_at": "2026-12-31T14:57:20.117972+05:30",
+  "tech_streak": 0,
+  "last_speaker": "zoe",
+  "last_message_id": "1588127067982135358",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1587763238743834685",
-      "speaker": "devon",
-      "content": "Sounds like a plan, Sam! Might as well play some old favorites until the new game kicks ass. Who doesn't love a good board game night?",
-      "reply_to_message_id": "1587763072494469201",
-      "timestamp": "2026-12-30T09:21:26.046011+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1587763467790716939",
-      "speaker": "rohan",
-      "content": "Devon: True, but sometimes it's good to take a break from all the tech talk. When will someone have to fix the mess we create, huh? Think of all those poor souls who have to clean up the chaos we make.",
-      "reply_to_message_id": "1587763238743834685",
-      "timestamp": "2026-12-30T09:21:26.046011+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1587840866322481173",
-      "speaker": "zoe",
-      "content": "Crazy how GPU prices keep going up but VRAM stays flat. Trying to run a big model on my old RTX 3060 feels so lame now.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-30T14:32:30.680124+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1587840982634733771",
-      "speaker": "devon",
-      "content": "Check out this tiny script I wrote for dynamic RAM scaling on Linux. Might help your old GPU feel less like a relic.",
-      "reply_to_message_id": "1587840866322481173",
-      "timestamp": "2026-12-30T14:32:30.680124+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1587841102331904033",
-      "speaker": "rohan",
-      "content": "Yeah, DIY RAM scaling sounds handy but who wants to be the sysadmin who has to debug it later? Bet someone will find a better way soon.",
-      "reply_to_message_id": "1587840982634733771",
-      "timestamp": "2026-12-30T14:32:30.680124+00:00",
-      "is_tech": true,
-      "tone": "guarded_coworker",
-      "reactions": []
-    },
-    {
-      "message_id": "1587841262919352453",
-      "speaker": "sam",
-      "content": "You know, Rohan, that Slack standup humor is a lifesaver. But hey, how's your morning coffee making you jittery? I feel like I'm getting a commute through a teapot.",
-      "reply_to_message_id": "1587841102331904033",
-      "timestamp": "2026-12-30T14:32:30.680124+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": [
-        "rohan:☕"
-      ]
-    },
     {
       "message_id": "1587841445862187049",
       "speaker": "devon",
@@ -219,6 +155,66 @@
       "timestamp": "2026-12-30T23:59:04.976838+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1588126444364628040",
+      "speaker": "zoe",
+      "content": "Just curious, Zoe, you really need Docker/K8s for those tiny apps? Seems like overkill to me.",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-31T09:27:20.117972+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1588126564887953519",
+      "speaker": "devon",
+      "content": "Think about it like a container for containers - think Podman for local apps, less overhead. Might just be a shell script, no need for big ops.",
+      "reply_to_message_id": "1588126444364628040",
+      "timestamp": "2026-12-31T09:27:20.117972+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1588126698162094254",
+      "speaker": "sam",
+      "content": "Devon: Hey, Docker Podman sounds nice, but I really need a coffee break now. Let's grab some grass time before dinner.",
+      "reply_to_message_id": "1588126564887953519",
+      "timestamp": "2026-12-31T09:27:20.117972+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1588126796241567867",
+      "speaker": "devon",
+      "content": "Sounds like a plan, Sam. Want to kick off our grass time with a quick game of catch or maybe some backyard soccer?",
+      "reply_to_message_id": "1588126698162094254",
+      "timestamp": "2026-12-31T09:27:20.117972+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588126920514478154",
+      "speaker": "rohan",
+      "content": "Sam: Catching a break? I'm with you. But think about it, quick games might turn into a marathon session. Who's keeping score and when do we clean up?",
+      "reply_to_message_id": "1588126796241567867",
+      "timestamp": "2026-12-31T09:27:20.117972+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588127067982135358",
+      "speaker": "zoe",
+      "content": "Rohan, you just sound like a work-from-home buddy. Let's catch some butterflies instead and maybe throw a frisbee game in the backyard.",
+      "reply_to_message_id": "1588126920514478154",
+      "timestamp": "2026-12-31T09:27:20.117972+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
