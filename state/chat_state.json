@@ -1,23 +1,13 @@
 {
   "date_str": "2027-01-01",
-  "messages_today": 5,
-  "bursts_today": 1,
-  "last_burst_at": "2027-01-01T01:23:17.259252+05:30",
-  "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1588284357670608931",
+  "messages_today": 6,
+  "bursts_today": 2,
+  "last_burst_at": "2027-01-01T05:23:47.806212+05:30",
+  "tech_streak": 1,
+  "last_speaker": "devon",
+  "last_message_id": "1588344496356200509",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1588126796241567867",
-      "speaker": "devon",
-      "content": "Sounds like a plan, Sam. Want to kick off our grass time with a quick game of catch or maybe some backyard soccer?",
-      "reply_to_message_id": "1588126698162094254",
-      "timestamp": "2026-12-31T09:27:20.117972+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1588126920514478154",
       "speaker": "rohan",
@@ -213,6 +203,16 @@
       "timestamp": "2026-12-31T19:53:17.259252+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588344496356200509",
+      "speaker": "devon",
+      "content": "Solved a nagging issue by ditching Node, used pure Python for that microservice now. Much faster, cleaner!",
+      "reply_to_message_id": null,
+      "timestamp": "2026-12-31T23:53:47.806212+00:00",
+      "is_tech": true,
+      "tone": "casual",
       "reactions": []
     }
   ]
