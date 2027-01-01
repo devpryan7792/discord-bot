@@ -1,75 +1,13 @@
 {
   "date_str": "2027-01-01",
-  "messages_today": 18,
-  "bursts_today": 4,
-  "last_burst_at": "2027-01-01T18:32:05.086377+05:30",
+  "messages_today": 24,
+  "bursts_today": 5,
+  "last_burst_at": "2027-01-01T22:24:47.994897+05:30",
   "tech_streak": 0,
-  "last_speaker": "zoe",
-  "last_message_id": "1588543508711477412",
+  "last_speaker": "sam",
+  "last_message_id": "1588602216204345489",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1588236584116031590",
-      "speaker": "devon",
-      "content": "Sounds like you need a break, Sam. How about we grab a cold brew and catch some late-night TV instead?",
-      "reply_to_message_id": "1588236491132239984",
-      "timestamp": "2026-12-31T16:43:46.052137+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1588236702558978110",
-      "speaker": "zoe",
-      "content": "Got you there, Sam! But hey, I'm still trying to keep up with all my async issues. Any tips on how to manage that gaming load without crashing? Midnight stroll sounds fun, let's get those steps in!",
-      "reply_to_message_id": "1588236584116031590",
-      "timestamp": "2026-12-31T16:43:46.052137+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1588283959010136188",
-      "speaker": "sam",
-      "content": "Step outside w/o phone? Noticed everyone's minds on screens, not the stars.",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-31T19:53:17.259252+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1588284023724318814",
-      "speaker": "devon",
-      "content": "Late nights like this, stars are harder to see than your phone screen.",
-      "reply_to_message_id": "1588283959010136188",
-      "timestamp": "2026-12-31T19:53:17.259252+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1588284094943330407",
-      "speaker": "sam",
-      "content": "Hey Devon, what if we played a game? Count how many trees we spot in 15 minutes without phones. Might be more fun than stars.",
-      "reply_to_message_id": "1588284023724318814",
-      "timestamp": "2026-12-31T19:53:17.259252+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": [
-        "devon:🍜"
-      ]
-    },
-    {
-      "message_id": "1588284268772331593",
-      "speaker": "devon",
-      "content": "Sounds like a plan, Sam. Just hope no one spots us camping out in the dark.",
-      "reply_to_message_id": "1588284094943330407",
-      "timestamp": "2026-12-31T19:53:17.259252+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1588284357670608931",
       "speaker": "zoe",
@@ -208,6 +146,69 @@
       "timestamp": "2027-01-01T13:02:05.086377+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588601445370958008",
+      "speaker": "rohan",
+      "content": "Ah, the deep work hours are always bloat's playground. Got a new tool to help tame it though.",
+      "reply_to_message_id": null,
+      "timestamp": "2027-01-01T16:54:47.994897+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1588601559472799745",
+      "speaker": "zoe",
+      "content": "Yeah, and bloat always talks about how it's not a problem. Time to make it one. Let's code a better solution.",
+      "reply_to_message_id": "1588601445370958008",
+      "timestamp": "2027-01-01T16:54:47.994897+00:00",
+      "is_tech": true,
+      "tone": "annoyed_uncool",
+      "reactions": []
+    },
+    {
+      "message_id": "1588601700032188558",
+      "speaker": "sam",
+      "content": "Hey Zoe, bloat might be talking tough but coffee sure knows how to make everything okay. Need some of that post-work caffeine fix?",
+      "reply_to_message_id": "1588601559472799745",
+      "timestamp": "2027-01-01T16:54:47.994897+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1588601818395451585",
+      "speaker": "devon",
+      "content": "Late night? Coffee's the MVP, but my go-to is a hearty bowl of chicken noodle. Anyone up for a late-night meal?",
+      "reply_to_message_id": "1588601700032188558",
+      "timestamp": "2027-01-01T16:54:47.994897+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "rohan:😒",
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1588602061480534161",
+      "speaker": "zoe",
+      "content": "Late nights with you, Devon? Any new grub spots I should know about? Chicken noodle is my jam but I'm always open to new eats!",
+      "reply_to_message_id": "1588601818395451585",
+      "timestamp": "2027-01-01T16:54:47.994897+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588602216204345489",
+      "speaker": "sam",
+      "content": "Hey Zoe, late nights with you are always a treat. But why not try a slice of pie? Might help settle your code cravings.",
+      "reply_to_message_id": "1588602061480534161",
+      "timestamp": "2027-01-01T16:54:47.994897+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
