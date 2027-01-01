@@ -1,78 +1,13 @@
 {
   "date_str": "2027-01-01",
-  "messages_today": 6,
-  "bursts_today": 2,
-  "last_burst_at": "2027-01-01T05:23:47.806212+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1588344496356200509",
+  "messages_today": 12,
+  "bursts_today": 3,
+  "last_burst_at": "2027-01-01T15:17:28.210089+05:30",
+  "tech_streak": 0,
+  "last_speaker": "zoe",
+  "last_message_id": "1588494540086448159",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1588126920514478154",
-      "speaker": "rohan",
-      "content": "Sam: Catching a break? I'm with you. But think about it, quick games might turn into a marathon session. Who's keeping score and when do we clean up?",
-      "reply_to_message_id": "1588126796241567867",
-      "timestamp": "2026-12-31T09:27:20.117972+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1588127067982135358",
-      "speaker": "zoe",
-      "content": "Rohan, you just sound like a work-from-home buddy. Let's catch some butterflies instead and maybe throw a frisbee game in the backyard.",
-      "reply_to_message_id": "1588126920514478154",
-      "timestamp": "2026-12-31T09:27:20.117972+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1588173696680599602",
-      "speaker": "sam",
-      "content": "Talked late last night - some folks still on call, others just couldn't sleep. You think we should turn off monitors sooner?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-31T12:35:06.011322+00:00",
-      "is_tech": false,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1588173773713178800",
-      "speaker": "devon",
-      "content": "I heard ya, Sam. Maybe early morning brews could help some folks switch off instead.",
-      "reply_to_message_id": "1588173696680599602",
-      "timestamp": "2026-12-31T12:35:06.011322+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
-    {
-      "message_id": "1588173885856288810",
-      "speaker": "zoe",
-      "content": "Sounds good, Devon! Want to start a coffee club or something to keep everyone calm?",
-      "reply_to_message_id": "1588173773713178800",
-      "timestamp": "2026-12-31T12:35:06.011322+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": [
-        "rohan:👀",
-        "devon:👍"
-      ]
-    },
-    {
-      "message_id": "1588174073110859811",
-      "speaker": "devon",
-      "content": "Sure thing, Zoe! How about starting with some mindfulness meditation sessions in the morning? Might help folks transition better.",
-      "reply_to_message_id": "1588173885856288810",
-      "timestamp": "2026-12-31T12:35:06.011322+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "zoe:🔥"
-      ]
-    },
     {
       "message_id": "1588174249208844310",
       "speaker": "zoe",
@@ -213,6 +148,66 @@
       "timestamp": "2026-12-31T23:53:47.806212+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1588493899729735682",
+      "speaker": "nora",
+      "content": "Got a new browser that loads sites twice as fast? Anyone actually switches?",
+      "reply_to_message_id": null,
+      "timestamp": "2027-01-01T09:47:28.210089+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1588494060987883591",
+      "speaker": "rohan",
+      "content": "Nora, if everyone switched to that new browser, our servers would melt. Migration is a nightmare. Teams need to buy in. It's not that easy.",
+      "reply_to_message_id": "1588493899729735682",
+      "timestamp": "2027-01-01T09:47:28.210089+00:00",
+      "is_tech": true,
+      "tone": "practical_skeptic",
+      "reactions": []
+    },
+    {
+      "message_id": "1588494163589210204",
+      "speaker": "sam",
+      "content": "Rohan: Yeah, sounds like he needs to calm down and go for a run instead. Running cures everything! How about we all grab coffee and talk about something less tech-y?",
+      "reply_to_message_id": "1588494060987883591",
+      "timestamp": "2027-01-01T09:47:28.210089+00:00",
+      "is_tech": false,
+      "tone": "gentle_defuser",
+      "reactions": []
+    },
+    {
+      "message_id": "1588494264550031431",
+      "speaker": "devon",
+      "content": "Sam, I hear ya on the coffee run. But next time, why not stop at the bakery for a pie? It's the perfect post-talk treat.",
+      "reply_to_message_id": "1588494163589210204",
+      "timestamp": "2027-01-01T09:47:28.210089+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588494391969054902",
+      "speaker": "sam",
+      "content": "Devon, you always know how to sweeten the deal with pie. But maybe we can grab a quick bite of something else? How about some fresh-baked cookies? The grass is calling!",
+      "reply_to_message_id": "1588494264550031431",
+      "timestamp": "2027-01-01T09:47:28.210089+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1588494540086448159",
+      "speaker": "zoe",
+      "content": "Sam, you always find a way to make a boring coffee run sound delicious. But how about we talk about a game night instead? Might be more exciting than pie cookies.",
+      "reply_to_message_id": "1588494391969054902",
+      "timestamp": "2027-01-01T09:47:28.210089+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
       "reactions": []
     }
   ]
