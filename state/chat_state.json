@@ -1,73 +1,13 @@
 {
-  "date_str": "2027-01-01",
-  "messages_today": 24,
-  "bursts_today": 5,
-  "last_burst_at": "2027-01-01T22:24:47.994897+05:30",
+  "date_str": "2027-01-02",
+  "messages_today": 6,
+  "bursts_today": 1,
+  "last_burst_at": "2027-01-02T01:24:14.334896+05:30",
   "tech_streak": 0,
   "last_speaker": "sam",
-  "last_message_id": "1588602216204345489",
+  "last_message_id": "1588647164614283504",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1588284357670608931",
-      "speaker": "zoe",
-      "content": "Hey Devon, that sounds way cooler than Rohan's plan! Wanna spot a shooting star too? Bet we'll see more in the dark.",
-      "reply_to_message_id": "1588284268772331593",
-      "timestamp": "2026-12-31T19:53:17.259252+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1588344496356200509",
-      "speaker": "devon",
-      "content": "Solved a nagging issue by ditching Node, used pure Python for that microservice now. Much faster, cleaner!",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-31T23:53:47.806212+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1588493899729735682",
-      "speaker": "nora",
-      "content": "Got a new browser that loads sites twice as fast? Anyone actually switches?",
-      "reply_to_message_id": null,
-      "timestamp": "2027-01-01T09:47:28.210089+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1588494060987883591",
-      "speaker": "rohan",
-      "content": "Nora, if everyone switched to that new browser, our servers would melt. Migration is a nightmare. Teams need to buy in. It's not that easy.",
-      "reply_to_message_id": "1588493899729735682",
-      "timestamp": "2027-01-01T09:47:28.210089+00:00",
-      "is_tech": true,
-      "tone": "practical_skeptic",
-      "reactions": []
-    },
-    {
-      "message_id": "1588494163589210204",
-      "speaker": "sam",
-      "content": "Rohan: Yeah, sounds like he needs to calm down and go for a run instead. Running cures everything! How about we all grab coffee and talk about something less tech-y?",
-      "reply_to_message_id": "1588494060987883591",
-      "timestamp": "2027-01-01T09:47:28.210089+00:00",
-      "is_tech": false,
-      "tone": "gentle_defuser",
-      "reactions": []
-    },
-    {
-      "message_id": "1588494264550031431",
-      "speaker": "devon",
-      "content": "Sam, I hear ya on the coffee run. But next time, why not stop at the bakery for a pie? It's the perfect post-talk treat.",
-      "reply_to_message_id": "1588494163589210204",
-      "timestamp": "2027-01-01T09:47:28.210089+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": []
-    },
     {
       "message_id": "1588494391969054902",
       "speaker": "sam",
@@ -207,6 +147,66 @@
       "content": "Hey Zoe, late nights with you are always a treat. But why not try a slice of pie? Might help settle your code cravings.",
       "reply_to_message_id": "1588602061480534161",
       "timestamp": "2027-01-01T16:54:47.994897+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1588646599674961962",
+      "speaker": "zoe",
+      "content": "Btw, I'm in the queue for 5 games instead of coding. Way more fun!",
+      "reply_to_message_id": null,
+      "timestamp": "2027-01-01T19:54:14.334896+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1588646703127470273",
+      "speaker": "sam",
+      "content": "Oh man, sounds like a game jam? Let's hear about the first map you're designing!",
+      "reply_to_message_id": "1588646599674961962",
+      "timestamp": "2027-01-01T19:54:14.334896+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1588646798765985946",
+      "speaker": "devon",
+      "content": "Sounds like a plan, game jam vibes. Think you'll have time to grab a late-night snack?",
+      "reply_to_message_id": "1588646703127470273",
+      "timestamp": "2027-01-01T19:54:14.334896+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588646962545299528",
+      "speaker": "zoe",
+      "content": "honestly valid, stepping away clears brain fog way faster than staring at logs",
+      "reply_to_message_id": "1588646798765985946",
+      "timestamp": "2027-01-01T19:54:14.334896+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588647062142984304",
+      "speaker": "devon",
+      "content": "Late night snack sounds good! Try pairing it with a cup of coffee – it's like a brain turbocharge!",
+      "reply_to_message_id": "1588646962545299528",
+      "timestamp": "2027-01-01T19:54:14.334896+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588647164614283504",
+      "speaker": "sam",
+      "content": "Time to stretch and breathe! How about a quick walk in the park before hitting the hay? Might clear your mind better than another round of coding.",
+      "reply_to_message_id": "1588647062142984304",
+      "timestamp": "2027-01-01T19:54:14.334896+00:00",
       "is_tech": false,
       "tone": "playful_chill",
       "reactions": []
