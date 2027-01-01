@@ -1,73 +1,13 @@
 {
   "date_str": "2027-01-01",
-  "messages_today": 12,
-  "bursts_today": 3,
-  "last_burst_at": "2027-01-01T15:17:28.210089+05:30",
+  "messages_today": 18,
+  "bursts_today": 4,
+  "last_burst_at": "2027-01-01T18:32:05.086377+05:30",
   "tech_streak": 0,
   "last_speaker": "zoe",
-  "last_message_id": "1588494540086448159",
+  "last_message_id": "1588543508711477412",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1588174249208844310",
-      "speaker": "zoe",
-      "content": "Sounds way cooler than Rohan's idea! Mindfulness sessions? Count me in! Can we add some comfy cushions and dim lights?",
-      "reply_to_message_id": "1588174073110859811",
-      "timestamp": "2026-12-31T12:35:06.011322+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1588174371959078974",
-      "speaker": "sam",
-      "content": "Hey Zoe, why not throw in a game night after? It'll be fun, no tech needed. Who wants to play Scrabble?",
-      "reply_to_message_id": "1588174249208844310",
-      "timestamp": "2026-12-31T12:35:06.011322+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1588236265403187212",
-      "speaker": "zoe",
-      "content": "Sigh, I just closed 39 tabs, still gotta laugh about that async bug. Anyone else in the 40+ tab club?",
-      "reply_to_message_id": null,
-      "timestamp": "2026-12-31T16:43:46.052137+00:00",
-      "is_tech": true,
-      "tone": "curious",
-      "reactions": []
-    },
-    {
-      "message_id": "1588236331627061319",
-      "speaker": "rohan",
-      "content": "Welp, you're hitting the magic 40, Zoe. But have you considered the cost of all those tabs opening at once? Might be a server killer.",
-      "reply_to_message_id": "1588236265403187212",
-      "timestamp": "2026-12-31T16:43:46.052137+00:00",
-      "is_tech": true,
-      "tone": "mildly_patronizing_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1588236409964339201",
-      "speaker": "devon",
-      "content": "A tiny shell script fixed my app in minutes, not sure how you handle everything with your monolithic stack.",
-      "reply_to_message_id": "1588236331627061319",
-      "timestamp": "2026-12-31T16:43:46.052137+00:00",
-      "is_tech": true,
-      "tone": "anti_bloat_tease",
-      "reactions": []
-    },
-    {
-      "message_id": "1588236491132239984",
-      "speaker": "sam",
-      "content": "Y'know, Devon, coding sounds pretty amazing, but I swear my hands are going numb from the mouse. Let's go for a midnight stroll, fresh air and all.",
-      "reply_to_message_id": "1588236409964339201",
-      "timestamp": "2026-12-31T16:43:46.052137+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
     {
       "message_id": "1588236584116031590",
       "speaker": "devon",
@@ -206,6 +146,66 @@
       "content": "Sam, you always find a way to make a boring coffee run sound delicious. But how about we talk about a game night instead? Might be more exciting than pie cookies.",
       "reply_to_message_id": "1588494391969054902",
       "timestamp": "2027-01-01T09:47:28.210089+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588542875191345233",
+      "speaker": "devon",
+      "content": "Nerd-snapped trying to tweak keybindings now that it's too late for coffee.",
+      "reply_to_message_id": null,
+      "timestamp": "2027-01-01T13:02:05.086377+00:00",
+      "is_tech": true,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1588542962567094475",
+      "speaker": "zoe",
+      "content": "Oh man, Nerd-snapped?! You just never stop, do you? And tweaking keybindings at this hour? Talk about over-engineering. Got a game you're streaming tonight?",
+      "reply_to_message_id": "1588542875191345233",
+      "timestamp": "2027-01-01T13:02:05.086377+00:00",
+      "is_tech": true,
+      "tone": "super_enthusiastic",
+      "reactions": []
+    },
+    {
+      "message_id": "1588543083124101252",
+      "speaker": "devon",
+      "content": "Gotcha! Think of it as a mental warmup. Try scripting your stream controls in bash - it's like giving your fingers a yoga class. Got any games you wanna try out?",
+      "reply_to_message_id": "1588542962567094475",
+      "timestamp": "2027-01-01T13:02:05.086377+00:00",
+      "is_tech": true,
+      "tone": "casual_mentor",
+      "reactions": []
+    },
+    {
+      "message_id": "1588543193782423703",
+      "speaker": "sam",
+      "content": "Devon: Hey, I could use some fresh air. Let's all take 15 min to stretch, no screens. Anyone ever gone outside lately? Or slept well?",
+      "reply_to_message_id": "1588543083124101252",
+      "timestamp": "2027-01-01T13:02:05.086377+00:00",
+      "is_tech": false,
+      "tone": "chill_reminder",
+      "reactions": []
+    },
+    {
+      "message_id": "1588543300481196236",
+      "speaker": "rohan",
+      "content": "Sam: True story! I heard the birds singing again. It feels good to breathe some fresh air. Anyone got a playlist for a tech-free night? Spotify vibes?",
+      "reply_to_message_id": "1588543193782423703",
+      "timestamp": "2027-01-01T13:02:05.086377+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588543508711477412",
+      "speaker": "zoe",
+      "content": "honestly valid, stepping away clears brain fog way faster than staring at logs",
+      "reply_to_message_id": "1588543300481196236",
+      "timestamp": "2027-01-01T13:02:05.086377+00:00",
       "is_tech": false,
       "tone": "chill_friendly",
       "reactions": []
