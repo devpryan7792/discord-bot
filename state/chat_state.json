@@ -1,23 +1,13 @@
 {
   "date_str": "2027-01-02",
-  "messages_today": 6,
-  "bursts_today": 1,
-  "last_burst_at": "2027-01-02T01:24:14.334896+05:30",
-  "tech_streak": 0,
-  "last_speaker": "sam",
-  "last_message_id": "1588647164614283504",
+  "messages_today": 7,
+  "bursts_today": 2,
+  "last_burst_at": "2027-01-02T05:34:17.967117+05:30",
+  "tech_streak": 1,
+  "last_speaker": "devon",
+  "last_message_id": "1588709523307372627",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1588494391969054902",
-      "speaker": "sam",
-      "content": "Devon, you always know how to sweeten the deal with pie. But maybe we can grab a quick bite of something else? How about some fresh-baked cookies? The grass is calling!",
-      "reply_to_message_id": "1588494264550031431",
-      "timestamp": "2027-01-01T09:47:28.210089+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
     {
       "message_id": "1588494540086448159",
       "speaker": "zoe",
@@ -209,6 +199,16 @@
       "timestamp": "2027-01-01T19:54:14.334896+00:00",
       "is_tech": false,
       "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1588709523307372627",
+      "speaker": "devon",
+      "content": "Checking out a new `sed` tweak for faster config diffs - love the speed!",
+      "reply_to_message_id": null,
+      "timestamp": "2027-01-02T00:04:17.967117+00:00",
+      "is_tech": true,
+      "tone": "casual",
       "reactions": []
     }
   ]
