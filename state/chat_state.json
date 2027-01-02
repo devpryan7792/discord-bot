@@ -1,73 +1,13 @@
 {
   "date_str": "2027-01-02",
-  "messages_today": 7,
-  "bursts_today": 2,
-  "last_burst_at": "2027-01-02T05:34:17.967117+05:30",
-  "tech_streak": 1,
-  "last_speaker": "devon",
-  "last_message_id": "1588709523307372627",
+  "messages_today": 13,
+  "bursts_today": 3,
+  "last_burst_at": "2027-01-02T14:40:21.899648+05:30",
+  "tech_streak": 0,
+  "last_speaker": "sam",
+  "last_message_id": "1588847711397089403",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1588494540086448159",
-      "speaker": "zoe",
-      "content": "Sam, you always find a way to make a boring coffee run sound delicious. But how about we talk about a game night instead? Might be more exciting than pie cookies.",
-      "reply_to_message_id": "1588494391969054902",
-      "timestamp": "2027-01-01T09:47:28.210089+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1588542875191345233",
-      "speaker": "devon",
-      "content": "Nerd-snapped trying to tweak keybindings now that it's too late for coffee.",
-      "reply_to_message_id": null,
-      "timestamp": "2027-01-01T13:02:05.086377+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1588542962567094475",
-      "speaker": "zoe",
-      "content": "Oh man, Nerd-snapped?! You just never stop, do you? And tweaking keybindings at this hour? Talk about over-engineering. Got a game you're streaming tonight?",
-      "reply_to_message_id": "1588542875191345233",
-      "timestamp": "2027-01-01T13:02:05.086377+00:00",
-      "is_tech": true,
-      "tone": "super_enthusiastic",
-      "reactions": []
-    },
-    {
-      "message_id": "1588543083124101252",
-      "speaker": "devon",
-      "content": "Gotcha! Think of it as a mental warmup. Try scripting your stream controls in bash - it's like giving your fingers a yoga class. Got any games you wanna try out?",
-      "reply_to_message_id": "1588542962567094475",
-      "timestamp": "2027-01-01T13:02:05.086377+00:00",
-      "is_tech": true,
-      "tone": "casual_mentor",
-      "reactions": []
-    },
-    {
-      "message_id": "1588543193782423703",
-      "speaker": "sam",
-      "content": "Devon: Hey, I could use some fresh air. Let's all take 15 min to stretch, no screens. Anyone ever gone outside lately? Or slept well?",
-      "reply_to_message_id": "1588543083124101252",
-      "timestamp": "2027-01-01T13:02:05.086377+00:00",
-      "is_tech": false,
-      "tone": "chill_reminder",
-      "reactions": []
-    },
-    {
-      "message_id": "1588543300481196236",
-      "speaker": "rohan",
-      "content": "Sam: True story! I heard the birds singing again. It feels good to breathe some fresh air. Anyone got a playlist for a tech-free night? Spotify vibes?",
-      "reply_to_message_id": "1588543193782423703",
-      "timestamp": "2027-01-01T13:02:05.086377+00:00",
-      "is_tech": false,
-      "tone": "tired_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1588543508711477412",
       "speaker": "zoe",
@@ -209,6 +149,70 @@
       "timestamp": "2027-01-02T00:04:17.967117+00:00",
       "is_tech": true,
       "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1588846959454720036",
+      "speaker": "sam",
+      "content": "You know, my desk is a disaster zone. Tidied it up today, and it took exactly 5 minutes. Just like resetting a game.",
+      "reply_to_message_id": null,
+      "timestamp": "2027-01-02T09:10:21.899648+00:00",
+      "is_tech": false,
+      "tone": "casual",
+      "reactions": []
+    },
+    {
+      "message_id": "1588847060914798603",
+      "speaker": "devon",
+      "content": "Hey Sam, I bet if you sorted your kitchen first, it'd take longer. Need to clean out my desk too, gotta find a spot for all these shells I've been collecting.",
+      "reply_to_message_id": "1588846959454720036",
+      "timestamp": "2027-01-02T09:10:21.899648+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": [
+        "zoe:🔥"
+      ]
+    },
+    {
+      "message_id": "1588847272274165842",
+      "speaker": "zoe",
+      "content": "Aww, your desk is always so neat, Dev! But if you can tidy up shells, you're a natural! Got any new hobbies I should know about?",
+      "reply_to_message_id": "1588847060914798603",
+      "timestamp": "2027-01-02T09:10:21.899648+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588847382471376947",
+      "speaker": "rohan",
+      "content": "Your shell collecting sounds like a hobby, Zoe. But remember, sorting shells takes a whole lot longer than tidying your desk. Next time, try a quick game of hide-and-seek instead!",
+      "reply_to_message_id": "1588847272274165842",
+      "timestamp": "2027-01-02T09:10:21.899648+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": [
+        "devon:💀"
+      ]
+    },
+    {
+      "message_id": "1588847586176139306",
+      "speaker": "devon",
+      "content": "honestly respect, sleep > debugging.",
+      "reply_to_message_id": "1588847382471376947",
+      "timestamp": "2027-01-02T09:10:21.899648+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588847711397089403",
+      "speaker": "sam",
+      "content": "Oh come on Devon, you know you have a soft spot for nature. Let's find a patch of grass and pretend we're not working for once.",
+      "reply_to_message_id": "1588847586176139306",
+      "timestamp": "2027-01-02T09:10:21.899648+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
       "reactions": []
     }
   ]
