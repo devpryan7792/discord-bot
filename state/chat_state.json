@@ -1,76 +1,13 @@
 {
   "date_str": "2027-01-02",
-  "messages_today": 13,
-  "bursts_today": 3,
-  "last_burst_at": "2027-01-02T14:40:21.899648+05:30",
+  "messages_today": 19,
+  "bursts_today": 4,
+  "last_burst_at": "2027-01-02T19:25:07.670329+05:30",
   "tech_streak": 0,
   "last_speaker": "sam",
-  "last_message_id": "1588847711397089403",
+  "last_message_id": "1588919217921458369",
   "pending_handoff": null,
   "history": [
-    {
-      "message_id": "1588543508711477412",
-      "speaker": "zoe",
-      "content": "honestly valid, stepping away clears brain fog way faster than staring at logs",
-      "reply_to_message_id": "1588543300481196236",
-      "timestamp": "2027-01-01T13:02:05.086377+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
-    {
-      "message_id": "1588601445370958008",
-      "speaker": "rohan",
-      "content": "Ah, the deep work hours are always bloat's playground. Got a new tool to help tame it though.",
-      "reply_to_message_id": null,
-      "timestamp": "2027-01-01T16:54:47.994897+00:00",
-      "is_tech": true,
-      "tone": "casual",
-      "reactions": []
-    },
-    {
-      "message_id": "1588601559472799745",
-      "speaker": "zoe",
-      "content": "Yeah, and bloat always talks about how it's not a problem. Time to make it one. Let's code a better solution.",
-      "reply_to_message_id": "1588601445370958008",
-      "timestamp": "2027-01-01T16:54:47.994897+00:00",
-      "is_tech": true,
-      "tone": "annoyed_uncool",
-      "reactions": []
-    },
-    {
-      "message_id": "1588601700032188558",
-      "speaker": "sam",
-      "content": "Hey Zoe, bloat might be talking tough but coffee sure knows how to make everything okay. Need some of that post-work caffeine fix?",
-      "reply_to_message_id": "1588601559472799745",
-      "timestamp": "2027-01-01T16:54:47.994897+00:00",
-      "is_tech": false,
-      "tone": "playful_chill",
-      "reactions": []
-    },
-    {
-      "message_id": "1588601818395451585",
-      "speaker": "devon",
-      "content": "Late night? Coffee's the MVP, but my go-to is a hearty bowl of chicken noodle. Anyone up for a late-night meal?",
-      "reply_to_message_id": "1588601700032188558",
-      "timestamp": "2027-01-01T16:54:47.994897+00:00",
-      "is_tech": false,
-      "tone": "nods_along",
-      "reactions": [
-        "rohan:😒",
-        "zoe:🔥"
-      ]
-    },
-    {
-      "message_id": "1588602061480534161",
-      "speaker": "zoe",
-      "content": "Late nights with you, Devon? Any new grub spots I should know about? Chicken noodle is my jam but I'm always open to new eats!",
-      "reply_to_message_id": "1588601818395451585",
-      "timestamp": "2027-01-01T16:54:47.994897+00:00",
-      "is_tech": false,
-      "tone": "chill_friendly",
-      "reactions": []
-    },
     {
       "message_id": "1588602216204345489",
       "speaker": "sam",
@@ -211,6 +148,66 @@
       "content": "Oh come on Devon, you know you have a soft spot for nature. Let's find a patch of grass and pretend we're not working for once.",
       "reply_to_message_id": "1588847586176139306",
       "timestamp": "2027-01-02T09:10:21.899648+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1588918615200112805",
+      "speaker": "zoe",
+      "content": "Crazy how GPU prices keep going up but VRAM stays flat. Trying to run a big model on my old RTX 3060 feels so lame now.",
+      "reply_to_message_id": null,
+      "timestamp": "2027-01-02T13:55:07.670329+00:00",
+      "is_tech": true,
+      "tone": "curious",
+      "reactions": []
+    },
+    {
+      "message_id": "1588918720909156544",
+      "speaker": "sam",
+      "content": "Man, Zoe, that sounds frustrating. But have you tried playing a new game on your rig? Might be a fun distraction!",
+      "reply_to_message_id": "1588918615200112805",
+      "timestamp": "2027-01-02T13:55:07.670329+00:00",
+      "is_tech": false,
+      "tone": "playful_chill",
+      "reactions": []
+    },
+    {
+      "message_id": "1588918839834574943",
+      "speaker": "rohan",
+      "content": "Yeah, Zoe's right. But ya know, playing some old school games on my PS4 is way more chill these days. No fancy graphics, just pure nostalgia.",
+      "reply_to_message_id": "1588918720909156544",
+      "timestamp": "2027-01-02T13:55:07.670329+00:00",
+      "is_tech": false,
+      "tone": "tired_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588918978611380347",
+      "speaker": "zoe",
+      "content": "Eh, Rohan, I get your PS4 nostalgia, but we're in a streaming age. I'd rather binge-watch a show on my desktop!",
+      "reply_to_message_id": "1588918839834574943",
+      "timestamp": "2027-01-02T13:55:07.670329+00:00",
+      "is_tech": false,
+      "tone": "chill_friendly",
+      "reactions": []
+    },
+    {
+      "message_id": "1588919110987677868",
+      "speaker": "devon",
+      "content": "Maybe check out some free indie games? They look cool and often run on older hardware. Plus, it’s like a scavenger hunt for hidden gems!",
+      "reply_to_message_id": "1588918978611380347",
+      "timestamp": "2027-01-02T13:55:07.670329+00:00",
+      "is_tech": false,
+      "tone": "nods_along",
+      "reactions": []
+    },
+    {
+      "message_id": "1588919217921458369",
+      "speaker": "sam",
+      "content": "Gotta agree, Devon! But why not take a tech-free walk in the park? I found this neat shortcut to a local green space. Let’s catch some sunshine and forget the screens!",
+      "reply_to_message_id": "1588919110987677868",
+      "timestamp": "2027-01-02T13:55:07.670329+00:00",
       "is_tech": false,
       "tone": "playful_chill",
       "reactions": []
